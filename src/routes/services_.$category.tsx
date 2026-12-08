@@ -52,7 +52,7 @@ function ServiceDetail() {
                     key={v.name}
                     className="service-card"
                   >
-                    <img src={category.image} alt={`${v.name} travel category`} loading="lazy" />
+                    <img src={v.image} alt={`${v.name} representative vehicle`} loading="lazy" />
                     <div className="p-5">
                       <h3>{v.name}</h3>
                       <span className="flex items-center gap-2 text-xs text-muted-foreground mt-3">

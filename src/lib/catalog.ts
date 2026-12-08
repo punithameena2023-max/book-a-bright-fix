@@ -8,6 +8,10 @@ import painting from "@/assets/painting.asset.json";
 import carpenter from "@/assets/carpenter.asset.json";
 import local from "@/assets/local.asset.json";
 import hero from "@/assets/home.asset.json";
+import compact from '@/assets/vehicle-compact.asset.json';
+import sedan from '@/assets/vehicle-sedan.asset.json';
+import mpv from '@/assets/vehicle-mpv.asset.json';
+import premium from '@/assets/vehicle-premium.asset.json';
 export const heroUrl = hero.url;
 export const categories = [
   {
@@ -77,24 +81,28 @@ export const categories = [
 export const vehicles = [
   {
     name: "4-Seater Car",
+    image: compact.url,
     seats: 4,
     type: "Compact & convenient",
     description: "For everyday rides and quick trips.",
   },
   {
     name: "5-Seater Car",
+    image: sedan.url,
     seats: 5,
     type: "Room for a little more",
     description: "A comfortable choice for family travel.",
   },
   {
     name: "7-Seater Car",
+    image: mpv.url,
     seats: 7,
     type: "Together, wherever you go",
     description: "Space for your group and luggage.",
   },
   {
     name: "Premium Car",
+    image: premium.url,
     seats: 4,
     type: "An elevated ride",
     description: "Extra comfort for special journeys.",

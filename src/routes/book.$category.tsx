@@ -39,6 +39,7 @@ function Book() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [review, setReview] = useState<BookingInput | null>(null);
+  const [draft, setDraft] = useState<BookingInput | null>(null);
   const [confirmed, setConfirmed] = useState<{ reference: string; id: string } | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const requestKey = useRef<string | null>(null);
@@ -187,6 +188,7 @@ function Book() {
                       vehicle,
                       request_key: requestKey.current,
                     });
+                    setDraft(input);
                     setReview(input);
                   } catch (err) {
                     setError(errorMessage(err));
@@ -205,6 +207,7 @@ function Book() {
                           data-selected={vehicle === v.name}
                           onClick={() => setVehicle(v.name)}
                         >
+                          <img src={v.image} alt={`${v.name} representative vehicle`} loading="lazy" />
                           <div className="vehicle-info">
                             <h3 className="font-bold text-sm">{v.name}</h3>
                             <span className="flex items-center gap-2 text-xs text-muted-foreground mt-2">
@@ -233,7 +236,7 @@ function Book() {
                     label="Full name"
                     name="customer_name"
                     required
-                    defaultValue={review?.customer_name ?? ""}
+                    defaultValue={draft?.customer_name ?? ""}
                   />
                   <Field
                     label="Mobile number"
@@ -241,7 +244,7 @@ function Book() {
                     required
                     type="tel"
                     maxLength={16}
-                    defaultValue={review?.phone ?? ""}
+                    defaultValue={draft?.phone ?? ""}
                   />
                   <div className="wide">
                     <Field
@@ -250,7 +253,7 @@ function Book() {
                       required
                       type="email"
                       maxLength={255}
-                      defaultValue={review?.email ?? user?.email ?? ""}
+                      defaultValue={draft?.email ?? user?.email ?? ""}
                     />
                   </div>
                   <div className="wide">
@@ -259,7 +262,7 @@ function Book() {
                       name="pickup"
                       required
                       maxLength={500}
-                      defaultValue={review?.pickup ?? ""}
+                      defaultValue={draft?.pickup ?? ""}
                     />
                   </div>
                   {category.slug === "taxi" && (
@@ -269,7 +272,7 @@ function Book() {
                         name="drop_location"
                         required
                         maxLength={500}
-                        defaultValue={review?.drop_location ?? ""}
+                        defaultValue={draft?.drop_location ?? ""}
                       />
                     </div>
                   )}
@@ -279,14 +282,14 @@ function Book() {
                     required
                     type="date"
                     min={indiaToday()}
-                    defaultValue={review?.service_date ?? ""}
+                    defaultValue={draft?.service_date ?? ""}
                   />
                   <Field
                     label={category.slug === "taxi" ? "Pickup time" : "Preferred time"}
                     name="pickup_time"
                     required
                     type="time"
-                    defaultValue={review?.pickup_time ?? ""}
+                    defaultValue={draft?.pickup_time ?? ""}
                   />
                   <div className="wide field">
                     <label htmlFor="requirements">Additional requirements</label>
@@ -294,7 +297,7 @@ function Book() {
                       id="requirements"
                       name="requirements"
                       maxLength={2000}
-                      defaultValue={review?.requirements ?? search.service}
+                      defaultValue={draft?.requirements ?? search.service}
                       placeholder="Anything you'd like us to know?"
                     />
                   </div>

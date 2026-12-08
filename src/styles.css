@@ -900,3 +900,13 @@
 }
 .site-header .mobile-nav {display:none;}
 @media(max-width:800px){.site-header .mobile-nav{display:inline-flex;}}
+button.vehicle-card {
+ display:block; height:auto; width:100%; padding:0; gap:0; white-space:normal;
+ text-align:left; color:var(--foreground); background:var(--card);
+ border:1px solid var(--border); border-radius:8px; overflow:hidden;
+}
+button.vehicle-card:hover {background:var(--muted);}
+button.vehicle-card[data-selected=true] {border-color:var(--primary);box-shadow:0 0 0 2px var(--primary);}
+button.vehicle-card img {display:block;width:100%;height:140px;object-fit:cover;}
+button.vehicle-card .vehicle-info {padding:14px;}
+@media(max-width:540px){button.vehicle-card img{height:105px;}button.vehicle-card .vehicle-info{padding:10px;}button.vehicle-card h3{font-size:12px;}}

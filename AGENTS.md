@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,13 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Application architecture
+
+- Keep the public marketplace at top-level routes and account workspaces under the client-only authenticated layout, so public sharing and private sessions have separate boundaries.
+- Read and mutate application data through validated TanStack server functions using the user-scoped client; booking creation and transitions use transactional database functions to enforce ownership, provider approval and idempotency.
+- Store roles separately from profiles and never grant administrator privileges from registration metadata; authorized role assignment is an explicit owner provisioning action.
+- Use the shared global design tokens and marketplace components, and store photography as asset pointers, so visuals remain consistent and media is CDN-backed.
+- Seed only service catalogue definitions; providers, bookings, reviews and messages must originate from actual application activity.

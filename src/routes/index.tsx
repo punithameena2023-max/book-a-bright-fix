@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       "Your Trusted Local Services",
-      "Book trusted local home services and taxi rides in Aruppukkottai, Tamil Nadu. Your local services, just one click away.",
+      "Trusted local services, one quick request away. Water supply, travel, goods vehicles, wedding services and local professionals in Aruppukkottai.",
       heroUrl,
     ),
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogOptions),
@@ -54,9 +54,9 @@ function Index() {
             </span>
           </h1>
           <p className="hero-subtitle">
-            From a cleaner home to a smoother ride.
+            Trusted local services, one quick request away.
             <br />
-            Find reliable local professionals, right when you need them.
+            From water tankers to wedding setups, find reliable local help.
           </p>
           <form
             className="hero-search"
@@ -86,12 +86,12 @@ function Index() {
           </form>
           <div className="hero-tags">
             <span>Popular:</span>
-            {["Home Cleaning", "Electrician", "Car & Taxi"].map((name, i) => (
+            {[["Water Supply", "water"], ["Car, Van & Bus", "travel"], ["Local Services", "local"]].map(([name = "", slug = "local"]) => (
               <Link
                 key={name}
                 className="hero-tag"
                 to="/services/$category"
-                params={{ category: i === 0 ? "cleaning" : i === 1 ? "electrician" : "taxi" }}
+                params={{ category: slug }}
               >
                 {name}
               </Link>
@@ -145,7 +145,7 @@ function Index() {
           />
           <div className="grid md:grid-cols-3 gap-6">
             {active
-              .filter((c) => ["cleaning", "ac", "taxi"].includes(c.slug))
+              .filter((c) => ["marriage", "goods", "photography"].includes(c.slug))
               .map((c) => (
                 <Link
                   to="/services/$category"

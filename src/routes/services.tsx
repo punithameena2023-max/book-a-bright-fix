@@ -5,14 +5,14 @@ import { Search, ArrowRight } from "lucide-react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { PageTitle, ServiceCard, EmptyState } from "@/components/marketplace";
-import { categories, pageHead } from "@/lib/catalog";
+import { allOptions, categories, pageHead } from "@/lib/catalog";
 import { catalogOptions } from "@/lib/queries";
 export const Route = createFileRoute("/services")({
   validateSearch: z.object({ q: z.string().max(100).optional().default("") }),
   head: () =>
     pageHead(
       "Explore Local Services",
-      "Find taxi booking, cleaning, electrical repairs, plumbing and more in Aruppukkottai.",
+      "Water supply, travel, autos, goods vehicles, heavy equipment, wedding services and local professionals in Aruppukkottai.",
     ),
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogOptions),
   component: Services,
@@ -25,7 +25,7 @@ function Services() {
   const filtered = categories.filter(
     (c) =>
       data.categories.some((row) => row.slug === c.slug) &&
-      `${c.name} ${c.description} ${c.options.join(" ")}`.toLowerCase().includes(q.toLowerCase()),
+      `${c.name} ${c.description} ${allOptions(c).join(" ")}`.toLowerCase().includes(q.toLowerCase()),
   );
   return (
     <>

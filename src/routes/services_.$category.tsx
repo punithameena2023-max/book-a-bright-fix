@@ -1,9 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowRight, ShieldCheck, MapPin, Clock3, Users } from "lucide-react";
+import { ArrowRight, ShieldCheck, MapPin, Clock3, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageTitle } from "@/components/marketplace";
-import { categoryFor, pageHead, vehicles } from "@/lib/catalog";
+import { categoryFor, localServices, pageHead } from "@/lib/catalog";
 import { catalogOptions } from "@/lib/queries";
 export const Route = createFileRoute("/services_/$category")({
   loader: async ({ params, context }) => {
@@ -32,81 +32,73 @@ function ServiceDetail() {
       />
       <section className="section">
         <div className="container-site">
-          {category.slug === "taxi" ? (
+          {category.slug === "local" ? (
             <>
               <div className="section-heading">
                 <div>
-                  <h2>Your journey. Your kind of ride.</h2>
-                  <p>
-                    Choose a vehicle, then share your travel details. Availability and fare are
-                    confirmed by our team.
-                  </p>
+                  <h2>Choose your local service</h2>
+                  <p>Every request is reviewed and matched with an approved local professional.</p>
                 </div>
               </div>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {vehicles.map((v) => (
+              <div className="category-grid">
+                {localServices.map((sv) => (
                   <Link
+                    key={sv.name}
                     to="/book/$category"
-                    params={{ category: category.slug }}
-                    search={{ vehicle: v.name, service: "" }}
-                    key={v.name}
+                    params={{ category: "local" }}
+                    search={{ service: sv.name }}
                     className="service-card"
                   >
-                    <img src={v.image} alt={`${v.name} representative vehicle`} loading="lazy" />
-                    <div className="p-5">
-                      <h3>{v.name}</h3>
-                      <span className="flex items-center gap-2 text-xs text-muted-foreground mt-3">
-                        <Users size={15} />
-                        {v.seats} seats · Air conditioned
-                      </span>
-                      <p>{v.description}</p>
-                      <span className="service-card-arrow">
-                        Select vehicle
-                        <ArrowRight size={16} />
-                      </span>
+                    <img src={sv.image} alt={sv.name} loading="lazy" />
+                    <div className="service-card-body">
+                      <h3>{sv.name}</h3>
+                      <p>{sv.description}</p>
+                      <div className="service-card-arrow">
+                        Book this service
+                        <ArrowUpRight size={16} />
+                      </div>
                     </div>
                   </Link>
                 ))}
               </div>
-              <p className="text-xs text-muted-foreground mt-4">
-                Vehicle images are representative. The assigned model and passenger capacity are
-                confirmed before travel.
-              </p>
             </>
           ) : (
             <div className="grid md:grid-cols-[1fr_1.2fr] gap-10">
               <img
                 src={category.image}
                 alt={category.name}
-                className="w-full h-80 object-cover rounded-lg"
+                className="w-full aspect-[4/3] object-cover rounded-lg"
               />
               <div>
-                <h2 className="text-2xl font-extrabold mb-5">What do you need a hand with?</h2>
-                <div className="space-y-3">
-                  {category.options.map((service) => (
-                    <div
-                      key={service}
-                      className="flex justify-between items-center gap-4 border-b border-border py-4"
-                    >
-                      <div>
-                        <h3 className="text-sm font-semibold">{service}</h3>
-                        <p className="text-xs text-muted-foreground mt-1">
-                          Quote confirmed after reviewing your request
-                        </p>
+                <h2 className="text-2xl font-extrabold mb-2">{category.optionLabel}</h2>
+                <p className="text-xs text-muted-foreground mb-4">
+                  {category.note ?? "Price and availability are confirmed after we review your request."}
+                </p>
+                {category.groups.map((g) => (
+                  <div key={g.label} className="mb-5">
+                    {category.groups.length > 1 && (
+                      <h3 className="text-xs font-semibold text-primary uppercase tracking-wide mt-4">{g.label}</h3>
+                    )}
+                    {g.options.map((service) => (
+                      <div
+                        key={service}
+                        className="flex justify-between items-center gap-4 border-b border-border py-3"
+                      >
+                        <h4 className="text-sm font-semibold min-w-0">{service}</h4>
+                        <Button asChild variant="outline" size="sm" className="shrink-0">
+                          <Link
+                            to="/book/$category"
+                            params={{ category: category.slug }}
+                            search={{ service: category.multi ? "" : service }}
+                          >
+                            {category.multi ? "Select" : "Book"}
+                            <ArrowRight />
+                          </Link>
+                        </Button>
                       </div>
-                      <Button asChild variant="outline">
-                        <Link
-                          to="/book/$category"
-                          params={{ category: category.slug }}
-                          search={{ service, vehicle: "" }}
-                        >
-                          Book
-                          <ArrowRight />
-                        </Link>
-                      </Button>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                ))}
               </div>
             </div>
           )}

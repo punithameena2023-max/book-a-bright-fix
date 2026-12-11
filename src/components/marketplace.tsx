@@ -10,7 +10,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { categories } from "@/lib/catalog";
+import type { Category } from "@/lib/catalog";
 export function Brand() {
   return (
     <Link to="/" className="brand">
@@ -43,7 +43,7 @@ export function PageTitle({
     </section>
   );
 }
-export function ServiceCard({ category }: { category: (typeof categories)[number] }) {
+export function ServiceCard({ category }: { category: Category }) {
   return (
     <Link to="/services/$category" params={{ category: category.slug }} className="service-card">
       <img src={category.image} alt={category.name} loading="lazy" />

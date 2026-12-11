@@ -16,10 +16,13 @@ export type Database = {
     Tables: {
       bookings: {
         Row: {
+          amount: number | null
           category_slug: string
+          commission_rate: number | null
           created_at: string
           customer_id: string
           customer_name: string
+          details: NonNullable<Json>
           drop_location: string
           email: string
           id: string
@@ -31,15 +34,20 @@ export type Database = {
           request_key: string
           requirements: string
           service_date: string
+          service_option: string
+          settlement_status: string
           status: string
           vehicle: string
         }
         ComputedFields: never
         Insert: {
+          amount?: number | null
           category_slug: string
+          commission_rate?: number | null
           created_at?: string
           customer_id: string
           customer_name: string
+          details?: NonNullable<Json>
           drop_location?: string
           email: string
           id?: string
@@ -51,14 +59,19 @@ export type Database = {
           request_key: string
           requirements?: string
           service_date: string
+          service_option?: string
+          settlement_status?: string
           status?: string
           vehicle?: string
         }
         Update: {
+          amount?: number | null
           category_slug?: string
+          commission_rate?: number | null
           created_at?: string
           customer_id?: string
           customer_name?: string
+          details?: NonNullable<Json>
           drop_location?: string
           email?: string
           id?: string
@@ -70,6 +83,8 @@ export type Database = {
           request_key?: string
           requirements?: string
           service_date?: string
+          service_option?: string
+          settlement_status?: string
           status?: string
           vehicle?: string
         }
@@ -111,6 +126,7 @@ export type Database = {
           id: string
           message: string
           name: string
+          resolved: boolean
         }
         ComputedFields: never
         Insert: {
@@ -119,6 +135,7 @@ export type Database = {
           id?: string
           message: string
           name: string
+          resolved?: boolean
         }
         Update: {
           created_at?: string
@@ -126,6 +143,7 @@ export type Database = {
           id?: string
           message?: string
           name?: string
+          resolved?: boolean
         }
         Relationships: []
       }
@@ -214,6 +232,25 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      platform_settings: {
+        Row: {
+          commission_rate: number
+          id: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          commission_rate?: number
+          id?: number
+          updated_at?: string
+        }
+        Update: {
+          commission_rate?: number
+          id?: number
+          updated_at?: string
+        }
+        Relationships: []
       }
       profiles: {
         Row: {
@@ -389,10 +426,13 @@ export type Database = {
       create_booking: {
         Args: { payload: Json }
         Returns: {
+          amount: number | null
           category_slug: string
+          commission_rate: number | null
           created_at: string
           customer_id: string
           customer_name: string
+          details: NonNullable<Json>
           drop_location: string
           email: string
           id: string
@@ -404,6 +444,8 @@ export type Database = {
           request_key: string
           requirements: string
           service_date: string
+          service_option: string
+          settlement_status: string
           status: string
           vehicle: string
         }
@@ -420,6 +462,18 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      my_booking_providers: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          booking_id: string
+          business_name: string
+          phone: string
+        }[]
+      }
+      set_booking_amount: {
+        Args: { _amount: number; _id: string; _settlement?: string }
+        Returns: undefined
       }
     }
     Enums: {

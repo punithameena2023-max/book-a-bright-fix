@@ -3,17 +3,16 @@ import { useState, useRef } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { ArrowRight, CheckCircle2, ClipboardCheck, MapPin, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, CheckCircle2, ClipboardCheck, MapPin, ShieldCheck, } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageTitle, Field } from "@/components/marketplace";
-import { categoryFor, pageHead, vehicles } from "@/lib/catalog";
+import { categoryFor, pageHead, type ExtraField } from "@/lib/catalog";
 import { catalogOptions, workspaceOptions } from "@/lib/queries";
 import { useAccount } from "@/lib/session";
 import { submitBooking } from "@/lib/marketplace.functions";
 import { bookingSchema, errorMessage, indiaToday, type BookingInput } from "@/lib/validation";
 export const Route = createFileRoute("/book/$category")({
   validateSearch: z.object({
-    vehicle: z.string().max(50).optional().default(""),
     service: z.string().max(100).optional().default(""),
   }),
   loader: async ({ params, context }) => {
@@ -33,9 +32,18 @@ function Book() {
   const category = Route.useLoaderData();
   const search = Route.useSearch();
   const { user } = useAccount();
-  const [vehicle, setVehicle] = useState(
-    vehicles.some((v) => v.name === search.vehicle) ? search.vehicle : "",
+  const [chosen, setChosen] = useState<string[]>(
+    category.groups.some((g) => g.options.includes(search.service)) ? [search.service] : [],
   );
+  function toggle(option: string) {
+    setChosen((prev) =>
+      category.multi
+        ? prev.includes(option)
+          ? prev.filter((o) => o !== option)
+          : [...prev, option]
+        : [option],
+    );
+  }
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [review, setReview] = useState<BookingInput | null>(null);
@@ -134,16 +142,20 @@ function Book() {
                 <dl className="form-grid text-sm mt-7">
                   {Object.entries({
                     Service: category.name,
+                    [category.optionLabel]: review.service_option,
                     Name: review.customer_name,
                     Mobile: review.phone,
                     Email: review.email,
-                    [category.slug === "taxi" ? "Pickup" : "Service address"]: review.pickup,
-                    ...(category.slug === "taxi"
-                      ? { "Drop location": review.drop_location, Vehicle: review.vehicle }
-                      : {}),
+                    [category.locationLabel]: review.pickup,
+                    ...(category.dropLabel ? { [category.dropLabel]: review.drop_location } : {}),
+                    ...Object.fromEntries(
+                      category.extras
+                        .filter((f) => review.details?.[f.name])
+                        .map((f) => [f.label, review.details?.[f.name] ?? ""]),
+                    ),
                     Date: review.service_date,
-                    Time: review.pickup_time,
-                    Requirements: review.requirements || "None",
+                    [category.timeLabel ?? "Preferred time"]: review.pickup_time,
+                    "Additional notes": review.requirements || "None",
                   }).map(([key, value]) => (
                     <div key={key}>
                       <dt className="text-xs text-muted-foreground mb-1">{key}</dt>
@@ -183,9 +195,14 @@ function Book() {
                   try {
                     requestKey.current ??= crypto.randomUUID();
                     const input = bookingSchema.parse({
-                      ...Object.fromEntries(new FormData(e.currentTarget)),
+                      ...Object.fromEntries([...new FormData(e.currentTarget)].filter(([k]) => !k.startsWith("x_") && k !== "opt")),
                       category_slug: category.slug,
-                      vehicle,
+                      service_option: chosen.join(", "),
+                      details: Object.fromEntries(
+                        category.extras
+                          .map((f) => [f.name, String(new FormData(e.currentTarget).get(`x_${f.name}`) ?? "").trim()])
+                          .filter(([, v]) => v),
+                      ),
                       request_key: requestKey.current,
                     });
                     setDraft(input);
@@ -195,34 +212,32 @@ function Book() {
                   }
                 }}
               >
-                {category.slug === "taxi" && (
-                  <>
-                    <h2 className="text-lg font-bold mb-5">Choose your ride</h2>
-                    <div className="grid grid-cols-2 gap-4 mb-7">
-                      {vehicles.map((v) => (
-                        <Button
+                <h2 className="text-lg font-bold mb-1">{category.optionLabel}</h2>
+                {category.note && <p className="text-xs text-muted-foreground mb-3">{category.note}</p>}
+                {category.groups.map((g) => (
+                  <fieldset key={g.label} className="mb-5">
+                    {category.groups.length > 1 && (
+                      <legend className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">
+                        {g.label}
+                      </legend>
+                    )}
+                    <div className="option-grid">
+                      {g.options.map((o) => (
+                        <button
                           type="button"
-                          key={v.name}
-                          className="vehicle-card"
-                          data-selected={vehicle === v.name}
-                          onClick={() => setVehicle(v.name)}
+                          key={o}
+                          className="option-chip"
+                          aria-pressed={chosen.includes(o)}
+                          onClick={() => toggle(o)}
                         >
-                          <img src={v.image} alt={`${v.name} representative vehicle`} loading="lazy" />
-                          <div className="vehicle-info">
-                            <h3 className="font-bold text-sm">{v.name}</h3>
-                            <span className="flex items-center gap-2 text-xs text-muted-foreground mt-2">
-                              <Users size={15} />
-                              {v.seats} seats
-                              {vehicle === v.name && (
-                                <CheckCircle2 size={17} className="text-primary ml-auto" />
-                              )}
-                            </span>
-                          </div>
-                        </Button>
+                          {chosen.includes(o) && <CheckCircle2 size={15} />}
+                          {o}
+                        </button>
                       ))}
                     </div>
-                  </>
-                )}
+                  </fieldset>
+                ))}
+                <div className="mb-7" />
                 <div className="flex items-center justify-between gap-3 mb-6">
                   <h2 className="text-lg font-bold">Your details</h2>
                   {workspace && (
@@ -258,17 +273,17 @@ function Book() {
                   </div>
                   <div className="wide">
                     <Field
-                      label={category.slug === "taxi" ? "Pickup location" : "Service address"}
+                      label={category.locationLabel}
                       name="pickup"
                       required
                       maxLength={500}
                       defaultValue={draft?.pickup ?? ""}
                     />
                   </div>
-                  {category.slug === "taxi" && (
+                  {category.dropLabel && (
                     <div className="wide">
                       <Field
-                        label="Drop location"
+                        label={category.dropLabel}
                         name="drop_location"
                         required
                         maxLength={500}
@@ -277,7 +292,7 @@ function Book() {
                     </div>
                   )}
                   <Field
-                    label={category.slug === "taxi" ? "Travel date" : "Preferred date"}
+                    label="Date"
                     name="service_date"
                     required
                     type="date"
@@ -285,19 +300,22 @@ function Book() {
                     defaultValue={draft?.service_date ?? ""}
                   />
                   <Field
-                    label={category.slug === "taxi" ? "Pickup time" : "Preferred time"}
+                    label={category.timeLabel ?? "Preferred time"}
                     name="pickup_time"
                     required
                     type="time"
                     defaultValue={draft?.pickup_time ?? ""}
                   />
+                  {category.extras.map((f) => (
+                    <ExtraInput key={f.name} field={f} value={draft?.details?.[f.name] ?? ""} />
+                  ))}
                   <div className="wide field">
-                    <label htmlFor="requirements">Additional requirements</label>
+                    <label htmlFor="requirements">Additional notes</label>
                     <textarea
                       id="requirements"
                       name="requirements"
                       maxLength={2000}
-                      defaultValue={draft?.requirements ?? search.service}
+                      defaultValue={draft?.requirements ?? ""}
                       placeholder="Anything you'd like us to know?"
                     />
                   </div>
@@ -339,5 +357,52 @@ function Book() {
         </div>
       </section>
     </>
+  );
+}
+
+function ExtraInput({ field, value }: { field: ExtraField; value: string }) {
+  const id = `x_${field.name}`;
+  const label = (
+    <label htmlFor={id}>
+      {field.label}
+      {field.required && <span className="text-primary"> *</span>}
+    </label>
+  );
+  if (field.type === "select")
+    return (
+      <div className="field">
+        {label}
+        <select id={id} name={id} defaultValue={value} required={field.required}>
+          {!field.required && !field.options?.includes("") && <option value="">Not specified</option>}
+          {field.required && <option value="">Choose…</option>}
+          {field.options?.map((o) => (
+            <option key={o} value={o}>
+              {o || "Prefer not to say"}
+            </option>
+          ))}
+        </select>
+      </div>
+    );
+  if (field.type === "textarea")
+    return (
+      <div className="wide field">
+        {label}
+        <textarea id={id} name={id} maxLength={500} defaultValue={value} required={field.required} />
+      </div>
+    );
+  return (
+    <div className="field">
+      {label}
+      <input
+        id={id}
+        name={id}
+        type={field.type === "number" ? "number" : "text"}
+        min={field.type === "number" ? 1 : undefined}
+        maxLength={500}
+        defaultValue={value}
+        required={field.required}
+        placeholder={field.placeholder}
+      />
+    </div>
   );
 }

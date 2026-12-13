@@ -6,6 +6,7 @@
 - [x] Contact, FAQ and core legal pages
 
 ## December 2026 modification
+- [ ] Review-only corrected SQL with live-schema compatibility and backup confirmation — DO NOT APPLY without explicit approval
 - [ ] Audit current application and preserve working records/routes
 - [ ] Replace password sign-in with secure email OTP; phone OTP awaits SMS provider
 - [ ] Remove public provider login/dashboard entry points; retain provider enquiry

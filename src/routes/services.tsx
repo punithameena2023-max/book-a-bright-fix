@@ -24,7 +24,7 @@ function Services() {
   const { data } = useSuspenseQuery(catalogOptions);
   const filtered = categories.filter(
     (c) =>
-      data.categories.some((row) => row.slug === c.slug) &&
+      
       `${c.name} ${c.description} ${allOptions(c).join(" ")}`.toLowerCase().includes(q.toLowerCase()),
   );
   return (
@@ -34,7 +34,7 @@ function Services() {
         description="Local expertise, a little closer to home. Find the right help in Aruppukkottai."
         kicker="EXPLORE OUR SERVICES"
       />
-      <section className="section">
+      <section className="section scroll-reveal">
         <div className="container-site">
           <form
             onSubmit={(e) => {
@@ -64,7 +64,7 @@ function Services() {
             <span className="hidden sm:block">Aruppukkottai, Tamil Nadu</span>
           </div>
           {filtered.length ? (
-            <div className="category-grid">
+            <div className="category-grid scroll-reveal-stagger">
               {filtered.map((c) => (
                 <ServiceCard key={c.slug} category={c} />
               ))}

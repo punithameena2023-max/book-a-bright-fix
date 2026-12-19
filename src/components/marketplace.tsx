@@ -4,26 +4,30 @@ import {
   ArrowRight,
   MapPin,
   ShieldCheck,
-  Zap,
   Clock3,
   Handshake,
   CheckCircle2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Category } from "@/lib/catalog";
+
 export function Brand() {
   return (
-    <Link to="/" className="brand">
-      <span className="brand-mark">
-        <Zap size={26} fill="currentColor" strokeWidth={1.5} />
-      </span>
-      <span>
-        Quick<span className="text-primary"> Service</span>
-        <span className="text-primary">.</span>
+    <Link to="/" className="brand flex items-center gap-2.5">
+      <img
+        src="/images/quick-service-logo.webp.jpeg"
+        alt="Quick Service"
+        className="h-12 w-auto max-w-[190px] object-contain"
+      />
+
+      <span className="whitespace-nowrap text-lg font-extrabold tracking-tight">
+        <span className="text-white">Quick</span>{" "}
+        <span className="text-[#14B8A6]">Service</span>
       </span>
     </Link>
   );
 }
+
 export function PageTitle({
   title,
   description,
@@ -43,9 +47,14 @@ export function PageTitle({
     </section>
   );
 }
+
 export function ServiceCard({ category }: { category: Category }) {
   return (
-    <Link to="/services/$category" params={{ category: category.slug }} className="service-card">
+    <Link
+      to="/services/$category"
+      params={{ category: category.slug }}
+      className="service-card"
+    >
       <img src={category.image} alt={category.name} loading="lazy" />
       <div className="service-card-body">
         <h3>{category.name}</h3>
@@ -58,15 +67,32 @@ export function ServiceCard({ category }: { category: Category }) {
     </Link>
   );
 }
+
 export function TrustStrip() {
   return (
     <div className="trust-strip">
       <div className="container-site trust-inner">
         {[
-          { icon: ShieldCheck, title: "Approved professionals", text: "Reviewed before they join" },
-          { icon: MapPin, title: "Local expertise", text: "Your town. Your people." },
-          { icon: Clock3, title: "Convenient booking", text: "At a time that works for you" },
-          { icon: Handshake, title: "Support that cares", text: "Here from start to finish" },
+          {
+            icon: ShieldCheck,
+            title: "Approved professionals",
+            text: "Reviewed before they join",
+          },
+          {
+            icon: MapPin,
+            title: "Local expertise",
+            text: "Your town. Your people.",
+          },
+          {
+            icon: Clock3,
+            title: "Convenient booking",
+            text: "At a time that works for you",
+          },
+          {
+            icon: Handshake,
+            title: "Support that cares",
+            text: "Here from start to finish",
+          },
         ].map((item) => (
           <div className="trust-item" key={item.title}>
             <item.icon />
@@ -80,6 +106,7 @@ export function TrustStrip() {
     </div>
   );
 }
+
 export function Steps() {
   return (
     <div className="step-grid">
@@ -104,7 +131,9 @@ export function Steps() {
           <div className="step-number">
             <item.icon size={24} />
           </div>
-          <span className="text-xs text-primary font-semibold">STEP 0{index + 1}</span>
+          <span className="text-xs text-primary font-semibold">
+            STEP 0{index + 1}
+          </span>
           <h3 className="mt-2">{item.title}</h3>
           <p>{item.text}</p>
         </div>
@@ -112,6 +141,7 @@ export function Steps() {
     </div>
   );
 }
+
 export function SectionHeading({
   title,
   description,
@@ -138,9 +168,15 @@ export function SectionHeading({
     </div>
   );
 }
+
 export function Status({ status }: { status: string }) {
-  return <span className={`status status-${status}`}>{status.replaceAll("_", " ")}</span>;
+  return (
+    <span className={`status status-${status}`}>
+      {status.replaceAll("_", " ")}
+    </span>
+  );
 }
+
 export function Field({
   label,
   name,
@@ -178,6 +214,7 @@ export function Field({
     </div>
   );
 }
+
 export function EmptyState({
   title,
   text,

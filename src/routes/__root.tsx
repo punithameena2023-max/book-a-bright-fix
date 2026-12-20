@@ -15,7 +15,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { MessageCircle, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { SessionContext } from "@/lib/session";
@@ -120,7 +120,6 @@ function ParticleNetworkBackground() {
           const a = particles[i];
           const b = particles[j];
 
-          // Prevent undefined particle access
           if (!a || !b) continue;
 
           const dx = a.x - b.x;
@@ -209,18 +208,32 @@ function FloatingContactButtons() {
   return (
     <div className="floating-contact-buttons">
       <a
-        href="https://wa.me/919345726439"
+        href="https://wa.me/919080685844"
         target="_blank"
         rel="noopener noreferrer"
         className="floating-contact whatsapp-float"
         aria-label="Chat with Quick Service on WhatsApp"
         title="WhatsApp"
       >
-        <MessageCircle size={25} strokeWidth={2.2} />
+        <svg
+          viewBox="0 0 32 32"
+          width="26"
+          height="26"
+          aria-hidden="true"
+        >
+          <path
+            d="M16 2.5A13.45 13.45 0 0 0 4.45 22.85L2.7 29.3l6.6-1.73A13.5 13.5 0 1 0 16 2.5Z"
+            fill="#25D366"
+          />
+          <path
+            d="M23.45 19.15c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.52-.16-.74.16-.22.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.57.08-.87.4-.3.32-1.14 1.11-1.14 2.7s1.17 3.13 1.33 3.35c.16.21 2.3 3.52 5.57 4.94.78.34 1.39.55 1.86.7.78.25 1.49.22 2.05.13.63-.09 1.9-.78 2.17-1.54.27-.76.27-1.41.19-1.54-.08-.13-.3-.21-.62-.38Z"
+            fill="#ffffff"
+          />
+        </svg>
       </a>
 
       <a
-        href="tel:+919345726439"
+        href="tel:+919080685844"
         className="floating-contact call-float"
         aria-label="Call Quick Service"
         title="Call Quick Service"
@@ -340,8 +353,7 @@ export const Route = createRootRouteWithContext<{
       },
       {
         rel: "icon",
-        href: "/favicon.ico",
-        type: "image/x-icon",
+        href: "/images/quick-service-logo.webp.jpeg?v=2",
       },
       {
         rel: "stylesheet",

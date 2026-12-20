@@ -15,8 +15,8 @@ import electrician from "@/assets/electrician.asset.json";
 import painting from "@/assets/painting.asset.json";
 
 export const heroUrl = "/images/quick-service-home.png";
-export const BUSINESS_PHONE = "+91 93457 26439";
-export const WHATSAPP_URL = "https://wa.me/919345726439";
+export const BUSINESS_PHONE = "+91 90806 85844";
+export const WHATSAPP_URL = "https://wa.me/919080685844";
 export const PROVIDER_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLScuWLPJMn8AnAwkRIwgFKSDLc2DJ6kBIK0C0V2xBRabcUGfGg/viewform?usp=publish-editor";
 export const TAGLINE = "Trusted local services, one quick request away.";

@@ -13,6 +13,7 @@ import ac from "@/assets/ac.asset.json";
 import plumbing from "@/assets/plumbing.asset.json";
 import electrician from "@/assets/electrician.asset.json";
 import painting from "@/assets/painting.asset.json";
+import { business } from "./business";
 
 export const heroUrl = "/images/quick-service-home.png";
 export const BUSINESS_PHONE = "+91 90806 85844";
@@ -94,7 +95,7 @@ export const categories: Category[] = [
     slug: "water",
     name: "Water Supply",
     description: "Tanker water delivered to your home, site or function.",
-    image: "/images/cat-water.png",
+    image: "/images/optimized/cat-water.webp",
     optionLabel: "Choose your water tanker capacity",
     groups: [
       {
@@ -130,7 +131,7 @@ export const categories: Category[] = [
     name: "Car, Van & Bus Travel",
     description:
       "Cars, vans and buses for local trips, outstation travel and groups.",
-    image: "/images/cat-travel.png",
+    image: "/images/optimized/cat-travel.webp",
     optionLabel: "Vehicle type",
     groups: [
       {
@@ -167,7 +168,7 @@ export const categories: Category[] = [
     slug: "auto",
     name: "Auto",
     description: "Quick auto rides around town.",
-    image: "/images/cat-auto.png",
+    image: "/images/optimized/cat-auto.webp",
     optionLabel: "Distance",
     groups: [
       {
@@ -184,7 +185,7 @@ export const categories: Category[] = [
     slug: "goods",
     name: "Mini Vehicles, Semi Trucks & Lorries",
     description: "Goods transport from small loads to full lorry loads.",
-    image: "/images/cat-mini-trucks.png",
+    image: "/images/optimized/cat-mini-trucks.webp",
     optionLabel: "Vehicle and weight capacity",
     groups: [
       {
@@ -223,7 +224,7 @@ export const categories: Category[] = [
     name: "Heavy Equipment",
     description:
       "Backhoe loaders, excavators and hydra cranes for your work site.",
-    image: "/images/cat-heavy-equipment.png",
+    image: "/images/optimized/cat-heavy-equipment.webp",
     optionLabel: "Required equipment",
     groups: [
       {
@@ -253,7 +254,7 @@ export const categories: Category[] = [
     name: "Tractor Service",
     description:
       "Tractor services for agricultural work, land preparation and transport.",
-    image: "/images/cat-tractor.png",
+    image: "/images/optimized/cat-tractor.webp",
     optionLabel: "Required service",
     groups: [
       {
@@ -288,7 +289,7 @@ export const categories: Category[] = [
     name: "Borewell Cleaning",
     description:
       "Professional borewell cleaning services with small and large service vehicles.",
-    image: "/images/borewell-small-vehicle.jpg",
+    image: "/images/optimized/borewell-small-vehicle.webp",
     optionLabel: "Choose your borewell cleaning vehicle",
     groups: [
       {
@@ -315,7 +316,7 @@ export const categories: Category[] = [
     name: "Septic Tank Cleaning",
     description:
       "Professional septic tank cleaning services with small and large vacuum tanker vehicles.",
-    image: "/images/septic-small-vehicle.jpg",
+    image: "/images/optimized/septic-small-vehicle.webp",
     optionLabel: "Choose your septic tank cleaning vehicle",
     groups: [
       {
@@ -341,7 +342,7 @@ export const categories: Category[] = [
     slug: "photography",
     name: "Photography & Videography",
     description: "Capture weddings, baby showers, shoots and events.",
-    image: "/images/marriage-shoot.jpg",
+    image: "/images/optimized/marriage-shoot.webp",
     optionLabel: "Occasion",
     groups: [
       {
@@ -377,7 +378,7 @@ export const categories: Category[] = [
     slug: "real-estate",
     name: "Real Estate Agent",
     description: "Help buying or selling houses and land.",
-    image: "/images/cat-real-estate.png",
+    image: "/images/optimized/cat-real-estate.webp",
     optionLabel: "What do you need?",
     groups: [
       {
@@ -413,7 +414,7 @@ export const categories: Category[] = [
     name: "Acting Drivers",
     description:
       "Hire a professional driver to drive your own car for local trips and outstation journeys.",
-    image: "/images/cat-acting-drivers.png",
+    image: "/images/optimized/cat-acting-drivers.webp",
     optionLabel: "Trip type",
     groups: [
       {
@@ -458,7 +459,7 @@ export const categories: Category[] = [
     name: "Marriage Services",
     description:
       "Marriage photography, bridal makeup, mehendi, pandhal and traditional wedding arrangements.",
-    image: "/images/cat-photography.png",
+    image: "/images/optimized/cat-photography.webp",
     optionLabel: "Choose your marriage service",
     groups: [
       {
@@ -505,7 +506,7 @@ export const categories: Category[] = [
     name: "Local Services",
     description:
       "Painting, plumbing, electrical, mehandi, makeup and AC mechanic services.",
-    image: "/images/cat-local-services.png",
+    image: "/images/optimized/cat-local-services.webp",
     optionLabel: "Service",
     groups: [{ label: "Service", options: localServices.map((s) => s.name) }],
     locationLabel: "Service address",
@@ -525,8 +526,14 @@ export function pageHead(
   title: string,
   description: string,
   image?: string,
+  path?: string,
 ) {
+  // Sharing previews need absolute URLs.
+  const absolute = image?.startsWith("/") ? `${business.siteUrl}${image}` : image;
   return {
+    ...(path !== undefined
+      ? { links: [{ rel: "canonical", href: `${business.siteUrl}${path}` }] }
+      : {}),
     meta: [
       { title: `${title} | Quick Service` },
       { name: "description", content: description },
@@ -536,8 +543,8 @@ export function pageHead(
       { name: "twitter:card", content: "summary_large_image" },
       ...(image
         ? [
-            { property: "og:image", content: image },
-            { name: "twitter:image", content: image },
+            { property: "og:image", content: absolute! },
+            { name: "twitter:image", content: absolute! },
           ]
         : []),
     ],

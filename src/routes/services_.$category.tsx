@@ -1,17 +1,11 @@
 
 import { useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Droplets,
-  MapPin,
-  Sparkles,
-  Truck,
-} from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 
 import { categoryFor, localServices, pageHead } from "@/lib/catalog";
+import { priceLabel } from "@/lib/business";
+import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/services_/$category")({
   loader: async ({ params }) => {
@@ -29,6 +23,7 @@ export const Route = createFileRoute("/services_/$category")({
       loaderData?.name ?? "Service unavailable",
       loaderData?.description ?? "Explore local services with Quick Service.",
       loaderData?.image,
+      loaderData ? `/services/${loaderData.slug}` : "/services",
     ),
 
   component: ServiceDetail,
@@ -246,13 +241,16 @@ function SafeServiceImage({
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-slate-950">
-      {!failed ? (
+    <div className="relative aspect-[3/2] w-full overflow-hidden bg-muted">
+      {!failed && (
         <img
           src={currentSrc}
           alt={alt}
+          width={768}
+          height={512}
           loading="lazy"
-          className="h-full w-full object-contain transition-transform duration-300"
+          decoding="async"
+          className="h-full w-full object-cover"
           onError={() => {
             if (currentSrc !== fallback) {
               setCurrentSrc(fallback);
@@ -261,16 +259,12 @@ function SafeServiceImage({
             }
           }}
         />
-      ) : (
-        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950">
-          <Sparkles className="h-10 w-10 text-white/40" />
-        </div>
       )}
     </div>
   );
 }
 
-function ServiceBanner({
+function ServiceHeader({
   name,
   description,
   image,
@@ -279,48 +273,39 @@ function ServiceBanner({
   description: string;
   image?: string;
 }) {
-  const [imageFailed, setImageFailed] = useState(false);
-
+  const t = useT();
   return (
-    <section className="relative mb-10 overflow-hidden rounded-3xl border border-border bg-slate-950 shadow-xl">
-      <div className="relative min-h-[270px] sm:min-h-[340px] lg:min-h-[410px]">
-        {image && !imageFailed && (
-          <img
-            src={image}
-            alt={`${name} services`}
-            className="absolute inset-0 h-full w-full object-cover"
-            onError={() => setImageFailed(true)}
-          />
-        )}
-
-        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-
-        <div className="relative z-10 flex min-h-[270px] max-w-3xl flex-col justify-end p-6 sm:min-h-[340px] sm:p-10 lg:min-h-[410px] lg:p-14">
-          <span className="mb-4 flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md">
-            <Sparkles size={14} />
-            Quick Service
+    <header className="mb-14 grid items-end gap-8 border-b border-border pb-12 md:grid-cols-[1.1fr_0.9fr] md:gap-12">
+      <div>
+        <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+          <Link to="/services" search={{ q: "" }} className="text-link">
+            {t("Services")}
+          </Link>
+          <span aria-hidden="true" className="mx-2">
+            /
           </span>
+          <span aria-current="page">{t(name)}</span>
+        </nav>
 
-          <h1 className="max-w-2xl text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
-            {name}
-          </h1>
+        <h1 className="mt-5 text-[clamp(36px,5vw,60px)] font-extrabold leading-[1.02] tracking-[-0.035em]">
+          {t(name)}
+        </h1>
 
-          <p className="mt-4 max-w-xl text-sm leading-7 text-white/85 sm:text-base">
-            {description}
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center gap-4 text-sm font-semibold text-white/90">
-            <span className="flex items-center gap-2">
-              <MapPin size={16} className="text-emerald-400" />
-              Local service
-            </span>
-            <span className="h-1 w-1 rounded-full bg-white/60" />
-            <span>Local help. Expert hands.</span>
-          </div>
-        </div>
+        <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-muted-foreground">
+          {t(description)}
+        </p>
       </div>
-    </section>
+
+      {image && (
+        <img
+          src={image}
+          alt=""
+          width={1672}
+          height={941}
+          className="aspect-[16/10] w-full rounded-[14px] border border-border bg-muted object-cover"
+        />
+      )}
+    </header>
   );
 }
 
@@ -328,51 +313,37 @@ function ServicePhotoCard({
   service,
   categorySlug,
   fallbackImage,
-  index,
 }: {
   service: ServiceItem;
   categorySlug: string;
   fallbackImage: string;
-  index: number;
+  index?: number;
 }) {
+  const t = useT();
   return (
     <Link
       to="/book/$category"
       params={{ category: categorySlug }}
       search={{ service: service.name }}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl"
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-foreground/40"
     >
-      <div className="relative h-60 w-full overflow-hidden bg-slate-950 sm:h-64 lg:h-72">
-        <SafeServiceImage
-          src={service.image}
-          fallback={fallbackImage}
-          alt={service.name}
-        />
+      <SafeServiceImage
+        src={service.image}
+        fallback={fallbackImage}
+        alt={t(service.name)}
+      />
 
-        <span className="absolute left-4 top-4 rounded-full border border-white/30 bg-black/55 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="text-xl font-semibold leading-snug">{t(service.name)}</h3>
 
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="text-lg font-extrabold leading-snug text-foreground sm:text-xl">
-          {service.name}
-        </h3>
-
-        <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">
-          {service.description}
+        <p className="mt-2 flex-1 text-[15px] leading-6 text-muted-foreground">
+          {t(service.description)}
         </p>
 
-        <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
-          <span className="inline-flex items-center gap-2 text-sm font-bold text-primary">
-            Select service
-            <ArrowRight size={16} />
-          </span>
-
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-primary transition-all group-hover:border-primary group-hover:bg-primary group-hover:text-white">
-            <ArrowUpRight size={18} />
-          </span>
-        </div>
+        <span className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold underline decoration-warm decoration-2 underline-offset-4 group-hover:decoration-primary">
+          {t("Book this")}
+          <ArrowRight size={16} aria-hidden="true" />
+        </span>
       </div>
     </Link>
   );
@@ -381,42 +352,37 @@ function ServicePhotoCard({
 function ServiceOptionCard({
   service,
   categorySlug,
-  index,
 }: {
   service: string;
   categorySlug: string;
-  index: number;
+  index?: number;
 }) {
+  const t = useT();
   return (
     <Link
       to="/book/$category"
       params={{ category: categorySlug }}
       search={{ service }}
-      className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition-all duration-300 hover:border-primary/50 hover:shadow-lg sm:p-6"
+      className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:border-foreground/40 sm:p-6"
     >
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-base font-extrabold text-primary">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-
-      <span className="min-w-0 flex-1">
-        <span className="block text-base font-bold text-foreground">
-          {service}
-        </span>
-        <span className="mt-1 block text-sm text-muted-foreground">
-          {categorySlug === "auto"
-            ? "Select your travel distance"
-            : "Select your driver trip option"}
+      <span className="min-w-0">
+        <span className="block text-lg font-semibold">{t(service)}</span>
+        <span className="mt-1 block text-[15px] text-muted-foreground">
+          {t(categorySlug === "auto" ? "Select your travel distance" : "Select your driver trip option")}
         </span>
       </span>
 
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border text-primary transition-all group-hover:border-primary group-hover:bg-primary group-hover:text-white">
-        <ArrowRight size={18} />
-      </span>
+      <ArrowRight
+        size={20}
+        aria-hidden="true"
+        className="shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground"
+      />
     </Link>
   );
 }
 
 function WaterTankerOptions() {
+  const t = useT();
   const [selectedTanker, setSelectedTanker] = useState<number | null>(null);
 
   const selectedTankerData =
@@ -431,40 +397,35 @@ function WaterTankerOptions() {
             type="button"
             onClick={() => setSelectedTanker(index)}
             aria-pressed={selectedTanker === index}
-            className={`group overflow-hidden rounded-2xl border-2 bg-card text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
+            className={`group overflow-hidden rounded-xl border bg-card text-left transition-colors ${
               selectedTanker === index
-                ? "border-primary shadow-lg"
-                : "border-border hover:border-primary/50"
+                ? "border-primary bg-accent shadow-[inset_0_0_0_1px_var(--primary)]"
+                : "border-border hover:border-foreground/40"
             }`}
           >
-            <div className="relative h-60 overflow-hidden bg-slate-950 sm:h-64 lg:h-72">
-              <SafeServiceImage
-                src={tanker.image}
-                fallback="/images/cat-water.png"
-                alt={tanker.name}
-              />
+            <SafeServiceImage
+              src={tanker.image}
+              fallback="/images/cat-water.png"
+              alt={t(tanker.name)}
+            />
 
-              <span className="absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-
-              {selectedTanker === index && (
-                <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white shadow-lg">
-                  <Check size={19} />
-                </span>
-              )}
-            </div>
-
-            <div className="p-5 sm:p-6">
-              <h3 className="text-lg font-extrabold text-foreground">
-                {tanker.name}
-              </h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {tanker.range}
+            <div className="p-5">
+              <h3 className="text-xl font-semibold">{t(tanker.name)}</h3>
+              <p className="mt-1 text-[15px] text-muted-foreground">
+                {t(tanker.range)}
               </p>
-              <p className="mt-4 flex items-center gap-2 text-sm font-bold text-primary">
-                {selectedTanker === index ? "Selected" : "Choose tanker"}
-                <ArrowRight size={16} />
+              <p className="mt-4 flex items-center gap-2 text-[15px] font-semibold">
+                {selectedTanker === index ? (
+                  <>
+                    <Check size={16} aria-hidden="true" />
+                    {t("Selected")}
+                  </>
+                ) : (
+                  <>
+                    {t("Choose size")}
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </>
+                )}
               </p>
             </div>
           </button>
@@ -472,19 +433,12 @@ function WaterTankerOptions() {
       </div>
 
       {selectedTankerData && (
-        <div className="mt-8 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-8">
-          <div className="mb-6 flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <Droplets size={22} />
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-foreground sm:text-2xl">
-                Select Water Quantity
-              </h3>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {selectedTankerData.name} – {selectedTankerData.range}
-              </p>
-            </div>
+        <div className="mt-8 rounded-xl border border-border bg-card p-5 sm:p-8">
+          <div className="mb-6">
+            <h3 className="text-2xl font-semibold">{t("How much water?")}</h3>
+            <p className="mt-1 text-[15px] text-muted-foreground">
+              {t(selectedTankerData.name)}, {t(selectedTankerData.range)}
+            </p>
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -494,9 +448,9 @@ function WaterTankerOptions() {
                 to="/book/$category"
                 params={{ category: "water" }}
                 search={{ service: quantity }}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-primary/40 px-3 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-foreground/25 px-3 py-3 text-[15px] font-semibold transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
               >
-                {quantity}
+                {t(quantity)}
                 <ArrowRight size={15} />
               </Link>
             ))}
@@ -509,6 +463,8 @@ function WaterTankerOptions() {
 
 function ServiceDetail() {
   const category = Route.useLoaderData();
+  const t = useT();
+  const price = priceLabel(category.slug);
 
   const services: ServiceItem[] =
     category.slug === "local"
@@ -540,7 +496,7 @@ function ServiceDetail() {
   return (
     <section className="section">
       <div className="container-site">
-        <ServiceBanner
+        <ServiceHeader
           name={category.name}
           description={category.description}
           image={category.image}
@@ -548,24 +504,18 @@ function ServiceDetail() {
 
         <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primary">
-              <Sparkles size={14} />
-              Explore our services
-            </p>
-
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-              {isWater
-                ? "Choose Your Water Tanker"
-                : `Choose Your ${category.name}`}
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              {t(isWater ? "Choose a tanker size" : "Choose an option")}
             </h2>
 
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Select an option below to continue with your booking.
+            <p className="mt-2 text-base text-muted-foreground">
+              {t("Pick one to start your booking.")}
+              {price && <strong className="ml-2 text-foreground">{t("From {price}", { price })}</strong>}
             </p>
           </div>
 
-          <span className="w-fit rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold text-muted-foreground">
-            {serviceCount} options
+          <span className="text-[15px] text-muted-foreground">
+            {t(serviceCount === 1 ? "{n} option" : "{n} options", { n: serviceCount })}
           </span>
         </div>
 
@@ -597,24 +547,17 @@ function ServiceDetail() {
         )}
 
         {category.note && (
-          <div className="mt-8 rounded-2xl border border-border bg-card/70 p-5 text-sm leading-6 text-muted-foreground sm:p-6">
-            {category.note}
+          <div className="mt-8 rounded-xl border border-dashed border-foreground/25 p-5 text-[15px] leading-6 text-muted-foreground sm:p-6">
+            {t(category.note)}
           </div>
         )}
 
-        <div className="mt-10 rounded-2xl border border-border bg-card/70 p-6 text-center sm:p-8">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <Truck size={22} />
-          </div>
-
-          <p className="mt-4 text-base font-bold text-foreground">
-            Need help choosing a service?
-          </p>
-
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            Select the option that matches your requirement to continue.
-          </p>
-        </div>
+        <p className="mt-12 border-t border-border pt-6 text-base text-muted-foreground">
+          {t("Not sure which to pick? Call")}{" "}
+          <a className="text-link" href="tel:+919080685844">
+            +91 90806 85844
+          </a>
+        </p>
       </div>
     </section>
   );

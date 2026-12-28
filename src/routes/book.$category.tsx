@@ -9,12 +9,17 @@ import {
   CheckCircle2,
   ClipboardCheck,
   MapPin,
+  MessageCircle,
   ShieldCheck,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { PageTitle, Field } from "@/components/marketplace";
-import { categoryFor, pageHead, type ExtraField } from "@/lib/catalog";
+import { categoryFor, pageHead, type Category, type ExtraField } from "@/lib/catalog";
+import { OutageNotice } from "@/components/outage-notice";
+import { useBackendDown } from "@/lib/backend";
+import { business } from "@/lib/business";
+import { useT } from "@/lib/i18n";
 import { workspaceOptions } from "@/lib/queries";
 import { useAccount } from "@/lib/session";
 import { submitBooking } from "@/lib/marketplace.functions";
@@ -87,8 +92,32 @@ function generateRequestKey(): string {
   ].join("-");
 }
 
+function bookingSummary(category: Category, input: BookingInput): [string, string][] {
+  const rows = {
+    Service: category.name,
+    [category.optionLabel]: input.service_option,
+    Name: input.customer_name,
+    Mobile: input.phone,
+    Email: input.email,
+    [category.locationLabel]: input.pickup,
+    ...(category.dropLabel ? { [category.dropLabel]: input.drop_location } : {}),
+    ...Object.fromEntries(
+      category.extras
+        .filter((field) => input.details?.[field.name])
+        .map((field) => [field.label, input.details?.[field.name] ?? ""]),
+    ),
+    Date: input.service_date,
+    [category.timeLabel ?? "Preferred time"]: input.pickup_time,
+    "Additional notes": input.requirements || "None",
+  };
+  return Object.entries(rows).map(([label, value]) => [label, String(value ?? "")]);
+}
+
 function Book() {
   const category = Route.useLoaderData();
+  const t = useT();
+  const down = useBackendDown();
+  const [sentOnWhatsApp, setSentOnWhatsApp] = useState(false);
   const search = Route.useSearch();
   const { user } = useAccount();
 
@@ -191,16 +220,16 @@ function Book() {
             <CheckCircle2 className="text-primary mx-auto" size={56} />
 
             <h2 className="text-2xl font-bold mt-6">
-              Your booking request is saved.
+              {t("Your booking request is saved.")}
             </h2>
 
             <p className="text-sm text-muted-foreground mt-3">
-              Our team will review availability and your requirements.
+              {t("Our team will review availability and your requirements.")}
             </p>
 
             <div className="my-7 py-6 border-y border-border">
               <p className="text-xs text-muted-foreground">
-                YOUR BOOKING REFERENCE
+                {t("YOUR BOOKING REFERENCE")}
               </p>
 
               <strong className="text-2xl font-extrabold block mt-2">
@@ -209,13 +238,12 @@ function Book() {
             </div>
 
             <p className="notice mb-7">
-              Your request is pending review, not yet a confirmed appointment.
-              Track updates and message our team in your account.
+              {t("Your request is pending review, not yet a confirmed appointment. Track updates and message our team in your account.")}
             </p>
 
             <Button asChild>
               <Link to="/dashboard">
-                View my bookings
+                {t("View my bookings")}
                 <ArrowRight />
               </Link>
             </Button>
@@ -228,7 +256,7 @@ function Book() {
   return (
     <>
       <PageTitle
-        title={`Book ${category.name}`}
+        title={t("Book {name}", { name: t(category.name) })}
         description="A few details now. A little less on your to-do list."
         kicker="YOUR SERVICE REQUEST"
       />
@@ -236,25 +264,32 @@ function Book() {
       <section className="section">
         <div className="container-site grid grid-cols-[1fr_340px] gap-8 booking-layout">
           <div>
-            {!user && (
+            {down && (
+              <OutageNotice
+                className="mb-6"
+                message="Fill in the form below and send it to our team on WhatsApp, or call us."
+              />
+            )}
+
+            {!user && !down && (
               <div className="notice mb-6">
-                You can explore the form below.{" "}
+                {t("You can explore the form below.")}{" "}
                 <Link
                   to="/auth"
                   search={{ mode: "login" }}
                   className="underline font-bold"
                 >
-                  Log in
+                  {t("Log in")}
                 </Link>{" "}
-                or{" "}
+                {t("or")}{" "}
                 <Link
                   to="/auth"
                   search={{ mode: "signup" }}
                   className="underline font-bold"
                 >
-                  create an account
+                  {t("create an account")}
                 </Link>{" "}
-                to submit your booking.
+                {t("to submit your booking.")}
               </div>
             )}
 
@@ -263,57 +298,36 @@ function Book() {
                 <div className="flex items-center gap-3">
                   <ClipboardCheck className="text-primary" />
                   <h2 className="text-xl font-bold">
-                    One last look before we send it.
+                    {t("One last look before we send it.")}
                   </h2>
                 </div>
 
                 <dl className="form-grid text-sm mt-7">
-                  {Object.entries({
-                    Service: category.name,
-                    [category.optionLabel]: review.service_option,
-                    Name: review.customer_name,
-                    Mobile: review.phone,
-                    Email: review.email,
-                    [category.locationLabel]: review.pickup,
-                    ...(category.dropLabel
-                      ? { [category.dropLabel]: review.drop_location }
-                      : {}),
-                    ...Object.fromEntries(
-                      category.extras
-                        .filter((field) => review.details?.[field.name])
-                        .map((field) => [
-                          field.label,
-                          review.details?.[field.name] ?? "",
-                        ]),
-                    ),
-                    Date: review.service_date,
-                    [category.timeLabel ?? "Preferred time"]:
-                      review.pickup_time,
-                    "Additional notes": review.requirements || "None",
-                  }).map(([key, value]) => (
-                    <div key={key}>
-                      <dt className="text-xs text-muted-foreground mb-1">
-                        {key}
-                      </dt>
-                      <dd className="break-words">{value}</dd>
+                  {bookingSummary(category, review).map(([label, value]) => (
+                    <div key={label}>
+                      <dt className="text-xs text-muted-foreground mb-1">{t(label)}</dt>
+                      <dd className="break-words">
+                        {label === "Service" || label === category.optionLabel || value === "None"
+                          ? value.split(", ").map((part) => t(part)).join(", ")
+                          : value}
+                      </dd>
                     </div>
                   ))}
                 </dl>
 
                 <p className="text-xs text-muted-foreground leading-6 mt-7">
-                  Availability and the quote will be confirmed by our team.
-                  No payment is taken now.
+                  {t("Availability and the quote will be confirmed by our team. No payment is taken now.")}
                 </p>
 
                 {error && (
                   <div role="alert" className="alert-error mt-5">
-                    {error}
+                    {t(error)}
                   </div>
                 )}
 
                 <div className="flex gap-3 mt-6">
                   <Button disabled={busy} onClick={confirm}>
-                    {busy ? "Submitting…" : "Confirm booking request"}
+                    {t(busy ? "Submitting…" : "Confirm booking request")}
                     <ArrowRight />
                   </Button>
 
@@ -322,7 +336,7 @@ function Book() {
                     disabled={busy}
                     onClick={() => setReview(null)}
                   >
-                    Edit details
+                    {t("Edit details")}
                   </Button>
                 </div>
               </div>
@@ -334,7 +348,7 @@ function Book() {
                   event.preventDefault();
                   setError("");
 
-                  if (!user) {
+                  if (!user && !down) {
                     setError(
                       "Please log in before submitting your booking.",
                     );
@@ -374,6 +388,24 @@ function Book() {
                     });
 
                     setDraft(input);
+
+                    if (down) {
+                      // No database to save to, so the request goes to the team directly.
+                      const text = [
+                        "Booking request from the website",
+                        ...bookingSummary(category, input).map(
+                          ([label, value]) => `${label}: ${value}`,
+                        ),
+                      ].join("\n");
+                      window.open(
+                        `${business.whatsappUrl}?text=${encodeURIComponent(text)}`,
+                        "_blank",
+                        "noopener",
+                      );
+                      setSentOnWhatsApp(true);
+                      return;
+                    }
+
                     setReview(input);
                   } catch (err) {
                     setError(errorMessage(err));
@@ -381,12 +413,12 @@ function Book() {
                 }}
               >
                 <h2 className="text-lg font-bold mb-1">
-                  {category.optionLabel}
+                  {t(category.optionLabel)}
                 </h2>
 
                 {category.note && (
                   <p className="text-xs text-muted-foreground mb-3">
-                    {category.note}
+                    {t(category.note)}
                   </p>
                 )}
 
@@ -394,7 +426,7 @@ function Book() {
                   <fieldset key={group.label} className="mb-5">
                     {category.groups.length > 1 && (
                       <legend className="text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">
-                        {group.label}
+                        {t(group.label)}
                       </legend>
                     )}
 
@@ -410,7 +442,7 @@ function Book() {
                           {chosen.includes(option) && (
                             <CheckCircle2 size={15} />
                           )}
-                          {option}
+                          {t(option)}
                         </button>
                       ))}
                     </div>
@@ -420,7 +452,7 @@ function Book() {
                 <div className="mb-7" />
 
                 <div className="flex items-center justify-between gap-3 mb-6">
-                  <h2 className="text-lg font-bold">Your details</h2>
+                  <h2 className="text-lg font-bold">{t("Your details")}</h2>
 
                   {workspace && (
                     <Button
@@ -429,7 +461,7 @@ function Book() {
                       type="button"
                       onClick={useSaved}
                     >
-                      Use saved details
+                      {t("Use saved details")}
                     </Button>
                   )}
                 </div>
@@ -511,7 +543,7 @@ function Book() {
 
                   <div className="wide field">
                     <label htmlFor="requirements">
-                      Additional notes
+                      {t("Additional notes")}
                     </label>
 
                     <textarea
@@ -519,21 +551,28 @@ function Book() {
                       name="requirements"
                       maxLength={2000}
                       defaultValue={draft?.requirements ?? ""}
-                      placeholder="Anything you'd like us to know?"
+                      placeholder={t("Anything you'd like us to know?")}
                     />
                   </div>
                 </div>
 
                 {error && (
                   <div role="alert" className="alert-error mt-5">
-                    {error}
+                    {t(error)}
                   </div>
                 )}
 
                 <Button type="submit" className="h-11 mt-6">
-                  Review booking
-                  <ArrowRight />
+                  {down && <MessageCircle />}
+                  {t(down ? "Send request on WhatsApp" : "Review booking")}
+                  {!down && <ArrowRight />}
                 </Button>
+
+                {down && sentOnWhatsApp && (
+                  <p role="status" className="mt-3 text-sm font-semibold">
+                    {t("WhatsApp opened with your details. Press send there to reach our team.")}
+                  </p>
+                )}
               </form>
             )}
           </div>
@@ -546,27 +585,26 @@ function Book() {
             />
 
             <h2 className="font-bold text-xl mt-5">
-              {category.name}
+              {t(category.name)}
             </h2>
 
             <p className="text-sm text-muted-foreground leading-7 mt-2">
-              {category.description}
+              {t(category.description)}
             </p>
 
             <div className="mt-5 flex gap-2 text-sm items-center">
               <MapPin size={17} className="text-primary" />
-              Aruppukkottai, Tamil Nadu
+              {t("Aruppukkottai, Tamil Nadu")}
             </div>
 
             <div className="border-t border-border mt-6 pt-6">
               <div className="flex gap-2 items-center text-sm font-semibold">
                 <ShieldCheck size={18} className="text-primary" />
-                A request, without the pressure.
+                {t("A request, without the pressure.")}
               </div>
 
               <p className="text-xs text-muted-foreground leading-6 mt-3">
-                Your request goes to our team. We'll confirm the provider,
-                availability and quote before your service.
+                {t("Your request goes to our team. We'll confirm the provider, availability and quote before your service.")}
               </p>
             </div>
           </aside>
@@ -583,11 +621,12 @@ function ExtraInput({
   field: ExtraField;
   value: string;
 }) {
+  const t = useT();
   const id = `x_${field.name}`;
 
   const label = (
     <label htmlFor={id}>
-      {field.label}
+      {t(field.label)}
       {field.required && <span className="text-primary"> *</span>}
     </label>
   );
@@ -604,14 +643,14 @@ function ExtraInput({
           required={field.required}
         >
           {!field.required && !field.options?.includes("") && (
-            <option value="">Not specified</option>
+            <option value="">{t("Not specified")}</option>
           )}
 
-          {field.required && <option value="">Choose…</option>}
+          {field.required && <option value="">{t("Choose…")}</option>}
 
           {field.options?.map((option) => (
             <option key={option} value={option}>
-              {option || "Prefer not to say"}
+              {t(option || "Prefer not to say")}
             </option>
           ))}
         </select>
@@ -647,7 +686,7 @@ function ExtraInput({
         maxLength={500}
         defaultValue={value}
         required={field.required}
-        placeholder={field.placeholder}
+        placeholder={field.placeholder && t(field.placeholder)}
       />
     </div>
   );

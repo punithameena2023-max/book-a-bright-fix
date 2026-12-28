@@ -21,11 +21,13 @@ import { Route as ProviderRouteImport } from './routes/provider'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TipsRouteImport } from './routes/tips'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedJobsRouteImport } from './routes/_authenticated/jobs'
 import { Route as BookCategoryRouteImport } from './routes/book.$category'
 import { Route as ServicesCategoryRouteImport } from './routes/services_.$category'
+import { Route as TipsSlugRouteImport } from './routes/tips_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -86,6 +88,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TipsRoute = TipsRouteImport.update({
+  id: '/tips',
+  path: '/tips',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -111,6 +118,11 @@ const ServicesCategoryRoute = ServicesCategoryRouteImport.update({
   path: '/services/$category',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TipsSlugRoute = TipsSlugRouteImport.update({
+  id: '/tips_/$slug',
+  path: '/tips/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -124,11 +136,13 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
+  '/tips': typeof TipsRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/jobs': typeof AuthenticatedJobsRoute
   '/book/$category': typeof BookCategoryRoute
   '/services/$category': typeof ServicesCategoryRoute
+  '/tips/$slug': typeof TipsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -142,11 +156,13 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
+  '/tips': typeof TipsRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/jobs': typeof AuthenticatedJobsRoute
   '/book/$category': typeof BookCategoryRoute
   '/services/$category': typeof ServicesCategoryRoute
+  '/tips/$slug': typeof TipsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -162,11 +178,13 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
+  '/tips': typeof TipsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/jobs': typeof AuthenticatedJobsRoute
   '/book/$category': typeof BookCategoryRoute
   '/services_/$category': typeof ServicesCategoryRoute
+  '/tips_/$slug': typeof TipsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -182,11 +200,13 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/services'
     | '/terms'
+    | '/tips'
     | '/admin'
     | '/dashboard'
     | '/jobs'
     | '/book/$category'
     | '/services/$category'
+    | '/tips/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -200,11 +220,13 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/services'
     | '/terms'
+    | '/tips'
     | '/admin'
     | '/dashboard'
     | '/jobs'
     | '/book/$category'
     | '/services/$category'
+    | '/tips/$slug'
   id:
     | '__root__'
     | '/'
@@ -219,11 +241,13 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/services'
     | '/terms'
+    | '/tips'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
     | '/_authenticated/jobs'
     | '/book/$category'
     | '/services_/$category'
+    | '/tips_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -239,8 +263,10 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   ServicesRoute: typeof ServicesRoute
   TermsRoute: typeof TermsRoute
+  TipsRoute: typeof TipsRoute
   BookCategoryRoute: typeof BookCategoryRoute
   ServicesCategoryRoute: typeof ServicesCategoryRoute
+  TipsSlugRoute: typeof TipsSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -329,6 +355,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tips': {
+      id: '/tips'
+      path: '/tips'
+      fullPath: '/tips'
+      preLoaderRoute: typeof TipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
       path: '/admin'
@@ -364,6 +397,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesCategoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tips_/$slug': {
+      id: '/tips_/$slug'
+      path: '/tips/$slug'
+      fullPath: '/tips/$slug'
+      preLoaderRoute: typeof TipsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -395,8 +435,10 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   ServicesRoute: ServicesRoute,
   TermsRoute: TermsRoute,
+  TipsRoute: TipsRoute,
   BookCategoryRoute: BookCategoryRoute,
   ServicesCategoryRoute: ServicesCategoryRoute,
+  TipsSlugRoute: TipsSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

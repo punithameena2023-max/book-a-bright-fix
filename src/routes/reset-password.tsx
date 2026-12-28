@@ -6,6 +6,7 @@ import { Field, PageTitle } from "@/components/marketplace";
 import { pageHead } from "@/lib/catalog";
 import { errorMessage } from "@/lib/validation";
 import { supabase } from "@/integrations/supabase/client";
+import { useT } from "@/lib/i18n";
 export const Route = createFileRoute("/reset-password")({
   head: () =>
     pageHead("Reset Your Password", "Securely set a new password for your Quick Service account."),
@@ -16,6 +17,7 @@ function Reset() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
+  const t = useT();
   useEffect(() => {
     setRecovery(new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery");
   }, []);
@@ -26,16 +28,15 @@ function Reset() {
         <div className="container-site">
           <div className="form-panel max-w-md mx-auto">
             {recovery === null ? (
-              <p>Checking your reset link…</p>
+              <p>{t("Checking your reset link…")}</p>
             ) : !recovery ? (
               <>
                 <p className="text-sm text-muted-foreground leading-7">
-                  Open this page using the password reset link in your email. The link may have
-                  expired or already been used.
+                  {t("Open this page using the password reset link in your email. The link may have expired or already been used.")}
                 </p>
                 <Button asChild className="mt-6">
                   <Link to="/auth" search={{ mode: "forgot" }}>
-                    Request a new link
+                    {t("Request a new link")}
                   </Link>
                 </Button>
               </>
@@ -65,7 +66,7 @@ function Reset() {
                   }
                 }}
               >
-                <h2 className="text-xl font-bold">Choose your new password</h2>
+                <h2 className="text-xl font-bold">{t("Choose your new password")}</h2>
                 <Field
                   label="New password"
                   name="password"
@@ -82,11 +83,11 @@ function Reset() {
                 />
                 {error && (
                   <div role="alert" className="alert-error">
-                    {error}
+                    {t(error)}
                   </div>
                 )}
                 <Button disabled={busy} type="submit">
-                  {busy ? "Updating…" : "Update password"}
+                  {t(busy ? "Updating…" : "Update password")}
                 </Button>
               </form>
             )}

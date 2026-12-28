@@ -1,13 +1,16 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { z } from "zod";
-import { LockKeyhole, ArrowRight, Mail, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Mail, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, PageTitle } from "@/components/marketplace";
 import { pageHead } from "@/lib/catalog";
 import { emailSchema, errorMessage } from "@/lib/validation";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/lib/session";
+import { OutageNotice } from "@/components/outage-notice";
+import { useBackendDown } from "@/lib/backend";
+import { useT } from "@/lib/i18n";
 export const Route = createFileRoute("/auth")({
   validateSearch: z.object({
     mode: z.enum(["login", "signup", "forgot"]).optional().default("login"),
@@ -21,6 +24,8 @@ export const Route = createFileRoute("/auth")({
 });
 function Auth() {
   const { mode } = Route.useSearch();
+  const t = useT();
+  const down = useBackendDown();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -51,21 +56,26 @@ function Auth() {
       />
       <section className="section bg-muted">
         <div className="container-site">
+          {down && (
+            <OutageNotice
+              className="mx-auto mb-6 max-w-md"
+              message="Log in and sign up will not work right now. To book, call or message us."
+            />
+          )}
           <div className="form-panel max-w-md mx-auto">
-            <div className="size-12 rounded-lg bg-accent text-primary flex items-center justify-center mb-5">
-              <LockKeyhole />
-            </div>
             <h2 className="text-2xl font-bold">
-              {mode === "signup"
-                ? "Create your account"
-                : mode === "forgot"
-                  ? "Reset your password"
-                  : "Log in"}
+              {t(
+                mode === "signup"
+                  ? "Create your account"
+                  : mode === "forgot"
+                    ? "Reset your password"
+                    : "Log in",
+              )}
             </h2>
             {success ? (
               <div className="notice mt-6" role="status">
                 <CheckCircle2 size={24} className="mb-3" />
-                {success}
+                {t(success)}
               </div>
             ) : (
               <form
@@ -143,55 +153,57 @@ function Auth() {
                       autoComplete={mode === "login" ? "current-password" : "new-password"}
                     />
                     {mode === "signup" && (
-                      <p className="text-xs text-muted-foreground">Use at least 8 characters.</p>
+                      <p className="text-xs text-muted-foreground">{t("Use at least 8 characters.")}</p>
                     )}
                   </>
                 )}
                 {mode === "login" && (
                   <div className="text-right">
                     <Link to="/auth" search={{ mode: "forgot" }} className="text-xs text-primary">
-                      Forgot password?
+                      {t("Forgot password?")}
                     </Link>
                   </div>
                 )}
                 {mode === "signup" && (
                   <p className="text-xs text-muted-foreground leading-6">
-                    By creating an account, you agree to our{" "}
+                    {t("By creating an account, you agree to our")}{" "}
                     <Link to="/terms" className="text-primary underline">
-                      Terms
+                      {t("Terms")}
                     </Link>{" "}
-                    and{" "}
+                    {t("and")}{" "}
                     <Link to="/privacy" className="text-primary underline">
-                      Privacy Policy
+                      {t("Privacy Policy")}
                     </Link>
                     .
                   </p>
                 )}
                 {error && (
                   <div className="alert-error" role="alert">
-                    {error}
+                    {t(error)}
                   </div>
                 )}
-                <Button disabled={busy} type="submit" className="w-full h-11">
-                  {busy
-                    ? "Please wait…"
-                    : mode === "signup"
-                      ? "Create account"
-                      : mode === "forgot"
-                        ? "Send reset link"
-                        : "Log in"}
+                <Button disabled={busy || down} type="submit" className="w-full h-11">
+                  {t(
+                    busy
+                      ? "Please wait…"
+                      : mode === "signup"
+                        ? "Create account"
+                        : mode === "forgot"
+                          ? "Send reset link"
+                          : "Log in",
+                  )}
                   {mode === "forgot" ? <Mail /> : <ArrowRight />}
                 </Button>
               </form>
             )}
             <p className="text-sm text-muted-foreground mt-6 text-center">
-              {mode === "signup" ? "Already part of the community? " : "New to Quick Service? "}
+              {t(mode === "signup" ? "Already part of the community?" : "New to Quick Service?")}{" "}
               <Link
                 to="/auth"
                 search={{ mode: mode === "signup" ? "login" : "signup" }}
                 className="text-primary font-semibold"
               >
-                {mode === "signup" ? "Log in" : "Sign up"}
+                {t(mode === "signup" ? "Log in" : "Sign up")}
               </Link>
             </p>
             {mode === "forgot" && (
@@ -200,12 +212,11 @@ function Auth() {
                 search={{ mode: "login" }}
                 className="block text-center text-primary text-sm mt-4"
               >
-                Back to log in
+                {t("Back to log in")}
               </Link>
             )}
             <p className="text-[11px] text-muted-foreground mt-7 pt-5 border-t border-border leading-6">
-              Email sign-in is available. Mobile sign-in and SMS verification are not yet
-              configured.
+              {t("Email sign-in is available. Mobile sign-in and SMS verification are not yet configured.")}
             </p>
           </div>
         </div>

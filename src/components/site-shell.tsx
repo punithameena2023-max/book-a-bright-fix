@@ -1,13 +1,18 @@
 import { useState } from "react";
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Menu, X, MapPin, ArrowRight, UserRound, LogOut } from "lucide-react";
+import { Menu, X, UserRound, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Brand } from "./marketplace";
+import { AnnouncementBar, SocialLinks } from "./business-sections";
+import { business } from "@/lib/business";
+import { useLanguage, useT } from "@/lib/i18n";
 import { useAccount } from "@/lib/session";
 import { supabase } from "@/integrations/supabase/client";
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
+  const t = useT();
+  const { lang, setLang } = useLanguage();
   const { user } = useAccount();
   const queryClient = useQueryClient();
   const router = useRouter();
@@ -28,6 +33,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   }
   return (
     <>
+      <AnnouncementBar />
       <header className="site-header">
         <div className="container-site flex items-center justify-between gap-6">
           <Brand />
@@ -39,18 +45,27 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 {...(item.to === "/services" ? { search: { q: "" } } : {})}
                 className={`nav-link ${pathname === item.to ? "active" : ""}`}
               >
-                {item.name}
+                {t(item.name)}
               </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              className="lang-toggle"
+              lang={lang === "en" ? "ta" : "en"}
+              onClick={() => setLang(lang === "en" ? "ta" : "en")}
+              aria-label={lang === "en" ? "தமிழில் படிக்க" : "Read in English"}
+            >
+              {lang === "en" ? "தமிழ்" : "English"}
+            </button>
             <div className="header-account flex items-center gap-3">
               {user ? (
                 <>
                   <Button asChild variant="ghost">
                     <Link to="/dashboard">
                       <UserRound />
-                      My account
+                      {t("My account")}
                     </Link>
                   </Button>
                   <Button
@@ -67,13 +82,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 <>
                   <Button variant="ghost" asChild>
                     <Link to="/auth" search={{ mode: "login" }}>
-                      Log in
+                      {t("Log in")}
                     </Link>
                   </Button>
-                  <Button asChild className="px-5 h-10">
+                  <Button asChild className="h-10 px-5">
                     <Link to="/auth" search={{ mode: "signup" }}>
-                      Sign up
-                      <ArrowRight size={15} />
+                      {t("Sign up")}
                     </Link>
                   </Button>
                 </>
@@ -92,103 +106,112 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       {open && (
-        <nav
-          className="border-b border-border bg-background px-6 py-4 flex flex-col gap-3"
-          aria-label="Mobile navigation"
-        >
+        <nav className="mobile-menu" aria-label="Mobile navigation">
           {nav.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               {...(item.to === "/services" ? { search: { q: "" } } : {})}
               onClick={() => setOpen(false)}
-              className="nav-link"
+              className={`nav-link ${pathname === item.to ? "active" : ""}`}
             >
-              {item.name}
+              {t(item.name)}
             </Link>
           ))}
+          <div className="btn-row">
           <Button asChild>
             <Link
               to={user ? "/dashboard" : "/auth"}
               {...(!user ? { search: { mode: "login" as const } } : {})}
               onClick={() => setOpen(false)}
             >
-              {user ? "My account" : "Log in / Sign up"}
+              {t(user ? "My account" : "Log in / Sign up")}
             </Link>
           </Button>
           {user && (
             <Button variant="outline" onClick={signOut}>
-              Sign out
+              {t("Sign out")}
             </Button>
           )}
+          </div>
         </nav>
       )}
-      <main>{children}</main>
+      <main id="main" tabIndex={-1}>
+        {children}
+      </main>
       <footer className="footer">
         <div className="container-site">
           <div className="footer-grid">
             <div>
-              <div className="text-on-photo">
+              <div style={{ color: "var(--on-photo)" }}>
                 <Brand />
               </div>
-              <p className="text-sm leading-7 mt-4 max-w-72">
-                Your Local Services, Just One Click Away.
+              <p className="mt-5 max-w-72 text-[15px] leading-7">
+                {t("Local services for Aruppukkottai, booked from one page and confirmed by our team.")}
               </p>
-              <p className="text-xs mt-3 leading-6 max-w-72">
-                Connecting our community with the people who make everyday life easier.
+              <p className="mt-5 text-[15px] leading-7">
+                <a href={business.phoneHref}>{business.phone}</a>
+                <br />
+                {business.email && (
+                  <>
+                    <a href={`mailto:${business.email}`}>{business.email}</a>
+                    <br />
+                  </>
+                )}
+                {business.address || t("Aruppukkottai, Tamil Nadu")}
+                {business.hours && (
+                  <>
+                    <br />
+                    {business.hours}
+                  </>
+                )}
               </p>
-              <div className="flex gap-2 items-center text-xs mt-5">
-                <MapPin size={15} />
-                Aruppukkottai, Tamil Nadu, India
-              </div>
+              <SocialLinks className="mt-5" />
             </div>
             <div>
-              <h4>Explore</h4>
+              <h4>{t("Explore")}</h4>
               <div className="footer-links">
                 <Link to="/services" search={{ q: "" }}>
-                  All services
+                  {t("All services")}
                 </Link>
-                <Link to="/how-it-works">How it works</Link>
-                <Link to="/about">About Quick Service</Link>
-                <Link to="/provider">Become a provider</Link>
+                <Link to="/how-it-works">{t("How it works")}</Link>
+                <Link to="/tips">{t("Guides")}</Link>
+                <Link to="/about">{t("About")}</Link>
+                <Link to="/provider">{t("Become a provider")}</Link>
               </div>
             </div>
             <div>
-              <h4>Here to help</h4>
+              <h4>{t("Help")}</h4>
               <div className="footer-links">
-                <Link to="/contact">Contact us</Link>
-                <Link to="/faq">Frequently asked questions</Link>
-                <Link to="/dashboard">My bookings</Link>
-                <Link to="/admin">Business dashboard</Link>
+                <Link to="/contact">{t("Contact")}</Link>
+                <Link to="/faq">{t("FAQ")}</Link>
+                <Link to="/dashboard">{t("My bookings")}</Link>
+                <Link to="/admin">{t("Business dashboard")}</Link>
               </div>
             </div>
             <div>
-              <h4>Made for your neighbourhood</h4>
-              <p className="text-xs leading-6">
-                Starting in Aruppukkottai.
-                <br />
-                Growing with our community.
-              </p>
-              <Button asChild variant="outline" className="mt-5">
-                <Link to="/contact">
-                  Get in touch
-                  <ArrowUpRightSmall />
-                </Link>
-              </Button>
+              <h4>{t("Legal")}</h4>
+              <div className="footer-links">
+                <Link to="/privacy">{t("Privacy policy")}</Link>
+                <Link to="/terms">{t("Terms & conditions")}</Link>
+              </div>
             </div>
           </div>
-          <div className="footer-bottom">
+          <div className="footer-wordmark" aria-hidden="true">
+            Quick Service
+          </div>
+        </div>
+        <div style={{ background: "var(--ink)", position: "relative" }}>
+          <div className="container-site footer-bottom">
             <span>© {new Date().getFullYear()} Quick Service. All rights reserved.</span>
-            <div className="flex gap-6">
-              <Link to="/privacy">Privacy Policy</Link>
-              <Link to="/terms">Terms & Conditions</Link>
-            </div>
+            {business.credentials.map((item) => (
+              <span key={item.label}>
+                {item.label}: {item.value}
+              </span>
+            ))}
           </div>
         </div>
       </footer>
     </>
   );
-}
-function ArrowUpRightSmall() {
-  return <ArrowRight size={14} />;
 }

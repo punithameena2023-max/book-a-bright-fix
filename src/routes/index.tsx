@@ -1,302 +1,153 @@
-
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import {
-  ArrowRight,
-  MapPin,
-  Search,
-  CheckCircle2,
-  ShieldCheck,
-  Sparkles,
-  ArrowUpRight,
-} from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { heroUrl, categories, pageHead } from "@/lib/catalog";
+import { ServiceExplorer, SectionHeading, Steps } from "@/components/marketplace";
 import {
-  ServiceCard,
-  SectionHeading,
-  TrustStrip,
-  Steps,
-} from "@/components/marketplace";
+  AreaSection,
+  FaqSection,
+  FeedbackSection,
+  GuidesSection,
+  ShowcaseSection,
+  TrustSection,
+} from "@/components/home-sections";
+import { Gallery, Testimonials } from "@/components/business-sections";
+import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
-      "Your Trusted Local Services",
-      "Trusted local services, one quick request away. Water supply, travel, goods vehicles, tractor services, acting drivers and local professionals in Aruppukkottai.",
+      "Local services in Aruppukkottai",
+      "Book water tankers, cars and vans, tractors, goods vehicles, wedding services and local tradespeople in Aruppukkottai from one page.",
       heroUrl,
+      "/",
     ),
   component: Index,
 });
 
+const JUMP_LINKS: [string, string][] = [
+  ["Water supply", "water"],
+  ["Car, van & bus", "travel"],
+  ["Tractor service", "tractor"],
+  ["Acting drivers", "acting-drivers"],
+];
+
 function Index() {
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
-
-  // Display every category from the catalog.
-  const active = categories;
-
-  // Real category slugs used in the catalog.
-  const favourites = active.filter((category) =>
-    ["goods", "tractor", "acting-drivers"].includes(category.slug),
-  );
+  const t = useT();
 
   return (
     <>
       <section className="hero">
         <img
-          className="hero-photo"
+          className="hero-bg"
           src={heroUrl}
-          alt="A local service professional welcomed into a family home"
+          alt="A local service professional showing a booking on a tablet to a customer at her home"
+          width={1672}
+          height={941}
           fetchPriority="high"
         />
+        <div className="container-site hero-inner">
+          <div className="hero-content fade-in">
+            <p className="kicker">{t("Aruppukkottai, Tamil Nadu")}</p>
 
-        <div className="container-site hero-content fade-in">
-          <div className="eyebrow">
-            <span className="size-1.5 rounded-full bg-primary" />
-            Now serving Aruppukkottai, Tamil Nadu
+            <h1>
+              {t("Local help for the whole town,")} <mark>{t("booked from one page.")}</mark>
+            </h1>
+
+            <p className="hero-lede">
+              {t("Water tankers, cars and vans, tractors, wedding crews, mechanics. Tell us what you need and when. Our team reviews it and sends an approved local provider.")}
+            </p>
+
+            <form
+              className="hero-search"
+              role="search"
+              onSubmit={(e) => {
+                e.preventDefault();
+                navigate({ to: "/services", search: { q: search.trim() } });
+              }}
+            >
+              <input
+                type="search"
+                aria-label="Search services"
+                placeholder={t("What do you need? e.g. tanker, taxi, painter")}
+                maxLength={100}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+              <Button type="submit" className="bg-warm text-foreground hover:bg-warm/90">
+                <Search aria-hidden="true" />
+                {t("Search")}
+              </Button>
+            </form>
+
+            <p className="hero-quick">
+              <span>{t("Jump to")}</span>
+              {JUMP_LINKS.map(([name, slug]) => (
+                <Link key={slug} to="/services/$category" params={{ category: slug }}>
+                  {t(name)}
+                </Link>
+              ))}
+            </p>
+
+            <p className="hero-call">
+              {t("Prefer to talk? Call")}{" "}
+              <a className="text-link" href="tel:+919080685844">
+                +91 90806 85844
+              </a>
+              .
+            </p>
           </div>
 
-          <h1>
-            Your Trusted Local
-            <br />
-            Services,{" "}
-            <span>
-              All in
-              <br />
-              One Place.
-            </span>
-          </h1>
-
-          <p className="hero-subtitle">
-            Trusted local services, one quick request away.
-            <br />
-            From water tankers to wedding setups, find reliable local help.
-          </p>
-
-          <form
-            className="hero-search"
-            onSubmit={(e) => {
-              e.preventDefault();
-              navigate({
-                to: "/services",
-                search: { q: search.trim() },
-              });
-            }}
-          >
-            <div className="hero-location">
-              <MapPin size={17} className="text-primary" />
-              <select aria-label="Service location">
-                <option>Aruppukkottai</option>
-              </select>
-            </div>
-
-            <Search size={17} className="text-muted-foreground shrink-0" />
-
-            <input
-              aria-label="Search services"
-              placeholder="What service do you need?"
-              maxLength={100}
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-
-            <Button type="submit">
-              Search
-              <ArrowRight size={15} />
-            </Button>
-          </form>
-
-          <div className="hero-tags">
-            <span>Popular:</span>
-            {[
-              ["Water Supply", "water"],
-              ["Car, Van & Bus", "travel"],
-              ["Tractor Service", "tractor"],
-              ["Acting Drivers", "acting-drivers"],
-            ].map(([name = "", slug = "local"]) => (
-              <Link
-                key={name}
-                className="hero-tag"
-                to="/services/$category"
-                params={{ category: slug }}
-              >
-                {name}
-              </Link>
-            ))}
-          </div>
-
-          <div className="hero-note">
-            <span className="bg-accent text-primary p-2.5 rounded-full">
-              <ShieldCheck size={23} />
-            </span>
-            <div>
-              <strong className="block text-xs font-bold">
-                Good service. Real peace of mind.
-              </strong>
-              <span className="text-[11px] text-muted-foreground">
-                Local professionals. Personal care.
-              </span>
-            </div>
-          </div>
         </div>
       </section>
-
-      <TrustStrip />
 
       <section className="section">
         <div className="container-site">
           <SectionHeading
-            title="What can we help you with?"
-            description="Everyday needs. Expert hands. Explore services made for your neighbourhood."
+            title="Everything we cover"
+            description={t("{n} service categories, from a 1,000-litre water tanker to a full wedding setup.", { n: categories.length })}
             all
           />
 
-          <div className="category-grid">
-            {active.map((category) => (
-              <ServiceCard
-                key={category.slug}
-                category={category}
-              />
-            ))}
-          </div>
+          <ServiceExplorer categories={categories} />
         </div>
       </section>
 
-      <section className="section bg-muted border-y border-border">
+      <section className="section steps">
         <div className="container-site">
-          <div className="text-center mb-10">
-            <div className="eyebrow text-primary justify-center">
-              LESS HASSLE. MORE LIVING.
-            </div>
-            <h2 className="font-extrabold text-3xl mt-3">
-              A little help goes a long way.
-            </h2>
-            <p className="text-sm text-muted-foreground mt-3">
-              From finding a service to getting it done, we keep things simple.
-            </p>
-          </div>
-
+          <SectionHeading
+            title="How a booking works"
+            description="Three steps, and you can follow the request from your account."
+          />
           <Steps />
         </div>
       </section>
 
-      <section className="section">
-        <div className="container-site">
-          <SectionHeading
-            title="A few favourites, for everyday life"
-            description="Popular choices for your home, travel and work needs."
-          />
+      <TrustSection />
+      <ShowcaseSection />
+      <Gallery />
+      <Testimonials />
+      <GuidesSection />
+      <FaqSection />
+      <AreaSection />
+      <FeedbackSection />
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {favourites.map((category) => (
-              <Link
-                to="/services/$category"
-                params={{ category: category.slug }}
-                key={category.slug}
-                className="service-card"
-              >
-                <img
-                  src={category.image}
-                  alt={category.name}
-                  className="!h-52"
-                  loading="lazy"
-                />
-                <div className="p-5 flex justify-between gap-4">
-                  <div>
-                    <h3>{category.name}</h3>
-                    <p>{category.description}</p>
-                  </div>
-                  <ArrowUpRight
-                    className="text-primary shrink-0"
-                    size={20}
-                  />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section bg-accent">
-        <div className="container-site flex flex-col md:flex-row md:items-center justify-between gap-8">
+      <section className="section provider-band">
+        <div className="container-site provider-band-inner">
+          <h2>{t("Run a local service? Get listed.")}</h2>
           <div>
-            <div className="eyebrow text-primary">
-              <Sparkles size={15} />
-              ROOTED IN OUR COMMUNITY
-            </div>
-
-            <h2 className="text-3xl font-extrabold mt-3">
-              Local people. A personal touch.
-            </h2>
-
-            <p className="text-sm text-muted-foreground max-w-xl leading-7 mt-3">
-              We're starting right here in Aruppukkottai, bringing dependable
-              help closer to home. One neighbourhood, one connection, one job
-              well done at a time.
+            <p>
+              {t("We are onboarding our first providers in Aruppukkottai. Apply, and our team will review your details before you take any jobs.")}
             </p>
-
-            <div className="flex gap-5 text-xs font-semibold mt-5">
-              <span className="flex gap-1.5 items-center">
-                <CheckCircle2 size={16} className="text-primary" />
-                Admin-reviewed providers
-              </span>
-
-              <span className="flex gap-1.5 items-center">
-                <CheckCircle2 size={16} className="text-primary" />
-                Clear booking updates
-              </span>
-            </div>
-          </div>
-
-          <Button size="lg" asChild>
-            <Link to="/services" search={{ q: "" }}>
-              Book a service
-              <ArrowRight />
-            </Link>
-          </Button>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container-site">
-          <SectionHeading
-            title="Meet your local professionals"
-            description="Good people. Great skills. Ready to make a difference."
-          />
-
-          <div className="mt-12 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5 border-y border-border py-7">
-            <div>
-              <h3 className="font-bold">
-                Your skills could make someone's day.
-              </h3>
-              <p className="text-sm text-muted-foreground mt-2">
-                We're welcoming our first local professionals. Join the Quick
-                Service community.
-              </p>
-            </div>
-
-            <Button variant="outline" asChild>
+            <Button asChild size="lg" className="mt-7 h-12 bg-background px-6 text-base text-foreground hover:bg-warm">
               <Link to="/provider">
-                Become a provider
-                <ArrowRight />
+                {t("Apply as a provider")}
+                <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
-          </div>
-
-          <div className="mt-12 flex items-center gap-4 text-muted-foreground">
-            <span className="text-primary">
-              <ShieldCheck />
-            </span>
-
-            <div>
-              <h3 className="text-sm font-semibold text-foreground">
-                Our story is just beginning.
-              </h3>
-              <p className="text-xs mt-1">
-                Customer reviews will appear here after real, completed services.
-              </p>
-            </div>
           </div>
         </div>
       </section>

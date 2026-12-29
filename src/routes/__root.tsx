@@ -16,7 +16,7 @@ import {
 } from "react";
 import { Phone } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
-import { supabase } from "@/integrations/supabase/client";
+import { backendConfigured, supabase } from "@/integrations/supabase/client";
 import { SessionContext } from "@/lib/session";
 import { SiteShell } from "@/components/site-shell";
 import { Toaster } from "@/components/ui/sonner";
@@ -25,7 +25,6 @@ import { LanguageProvider, useT } from "@/lib/i18n";
 import { business, localBusinessJsonLd } from "@/lib/business";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 
 /* ==========================================
    FLOATING WHATSAPP & CALL BUTTONS
@@ -102,12 +101,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-
-  useEffect(() => {
-    reportLovableError(error, {
-      boundary: "tanstack_root_error_component",
-    });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -226,6 +219,11 @@ function RootComponent() {
   // Existing Supabase authentication handling.
   useEffect(() => {
     let active = true;
+
+    if (!backendConfigured) {
+      setReady(true);
+      return;
+    }
 
     supabase.auth.getUser().then(({ data }) => {
       if (active) {

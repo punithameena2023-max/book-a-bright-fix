@@ -15,6 +15,13 @@
       "when": 1796973026217,
       "tag": "0001_service_upgrade_commission",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798541561847,
+      "tag": "0002_missing_service_categories",
+      "breakpoints": true
     }
   ]
 }

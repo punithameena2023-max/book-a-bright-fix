@@ -1,18 +1,4 @@
 
-import hero from "@/assets/home.asset.json";
-import water from "@/assets/cat-water.asset.json";
-import travel from "@/assets/cat-travel.asset.json";
-import auto from "@/assets/cat-auto.asset.json";
-import goods from "@/assets/cat-goods.asset.json";
-import heavy from "@/assets/cat-heavy.asset.json";
-import septic from "@/assets/cat-septic.asset.json";
-import photo from "@/assets/cat-photo.asset.json";
-import realestate from "@/assets/cat-realestate.asset.json";
-import localImg from "@/assets/cat-local.asset.json";
-import ac from "@/assets/ac.asset.json";
-import plumbing from "@/assets/plumbing.asset.json";
-import electrician from "@/assets/electrician.asset.json";
-import painting from "@/assets/painting.asset.json";
 import { business } from "./business";
 
 export const heroUrl = "/images/quick-service-home.png";

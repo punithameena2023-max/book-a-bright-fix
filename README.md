@@ -1,24 +1,28 @@
-# Book A Bright Fix
+# Quick Service
 
-Implement exactly the screenshot and nothing else
+Booking website for local services in Aruppukkottai: water tankers, vehicles, tractors,
+wedding crews and tradespeople. English and Tamil.
 
-This project was built with [Lovable](https://lovable.dev).
+Built with TanStack Start, React, Tailwind CSS and Supabase. Hosted on Vercel.
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/1ad04ad7-e5b6-45c3-b431-909ad52882fb).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Run it
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+The site opens at http://localhost:8080. Without a database it still works, and offers
+booking by WhatsApp and phone.
+
+## Connect a database
+
+1. Create a Supabase project.
+2. Copy `.env.example` to `.env.local` and fill in the values.
+3. Create the tables: `npx drizzle-kit migrate` (with `POSTGRES_URL_NON_POOLING` set in
+   your terminal).
+4. In Supabase, set the site's address under Authentication > URL Configuration.
+
+## Business details
+
+Phone, address, prices, reviews and photos are edited in `src/lib/business.ts`.

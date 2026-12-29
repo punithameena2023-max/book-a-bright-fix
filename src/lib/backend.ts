@@ -25,5 +25,6 @@ export function useBackendDown() {
     staleTime: 60000,
     retry: false,
   });
-  return data === true;
+  // No address at all means no database has been connected yet.
+  return !url || data === true;
 }

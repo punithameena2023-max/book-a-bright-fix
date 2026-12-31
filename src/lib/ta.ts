@@ -611,4 +611,21 @@ export const ta: Record<string, string> = {
   "Page not found": "பக்கம் கிடைக்கவில்லை",
   "The page you're looking for doesn't exist or has been moved.": "நீங்கள் தேடும் பக்கம் இல்லை அல்லது மாற்றப்பட்டுள்ளது.",
   "Go home": "முகப்புக்குச் செல்ல",
+
+  // Home redesign and navigation (2026-12)
+  "Book a service": "சேவை பதிவு",
+  "Every request is checked by our team": "ஒவ்வொரு கோரிக்கையையும் எங்கள் குழு பார்க்கும்",
+  "Providers are approved first": "அங்கீகரிக்கப்பட்ட சேவையாளர்கள் மட்டும்",
+  "No online payment": "ஆன்லைன் கட்டணம் இல்லை",
+  "No match. Press Enter to search all services.": "பொருத்தம் இல்லை. அனைத்து சேவைகளிலும் தேட Enter அழுத்தவும்.",
+  "Popular services": "பிரபலமான சேவைகள்",
+  "Search services": "சேவைகளைத் தேடு",
+
+  // Photos of the town
+  "Right here in Aruppukkottai": "நம்ம அருப்புக்கோட்டையில்",
+  "The town we work in, from the railway station to the fields around it.": "ரயில் நிலையம் முதல் சுற்றியுள்ள வயல்கள் வரை, நாங்கள் பணிபுரியும் ஊர்.",
+  "Railway station name board": "ரயில் நிலையப் பெயர்ப்பலகை",
+  "New Bus Stand": "புதிய பேருந்து நிலையம்",
+  "Karisal fields nearby": "அருகிலுள்ள கரிசல் காடு",
+  "Photos from Wikimedia Commons, with colour and sharpness adjusted:": "விக்கிமீடியா காமன்ஸ் படங்கள்; நிறமும் தெளிவும் சரிசெய்யப்பட்டவை:",
 };

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -8,7 +8,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { business } from "@/lib/business";
-import { faqs, tips, trustPoints, workPhotos } from "@/lib/content";
+import { faqs, tips, trustPoints } from "@/lib/content";
 import { useT } from "@/lib/i18n";
 
 export function TrustSection() {
@@ -26,35 +26,6 @@ export function TrustSection() {
             <li key={point.title}>
               <h3>{t(point.title)}</h3>
               <p>{t(point.text)}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-export function ShowcaseSection() {
-  const t = useT();
-  return (
-    <section className="section">
-      <div className="container-site">
-        <div className="section-heading">
-          <div>
-            <h2>{t("What we arrange")}</h2>
-            <p>{t("Illustrative photos. Pick one to see the options.")}</p>
-          </div>
-        </div>
-        <ul className="showcase">
-          {workPhotos.map((photo) => (
-            <li key={photo.slug}>
-              <Link to="/services/$category" params={{ category: photo.slug }} className="showcase-tile">
-                <img src={photo.src} alt="" width={1040} height={585} loading="lazy" decoding="async" />
-                <span>
-                  {t(photo.title)}
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </span>
-              </Link>
             </li>
           ))}
         </ul>
@@ -87,30 +58,6 @@ export function FeedbackSection() {
               {t("Send feedback on WhatsApp")}
             </a>
           </Button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function GuidesSection() {
-  const t = useT();
-  const [first] = tips;
-  if (!first) return null;
-  return (
-    <section className="section band-alt">
-      <div className="container-site guides-split">
-        <div className="guides-lead">
-          <h2>{t("Good to know before you book")}</h2>
-          <p>{t("Short guides for the things people ask us about most.")}</p>
-          <img src={first.image} alt="" width={1040} height={585} loading="lazy" decoding="async" />
-        </div>
-        <div>
-          <GuideList />
-          <Link to="/tips" className="text-link mt-6 inline-block">
-            {t("All guides")}
-            <ArrowRight className="ml-1.5 inline size-4" aria-hidden="true" />
-          </Link>
         </div>
       </div>
     </section>

@@ -5,6 +5,7 @@ import { PageTitle } from "@/components/marketplace";
 import { Button } from "@/components/ui/button";
 import { ServiceAreas, Team } from "@/components/business-sections";
 import { AreaSection, TrustSection } from "@/components/home-sections";
+import { TownPhotos } from "@/components/town";
 import { useT } from "@/lib/i18n";
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -26,22 +27,19 @@ function About() {
         kicker="Our story"
       />
       <div className="container-site">
-        <div className="prose-content">
+        <div className="prose-content mb-4">
           <h2>{t("Aruppukkottai first. Our community always.")}</h2>
           <p>
-            {t("Finding the right person for a repair, a clean home, or a ride shouldn't mean endless phone calls. Quick Service brings local service requests into one place, connecting customers with approved professionals through a team that cares.")}
+            {t(
+              "Finding the right person for a repair, a clean home, or a ride shouldn't mean endless phone calls. Quick Service brings local service requests into one place, connecting customers with approved professionals through a team that cares.",
+            )}
           </p>
           <p>
-            {t("We're beginning in Aruppukkottai, Tamil Nadu, India. As our community grows, we'll bring the same care and local understanding to more towns and cities.")}
+            {t(
+              "We're beginning in Aruppukkottai, Tamil Nadu, India. As our community grows, we'll bring the same care and local understanding to more towns and cities.",
+            )}
           </p>
         </div>
-        <img
-          src={heroUrl}
-          alt="A service professional meeting a customer at home"
-          width={1672}
-          height={941}
-          className="mb-14 aspect-[4/3] w-full max-w-3xl rounded-[14px] border border-border object-cover object-[100%_45%]"
-        />
         <Team />
         <ServiceAreas />
         <Button asChild className="mb-12">
@@ -51,6 +49,7 @@ function About() {
           </Link>
         </Button>
       </div>
+      <TownPhotos />
       <TrustSection />
       <AreaSection />
     </>

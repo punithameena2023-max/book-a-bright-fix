@@ -53,15 +53,6 @@ export const trustPoints = [
   },
 ];
 
-export const workPhotos: { slug: string; src: string; title: string }[] = [
-  { slug: "water", src: "/images/optimized/cat-water.webp", title: "Water Supply" },
-  { slug: "travel", src: "/images/optimized/cat-travel.webp", title: "Car, Van & Bus Travel" },
-  { slug: "marriage", src: "/images/optimized/marriage-shoot.webp", title: "Marriage Services" },
-  { slug: "tractor", src: "/images/optimized/cat-tractor.webp", title: "Tractor Service" },
-  { slug: "heavy", src: "/images/optimized/cat-heavy-equipment.webp", title: "Heavy Equipment" },
-  { slug: "local", src: "/images/optimized/cat-local-services.webp", title: "Local Services" },
-];
-
 export type Tip = {
   slug: string;
   title: string;

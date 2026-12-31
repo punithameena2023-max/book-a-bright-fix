@@ -1,141 +1,15 @@
-import { useState } from "react";
-import { Link, useRouter, useRouterState } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
-import { Menu, X, UserRound, LogOut } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Link } from "@tanstack/react-router";
 import { Brand } from "./marketplace";
 import { AnnouncementBar, SocialLinks } from "./business-sections";
+import { SiteHeader } from "./site-header";
 import { business } from "@/lib/business";
-import { useLanguage, useT } from "@/lib/i18n";
-import { useAccount } from "@/lib/session";
-import { supabase } from "@/integrations/supabase/client";
+import { useT } from "@/lib/i18n";
 export function SiteShell({ children }: { children: React.ReactNode }) {
-  const [open, setOpen] = useState(false);
   const t = useT();
-  const { lang, setLang } = useLanguage();
-  const { user } = useAccount();
-  const queryClient = useQueryClient();
-  const router = useRouter();
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const nav = [
-    { to: "/" as const, name: "Home" },
-    { to: "/services" as const, name: "Services" },
-    { to: "/how-it-works" as const, name: "How It Works" },
-    { to: "/about" as const, name: "About" },
-    { to: "/contact" as const, name: "Contact" },
-  ];
-  async function signOut() {
-    await queryClient.cancelQueries();
-    queryClient.clear();
-    await supabase.auth.signOut();
-    setOpen(false);
-    await router.navigate({ to: "/auth", search: { mode: "login" }, replace: true });
-  }
   return (
     <>
       <AnnouncementBar />
-      <header className="site-header">
-        <div className="container-site flex items-center justify-between gap-6">
-          <Brand />
-          <nav className="desktop-nav flex items-center gap-8" aria-label="Main navigation">
-            {nav.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                {...(item.to === "/services" ? { search: { q: "" } } : {})}
-                className={`nav-link ${pathname === item.to ? "active" : ""}`}
-              >
-                {t(item.name)}
-              </Link>
-            ))}
-          </nav>
-          <div className="flex items-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              className="lang-toggle"
-              lang={lang === "en" ? "ta" : "en"}
-              onClick={() => setLang(lang === "en" ? "ta" : "en")}
-              aria-label={lang === "en" ? "தமிழில் படிக்க" : "Read in English"}
-            >
-              {lang === "en" ? "தமிழ்" : "English"}
-            </button>
-            <div className="header-account flex items-center gap-3">
-              {user ? (
-                <>
-                  <Button asChild variant="ghost">
-                    <Link to="/dashboard">
-                      <UserRound />
-                      {t("My account")}
-                    </Link>
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    title="Sign out"
-                    aria-label="Sign out"
-                    onClick={signOut}
-                  >
-                    <LogOut />
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Button variant="ghost" asChild>
-                    <Link to="/auth" search={{ mode: "login" }}>
-                      {t("Log in")}
-                    </Link>
-                  </Button>
-                  <Button asChild className="h-10 px-5">
-                    <Link to="/auth" search={{ mode: "signup" }}>
-                      {t("Sign up")}
-                    </Link>
-                  </Button>
-                </>
-              )}
-            </div>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="mobile-nav"
-              onClick={() => setOpen(!open)}
-              aria-label={open ? "Close menu" : "Open menu"}
-            >
-              {open ? <X /> : <Menu />}
-            </Button>
-          </div>
-        </div>
-      </header>
-      {open && (
-        <nav className="mobile-menu" aria-label="Mobile navigation">
-          {nav.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              {...(item.to === "/services" ? { search: { q: "" } } : {})}
-              onClick={() => setOpen(false)}
-              className={`nav-link ${pathname === item.to ? "active" : ""}`}
-            >
-              {t(item.name)}
-            </Link>
-          ))}
-          <div className="btn-row">
-          <Button asChild>
-            <Link
-              to={user ? "/dashboard" : "/auth"}
-              {...(!user ? { search: { mode: "login" as const } } : {})}
-              onClick={() => setOpen(false)}
-            >
-              {t(user ? "My account" : "Log in / Sign up")}
-            </Link>
-          </Button>
-          {user && (
-            <Button variant="outline" onClick={signOut}>
-              {t("Sign out")}
-            </Button>
-          )}
-          </div>
-        </nav>
-      )}
+      <SiteHeader />
       <main id="main" tabIndex={-1}>
         {children}
       </main>

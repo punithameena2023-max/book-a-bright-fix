@@ -2,14 +2,21 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
-import { Field, PageTitle } from "@/components/marketplace";
+import { Field } from "@/components/marketplace";
+import { PageTitle } from "@/components/page-hero";
 import { pageHead } from "@/lib/catalog";
 import { errorMessage } from "@/lib/validation";
 import { supabase } from "@/integrations/supabase/client";
 import { useT } from "@/lib/i18n";
 export const Route = createFileRoute("/reset-password")({
   head: () =>
-    pageHead("Reset Your Password", "Securely set a new password for your Quick Service account."),
+    pageHead(
+      "Reset Your Password",
+      "Securely set a new password for your Quick Service account.",
+      undefined,
+      undefined,
+      true,
+    ),
   component: Reset,
 });
 function Reset() {
@@ -23,7 +30,7 @@ function Reset() {
   }, []);
   return (
     <>
-      <PageTitle title="A fresh start for your account." kicker="RESET PASSWORD" />
+      <PageTitle title="A fresh start for your account." kicker="RESET PASSWORD" compact />
       <section className="section">
         <div className="container-site">
           <div className="form-panel max-w-md mx-auto">
@@ -32,7 +39,9 @@ function Reset() {
             ) : !recovery ? (
               <>
                 <p className="text-sm text-muted-foreground leading-7">
-                  {t("Open this page using the password reset link in your email. The link may have expired or already been used.")}
+                  {t(
+                    "Open this page using the password reset link in your email. The link may have expired or already been used.",
+                  )}
                 </p>
                 <Button asChild className="mt-6">
                   <Link to="/auth" search={{ mode: "forgot" }}>

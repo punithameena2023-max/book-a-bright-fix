@@ -1,4 +1,3 @@
-
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -9,11 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import {
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Phone } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { backendConfigured, supabase } from "@/integrations/supabase/client";
@@ -34,11 +29,7 @@ function FloatingContactButtons() {
   const t = useT();
   return (
     <div className="floating-contact-buttons">
-      <a
-        href="tel:+919080685844"
-        className="floating-contact"
-        aria-label="Call Quick Service"
-      >
+      <a href="tel:+919080685844" className="floating-contact" aria-label="Call Quick Service">
         <Phone size={18} strokeWidth={2.2} aria-hidden="true" />
         {t("Call")}
       </a>
@@ -75,9 +66,7 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">
-          {t("Page not found")}
-        </h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">{t("Page not found")}</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           {t("The page you're looking for doesn't exist or has been moved.")}
         </p>
@@ -147,17 +136,17 @@ export const Route = createRootRouteWithContext<{
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Quick Service — Local Services in Aruppukkottai" },
+      { title: "Local Services in Aruppukottai | Quick Service" },
       {
         name: "description",
         content:
-          "Your local services, just one click away. Book home services and taxi rides in Aruppukkottai.",
+          "Water tanker, travels, auto, JCB, tractor, cleaning, wedding and home services in Aruppukottai. Call +91 90806 85844.",
       },
       { name: "author", content: "Quick Service" },
       { property: "og:title", content: "Quick Service" },
       {
         property: "og:description",
-        content: "Trusted local services in Aruppukkottai, Tamil Nadu.",
+        content: "Trusted local services in Aruppukottai, Tamil Nadu.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -213,6 +202,15 @@ function RootShell({ children }: { children: ReactNode }) {
    ROOT COMPONENT
 ========================================== */
 
+function SkipLink() {
+  const t = useT();
+  return (
+    <a href="#main" className="skip-link">
+      {t("Skip to content")}
+    </a>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
@@ -239,11 +237,7 @@ function RootComponent() {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event) => {
-      if (
-        event !== "SIGNED_IN" &&
-        event !== "SIGNED_OUT" &&
-        event !== "USER_UPDATED"
-      ) {
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") {
         return;
       }
 
@@ -272,13 +266,11 @@ function RootComponent() {
 
   return (
     <>
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
       <div className="app-content">
         <QueryClientProvider client={queryClient}>
           <SessionContext.Provider value={{ user, ready }}>
             <LanguageProvider>
+              <SkipLink />
               <SiteShell>
                 <Outlet />
               </SiteShell>

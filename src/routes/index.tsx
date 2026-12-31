@@ -11,12 +11,13 @@ import { Visit } from "@/components/home/visit";
 import { ClosingCards, GuideCards } from "@/components/home/sections";
 import { FaqSection } from "@/components/home-sections";
 import { Gallery, Testimonials } from "@/components/business-sections";
+import { ServiceDirectory } from "@/components/service-seo";
 
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
-      "Local services in Aruppukkottai",
-      "Book water tankers, cars and vans, tractors, goods vehicles, wedding services and local tradespeople in Aruppukkottai from one page.",
+      "Local Services in Aruppukottai",
+      "Water tanker, travels, auto, JCB, tractor, septic tank and borewell cleaning, photographers and plumbers in Aruppukottai. Call +91 90806 85844.",
       heroUrl,
       "/",
     ),
@@ -49,6 +50,7 @@ function Index() {
       <Gallery />
       <Testimonials />
       <GuideCards />
+      <ServiceDirectory />
       <FaqSection />
       <Visit />
       <ClosingCards />

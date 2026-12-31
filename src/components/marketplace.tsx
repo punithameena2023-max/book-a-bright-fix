@@ -19,27 +19,6 @@ export function Brand() {
   );
 }
 
-export function PageTitle({
-  title,
-  description,
-  kicker = "Quick Service",
-}: {
-  title: string;
-  description?: string;
-  kicker?: string;
-}) {
-  const t = useT();
-  return (
-    <section className="page-title">
-      <div className="container-site">
-        <div className="eyebrow">{t(kicker)}</div>
-        <h1>{t(title)}</h1>
-        {description && <p>{t(description)}</p>}
-      </div>
-    </section>
-  );
-}
-
 /**
  * Services as an index on the left and a large preview on the right.
  * The preview follows the row that is crossing the reading line while the
@@ -147,7 +126,9 @@ export function ServiceExplorer({ categories }: { categories: Category[] }) {
           <h3>{t(current.name)}</h3>
           <p>{t(current.description)}</p>
           {priceLabel(current.slug) && (
-            <p className="font-semibold">{t("From {price}", { price: priceLabel(current.slug)! })}</p>
+            <p className="font-semibold">
+              {t("From {price}", { price: priceLabel(current.slug)! })}
+            </p>
           )}
           <span className="text-link">
             {t("See options")}
@@ -156,38 +137,6 @@ export function ServiceExplorer({ categories }: { categories: Category[] }) {
         </div>
       </div>
     </div>
-  );
-}
-
-const STEPS = [
-  {
-    title: "Choose what you need",
-    text: "Pick a service and, where it applies, the size or vehicle you want.",
-  },
-  {
-    title: "Say where and when",
-    text: "Add the address, the date and any details a provider should know.",
-  },
-  {
-    title: "We confirm it",
-    text: "Our team reviews the request and assigns an approved local provider.",
-  },
-];
-
-export function Steps() {
-  const t = useT();
-  return (
-    <ol className="step-grid" style={{ listStyle: "none", margin: 0, padding: 0 }}>
-      {STEPS.map((item, index) => (
-        <li key={item.title}>
-          <div className="step-number" aria-hidden="true">
-            {index + 1}
-          </div>
-          <h3>{t(item.title)}</h3>
-          <p>{t(item.text)}</p>
-        </li>
-      ))}
-    </ol>
   );
 }
 
@@ -218,11 +167,7 @@ export function SectionHeading({
 }
 
 export function Status({ status }: { status: string }) {
-  return (
-    <span className={`status status-${status}`}>
-      {status.replaceAll("_", " ")}
-    </span>
-  );
+  return <span className={`status status-${status}`}>{status.replaceAll("_", " ")}</span>;
 }
 
 export function Field({

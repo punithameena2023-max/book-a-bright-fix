@@ -5,8 +5,16 @@
 
 export const faqs: [string, string][] = [
   [
+    "Which services can I book in Aruppukottai?",
+    "Water tanker, travels and car rental, auto, lorry and mini truck, JCB, excavator and crane, tractor, borewell cleaning, septic tank cleaning, photography, real estate, acting drivers, wedding services, and plumbers, electricians and painters.",
+  ],
+  [
+    "What is the Quick Service contact number?",
+    "Call or WhatsApp +91 90806 85844. We are at 59/2 Nethaji Street, Aruppukottai 626101, Virudhunagar district.",
+  ],
+  [
     "Where is Quick Service available?",
-    "Our initial service area is Aruppukkottai, Tamil Nadu, India. New locations will be announced as we expand.",
+    "Our initial service area is Aruppukottai, Tamil Nadu, India. New locations will be announced as we expand.",
   ],
   [
     "Is my booking confirmed immediately?",
@@ -108,7 +116,8 @@ export const tips: Tip[] = [
   {
     slug: "wedding-planning-order",
     title: "Planning a wedding: what to book first",
-    summary: "The services that fill up around auspicious dates, and a sensible order to arrange them.",
+    summary:
+      "The services that fill up around auspicious dates, and a sensible order to arrange them.",
     image: "/images/optimized/marriage-shoot.webp",
     category: "marriage",
     sections: [

@@ -17,13 +17,13 @@ export const business = {
   phone: "+91 90806 85844",
   phoneHref: "tel:+919080685844",
   whatsappUrl: "https://wa.me/919080685844",
-  locality: "Aruppukkottai",
+  locality: "Aruppukottai",
   region: "Tamil Nadu",
 
   /** e.g. "hello@yourdomain.in" */
   email: "quickserviceapk.in@gmail.com" as string,
-  /** Street address, e.g. "12, Main Road, Aruppukkottai 626101". Also shows a map. */
-  address: "59/2 Nethaji Street, Deva Tex, Aruppukkottai 626101" as string,
+  /** Street address, e.g. "12, Main Road, Aruppukottai 626101". Also shows a map. */
+  address: "59/2 Nethaji Street, Deva Tex, Aruppukottai 626101" as string,
   /** e.g. "Monday to Saturday, 8 am to 8 pm" */
   hours: "" as string,
   /** Year the business started, e.g. "2024" */
@@ -59,18 +59,28 @@ export const business = {
 
 /** Structured data so search engines know who and where this business is. */
 export function localBusinessJsonLd(b: typeof business) {
-  const sameAs = [b.socials.facebook, b.socials.instagram, b.socials.youtube, b.googleProfileUrl].filter(Boolean);
+  const sameAs = [
+    b.socials.facebook,
+    b.socials.instagram,
+    b.socials.youtube,
+    b.googleProfileUrl,
+  ].filter(Boolean);
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
+    "@id": `${b.siteUrl}/#business`,
     name: b.name,
+    alternateName: ["QuickService", `${b.name} ${b.locality}`],
+    description:
+      "Water tanker, travels, auto, lorry, JCB, tractor, borewell and septic tank cleaning, photography, wedding, plumber and electrician bookings in Aruppukottai.",
     url: b.siteUrl,
     telephone: b.phone.replaceAll(" ", ""),
     image: `${b.siteUrl}/images/quick-service-home.png`,
-    areaServed: [b.locality, ...b.serviceAreas],
+    areaServed: [b.locality, "Aruppukkottai", ...b.serviceAreas],
     address: {
       "@type": "PostalAddress",
-      ...(b.address ? { streetAddress: b.address } : {}),
+      ...(b.address ? { streetAddress: b.address.replace(/,?\s*Aruppukottai\s*\d{6}$/, "") } : {}),
+      ...(/\d{6}$/.test(b.address) ? { postalCode: b.address.slice(-6) } : {}),
       addressLocality: b.locality,
       addressRegion: b.region,
       addressCountry: "IN",

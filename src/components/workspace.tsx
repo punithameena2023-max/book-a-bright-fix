@@ -19,7 +19,8 @@ import {
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Field, PageTitle, Status, EmptyState } from "./marketplace";
+import { Field, Status, EmptyState } from "./marketplace";
+import { PageTitle } from "./page-hero";
 import { workspaceOptions, messageOptions } from "@/lib/queries";
 import { categoryFor } from "@/lib/catalog";
 import {
@@ -188,7 +189,7 @@ export function Workspace({ mode = "customer" }: { mode?: "customer" | "admin" |
                 <div className="stat-item bg-card" key={s.label}>
                   <span>{s.label}</span>
                   <strong>{s.value}</strong>
-                  <span>Aruppukkottai</span>
+                  <span>Aruppukottai</span>
                 </div>
               ))}
             </div>

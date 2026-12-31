@@ -62,10 +62,10 @@ const COLUMNS: { title: string; Icon: LucideIcon; items: Item[] }[] = [
 
 export function SiteFooter() {
   const t = useT();
-  const address = business.address || t("Aruppukkottai, Tamil Nadu");
+  const address = business.address || t("Aruppukottai, Tamil Nadu");
 
   const contacts = [
-    { Icon: MessageCircle, label: "WhatsApp", value: business.phone, href: business.whatsappUrl },
+    { Icon: MessageCircle, label: "WhatsApp", value: "WhatsApp", href: business.whatsappUrl },
     { Icon: Mail, label: "Email", value: business.email, href: `mailto:${business.email}` },
     {
       Icon: MapPin,
@@ -85,23 +85,32 @@ export function SiteFooter() {
             <Brand />
             <p>
               {t(
-                "Local services for Aruppukkottai, booked from one page and confirmed by our team.",
+                "Local services for Aruppukottai, booked from one page and confirmed by our team.",
               )}
             </p>
-            <SocialLinks className="mt-5" />
+            <a className="footer-phone" href={business.phoneHref}>
+              <span className="footer-chip">
+                <Phone size={22} aria-hidden="true" />
+              </span>
+              <span>
+                <small>{t("Prefer to talk? Call")}</small>
+                <strong>{business.phone}</strong>
+              </span>
+            </a>
+            <SocialLinks className="mt-4" />
           </div>
 
           {COLUMNS.map((column) => (
             <nav key={column.title} aria-label={t(column.title)}>
               <h4>
-                <column.Icon size={18} aria-hidden="true" />
+                <column.Icon size={17} aria-hidden="true" />
                 {t(column.title)}
               </h4>
               <ul className="footer-links">
                 {column.items.map(({ to, label, Icon }) => (
                   <li key={to}>
                     <Link to={to} {...(to === "/services" ? { search: { q: "" } } : {})}>
-                      <Icon size={17} aria-hidden="true" />
+                      <Icon size={16} aria-hidden="true" />
                       {t(label)}
                     </Link>
                   </li>
@@ -110,16 +119,6 @@ export function SiteFooter() {
             </nav>
           ))}
         </div>
-
-        <a className="footer-phone" href={business.phoneHref}>
-          <span className="footer-chip">
-            <Phone size={30} aria-hidden="true" />
-          </span>
-          <span>
-            <small>{t("Prefer to talk? Call")}</small>
-            <strong>{business.phone}</strong>
-          </span>
-        </a>
 
         <ul className="footer-contacts">
           {contacts.map(({ Icon, label, value, href }) => (
@@ -131,27 +130,23 @@ export function SiteFooter() {
                   : {})}
               >
                 <span className="footer-chip">
-                  <Icon size={21} aria-hidden="true" />
+                  <Icon size={17} aria-hidden="true" />
                 </span>
-                <span>
-                  <small>{t(label)}</small>
-                  {value}
-                </span>
+                {value}
               </a>
             </li>
           ))}
         </ul>
-
-        <div className="footer-wordmark" aria-hidden="true">
-          <span lang="ta">அருப்புக்கோட்டை</span>
-          <i />
-          <span lang="en">Quick Service</span>
-        </div>
       </div>
 
       <div className="footer-base">
         <div className="container-site footer-bottom">
-          <span>© {new Date().getFullYear()} Quick Service. All rights reserved.</span>
+          <span>
+            © {new Date().getFullYear()} Quick Service. {t("All rights reserved.")}
+          </span>
+          <span className="footer-town" lang="ta">
+            அருப்புக்கோட்டை
+          </span>
           <MotionToggle />
           {business.credentials.map((item) => (
             <span key={item.label}>

@@ -6,8 +6,7 @@
 
 /* ---------- Tiled wall behind headings ---------- */
 
-.tiles,
-.page-title {
+.tiles {
   background-color: var(--background);
   background-image:
     linear-gradient(var(--border) 1px, transparent 1px),
@@ -15,23 +14,37 @@
   background-size: 64px 64px;
 }
 
-.page-title {
-  border-bottom: 2px solid var(--ink);
+/* The town, faint behind the tiles. It sits a little low so the road stays out of view. */
+.tiles {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
 }
 
-.page-title h1 {
-  font-size: clamp(36px, 5.4vw, 68px);
-  font-weight: 800;
+.tiles::before {
+  --town-width: max(100vw, 900px);
+  position: absolute;
+  bottom: calc(var(--town-width) * -0.1);
+  left: 50%;
+  z-index: -1;
+  width: var(--town-width);
+  aspect-ratio: 1344 / 576;
+  background: url("/images/street/scene.webp") center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(transparent, #000 40%);
+  mask-image: linear-gradient(transparent, #000 40%);
+  opacity: 0.18;
+  pointer-events: none;
+  content: "";
+  translate: -50% 0;
 }
 
-.page-title .eyebrow {
-  display: inline-block;
-  margin-bottom: 14px;
-  padding: 2px 10px;
-  border: 2px solid var(--ink);
-  border-radius: 3px;
-  background: var(--highlight);
-  color: var(--ink);
+/* The home hero is taller than the screen: stand the shops on the first screen's bottom edge. */
+.hero.tiles::before {
+  top: max(0px, calc(100svh - var(--header-h) - var(--town-width) * 0.31));
+  bottom: auto;
+  /* fade into the sky above and the road below, so neither end shows an edge */
+  -webkit-mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent 94%);
+  mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent 94%);
 }
 
 /* ---------- Buttons ---------- */

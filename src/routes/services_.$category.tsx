@@ -1,9 +1,13 @@
-
 import { useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 
-import { categoryFor, localServices, pageHead } from "@/lib/catalog";
+import { categories, categoryFor, localServices, pageHead } from "@/lib/catalog";
+import { business } from "@/lib/business";
+import { serviceSeo } from "@/lib/seo";
+import { ServiceAbout } from "@/components/service-seo";
+import { CallBand, PageTitle } from "@/components/page-hero";
+import { ClosingCards } from "@/components/home/sections";
 import { priceLabel } from "@/lib/business";
 import { useT } from "@/lib/i18n";
 
@@ -18,13 +22,51 @@ export const Route = createFileRoute("/services_/$category")({
     return category;
   },
 
-  head: ({ loaderData }) =>
-    pageHead(
-      loaderData?.name ?? "Service unavailable",
-      loaderData?.description ?? "Explore local services with Quick Service.",
-      loaderData?.image,
-      loaderData ? `/services/${loaderData.slug}` : "/services",
-    ),
+  head: ({ loaderData }) => {
+    const seo = loaderData ? serviceSeo[loaderData.slug] : undefined;
+    if (!loaderData || !seo)
+      return pageHead("Service unavailable", "Explore local services with Quick Service.");
+    const url = `${business.siteUrl}/services/${loaderData.slug}`;
+    return {
+      ...pageHead(
+        seo.metaTitle,
+        seo.metaDescription,
+        loaderData.image,
+        `/services/${loaderData.slug}`,
+      ),
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Service",
+                name: seo.heading,
+                serviceType: loaderData.name,
+                url,
+                areaServed: business.locality,
+                provider: { "@id": `${business.siteUrl}/#business` },
+              },
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  ["Home", `${business.siteUrl}/`],
+                  ["Services", `${business.siteUrl}/services`],
+                  [loaderData.name, url],
+                ].map(([name, item], index) => ({
+                  "@type": "ListItem",
+                  position: index + 1,
+                  name,
+                  item,
+                })),
+              },
+            ],
+          }),
+        },
+      ],
+    };
+  },
 
   component: ServiceDetail,
 });
@@ -46,25 +88,13 @@ const waterTankers = [
     name: "Medium Water Tanker",
     range: "2,000–6,000 Litres",
     image: "/images/water-2000-6000.jpg",
-    options: [
-      "2,000 Litres",
-      "3,000 Litres",
-      "4,000 Litres",
-      "5,000 Litres",
-      "6,000 Litres",
-    ],
+    options: ["2,000 Litres", "3,000 Litres", "4,000 Litres", "5,000 Litres", "6,000 Litres"],
   },
   {
     name: "Large Water Tanker",
     range: "6,000–10,000 Litres",
     image: "/images/water-6000-10000.jpg",
-    options: [
-      "6,000 Litres",
-      "7,000 Litres",
-      "8,000 Litres",
-      "9,000 Litres",
-      "10,000 Litres",
-    ],
+    options: ["6,000 Litres", "7,000 Litres", "8,000 Litres", "9,000 Litres", "10,000 Litres"],
   },
 ];
 
@@ -77,18 +107,12 @@ const serviceImages: Record<string, Record<string, string>> = {
   },
 
   goods: {
-    "Mini Vehicle – Up to 1.5 tons (0–1.5 tons)":
-      "/images/mini-vehicle-0-to-1-5-ton.jpg",
-    "Mini Vehicle – Above 1.5 tons to 2 tons":
-      "/images/mini-vehicle-1-5-to-2-ton.jpg",
-    "Mini Vehicle – Above 2 tons to 3 tons":
-      "/images/mini-vehicle-2-to-3-ton.jpg",
-    "Semi Truck – Above 3 tons to 7 tons":
-      "/images/semi-truck-3-to-7-ton.jpg",
-    "Semi Truck – Above 7 tons to 16 tons":
-      "/images/semi-truck-7-to-16-ton.jpg",
-    "Lorry – Above 16 tons to 40+ tons":
-      "/images/lorry-16-to-40-ton.jpg",
+    "Mini Vehicle – Up to 1.5 tons (0–1.5 tons)": "/images/mini-vehicle-0-to-1-5-ton.jpg",
+    "Mini Vehicle – Above 1.5 tons to 2 tons": "/images/mini-vehicle-1-5-to-2-ton.jpg",
+    "Mini Vehicle – Above 2 tons to 3 tons": "/images/mini-vehicle-2-to-3-ton.jpg",
+    "Semi Truck – Above 3 tons to 7 tons": "/images/semi-truck-3-to-7-ton.jpg",
+    "Semi Truck – Above 7 tons to 16 tons": "/images/semi-truck-7-to-16-ton.jpg",
+    "Lorry – Above 16 tons to 40+ tons": "/images/lorry-16-to-40-ton.jpg",
   },
 
   heavy: {
@@ -105,17 +129,13 @@ const serviceImages: Record<string, Record<string, string>> = {
   },
 
   borewell: {
-    "Borewell Cleaning – Small Vehicle":
-      "/images/borewell-small-vehicle.jpg",
-    "Borewell Cleaning – Large Vehicle":
-      "/images/borewell-large-vehicle.jpg",
+    "Borewell Cleaning – Small Vehicle": "/images/borewell-small-vehicle.jpg",
+    "Borewell Cleaning – Large Vehicle": "/images/borewell-large-vehicle.jpg",
   },
 
   septic: {
-    "Septic Tank Cleaning – Small Vehicle":
-      "/images/septic-small-vehicle.jpg",
-    "Septic Tank Cleaning – Large Vehicle":
-      "/images/septic-large-vehicle.jpg",
+    "Septic Tank Cleaning – Small Vehicle": "/images/septic-small-vehicle.jpg",
+    "Septic Tank Cleaning – Large Vehicle": "/images/septic-large-vehicle.jpg",
   },
 
   photography: {
@@ -153,11 +173,7 @@ const serviceImages: Record<string, Record<string, string>> = {
   },
 };
 
-function getServiceImage(
-  categorySlug: string,
-  service: string,
-  fallback: string,
-) {
+function getServiceImage(categorySlug: string, service: string, fallback: string) {
   return serviceImages[categorySlug]?.[service] ?? fallback;
 }
 
@@ -199,12 +215,9 @@ function getServiceDescription(categorySlug: string, service: string) {
     const descriptions: Record<string, string> = {
       "Ploughing & Land Preparation":
         "Tractor service for agricultural land preparation and ploughing.",
-      "Rotavator Service":
-        "Prepare and loosen agricultural soil using a tractor rotavator.",
-      "Tractor with Trailer":
-        "Tractor trailer service for agricultural and goods transportation.",
-      "Cultivator Service":
-        "Cultivator service for soil preparation and farming activities.",
+      "Rotavator Service": "Prepare and loosen agricultural soil using a tractor rotavator.",
+      "Tractor with Trailer": "Tractor trailer service for agricultural and goods transportation.",
+      "Cultivator Service": "Cultivator service for soil preparation and farming activities.",
     };
 
     return descriptions[service] ?? "Tractor service for your agricultural needs.";
@@ -222,21 +235,20 @@ function getServiceDescription(categorySlug: string, service: string) {
     local: "Find local assistance for your selected service requirement.",
   };
 
-  return (
-    descriptions[categorySlug] ??
-    "Choose this service to continue with your request."
-  );
+  return descriptions[categorySlug] ?? "Choose this service to continue with your request.";
 }
 
-function SafeServiceImage({
-  src,
-  fallback,
-  alt,
-}: {
-  src: string;
-  fallback: string;
-  alt: string;
-}) {
+/** Which part of a tall photograph to keep, so faces and vehicles stay in view. */
+const photoFocus: Record<string, string> = {
+  "/images/qs-electrician.jpg": "50% 10%",
+  "/images/qs-painting.jpg": "50% 14%",
+  "/images/qs-plumber.jpg": "50% 8%",
+  "/images/pre-wedding-shoot.jpg": "50% 18%",
+  "/images/hydra-crane.jpg": "50% 75%",
+  "/images/borewell-large-vehicle.jpg": "50% 85%",
+};
+
+function SafeServiceImage({ src, fallback, alt }: { src: string; fallback: string; alt: string }) {
   const [currentSrc, setCurrentSrc] = useState(src);
   const [failed, setFailed] = useState(false);
 
@@ -251,6 +263,7 @@ function SafeServiceImage({
           loading="lazy"
           decoding="async"
           className="h-full w-full object-cover"
+          style={{ objectPosition: photoFocus[src] }}
           onError={() => {
             if (currentSrc !== fallback) {
               setCurrentSrc(fallback);
@@ -261,51 +274,6 @@ function SafeServiceImage({
         />
       )}
     </div>
-  );
-}
-
-function ServiceHeader({
-  name,
-  description,
-  image,
-}: {
-  name: string;
-  description: string;
-  image?: string;
-}) {
-  const t = useT();
-  return (
-    <header className="mb-14 grid items-end gap-8 border-b border-border pb-12 md:grid-cols-[1.1fr_0.9fr] md:gap-12">
-      <div>
-        <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-          <Link to="/services" search={{ q: "" }} className="text-link">
-            {t("Services")}
-          </Link>
-          <span aria-hidden="true" className="mx-2">
-            /
-          </span>
-          <span aria-current="page">{t(name)}</span>
-        </nav>
-
-        <h1 className="mt-5 text-[clamp(36px,5vw,60px)] font-extrabold leading-[1.02] tracking-[-0.035em]">
-          {t(name)}
-        </h1>
-
-        <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-muted-foreground">
-          {t(description)}
-        </p>
-      </div>
-
-      {image && (
-        <img
-          src={image}
-          alt=""
-          width={1672}
-          height={941}
-          className="aspect-[16/10] w-full rounded-[14px] border border-border bg-muted object-cover"
-        />
-      )}
-    </header>
   );
 }
 
@@ -325,13 +293,9 @@ function ServicePhotoCard({
       to="/book/$category"
       params={{ category: categorySlug }}
       search={{ service: service.name }}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-foreground/40"
+      className="sign-card group flex h-full flex-col overflow-hidden"
     >
-      <SafeServiceImage
-        src={service.image}
-        fallback={fallbackImage}
-        alt={t(service.name)}
-      />
+      <SafeServiceImage src={service.image} fallback={fallbackImage} alt={t(service.name)} />
 
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-xl font-semibold leading-snug">{t(service.name)}</h3>
@@ -363,12 +327,16 @@ function ServiceOptionCard({
       to="/book/$category"
       params={{ category: categorySlug }}
       search={{ service }}
-      className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:border-foreground/40 sm:p-6"
+      className="sign-card group flex items-center justify-between gap-4 p-5 sm:p-6"
     >
       <span className="min-w-0">
         <span className="block text-lg font-semibold">{t(service)}</span>
         <span className="mt-1 block text-[15px] text-muted-foreground">
-          {t(categorySlug === "auto" ? "Select your travel distance" : "Select your driver trip option")}
+          {t(
+            categorySlug === "auto"
+              ? "Select your travel distance"
+              : "Select your driver trip option",
+          )}
         </span>
       </span>
 
@@ -385,8 +353,7 @@ function WaterTankerOptions() {
   const t = useT();
   const [selectedTanker, setSelectedTanker] = useState<number | null>(null);
 
-  const selectedTankerData =
-    selectedTanker === null ? undefined : waterTankers[selectedTanker];
+  const selectedTankerData = selectedTanker === null ? undefined : waterTankers[selectedTanker];
 
   return (
     <>
@@ -397,11 +364,7 @@ function WaterTankerOptions() {
             type="button"
             onClick={() => setSelectedTanker(index)}
             aria-pressed={selectedTanker === index}
-            className={`group overflow-hidden rounded-xl border bg-card text-left transition-colors ${
-              selectedTanker === index
-                ? "border-primary bg-accent shadow-[inset_0_0_0_1px_var(--primary)]"
-                : "border-border hover:border-foreground/40"
-            }`}
+            className="sign-card group overflow-hidden text-left"
           >
             <SafeServiceImage
               src={tanker.image}
@@ -411,9 +374,7 @@ function WaterTankerOptions() {
 
             <div className="p-5">
               <h3 className="text-xl font-semibold">{t(tanker.name)}</h3>
-              <p className="mt-1 text-[15px] text-muted-foreground">
-                {t(tanker.range)}
-              </p>
+              <p className="mt-1 text-[15px] text-muted-foreground">{t(tanker.range)}</p>
               <p className="mt-4 flex items-center gap-2 text-[15px] font-semibold">
                 {selectedTanker === index ? (
                   <>
@@ -433,7 +394,7 @@ function WaterTankerOptions() {
       </div>
 
       {selectedTankerData && (
-        <div className="mt-8 rounded-xl border border-border bg-card p-5 sm:p-8">
+        <div className="paper mt-10">
           <div className="mb-6">
             <h3 className="text-2xl font-semibold">{t("How much water?")}</h3>
             <p className="mt-1 text-[15px] text-muted-foreground">
@@ -476,89 +437,106 @@ function ServiceDetail() {
       : category.groups.flatMap((group) =>
           group.options.map((service) => ({
             name: service,
-            image: getServiceImage(
-              category.slug,
-              service,
-              category.image,
-            ),
+            image: getServiceImage(category.slug, service, category.image),
             description: getServiceDescription(category.slug, service),
           })),
         );
 
   const isWater = category.slug === "water";
-  const useTextOptions =
-    category.slug === "auto" || category.slug === "acting-drivers";
+  const useTextOptions = category.slug === "auto" || category.slug === "acting-drivers";
 
-  const serviceCount = isWater
-    ? waterTankers.length
-    : services.length;
+  const serviceCount = isWater ? waterTankers.length : services.length;
+
+  const others = categories.filter((item) => item.slug !== category.slug).slice(0, 4);
 
   return (
-    <section className="section">
-      <div className="container-site">
-        <ServiceHeader
-          name={category.name}
-          description={category.description}
-          image={category.image}
-        />
+    <>
+      <PageTitle
+        title={serviceSeo[category.slug]?.heading ?? category.name}
+        description={category.description}
+        kicker="Services"
+        image={category.image}
+        alt={serviceSeo[category.slug]?.heading}
+        crumb={{ to: "/services", label: "All services" }}
+      />
+      <section className="section">
+        <div className="container-site">
+          <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                {t(isWater ? "Choose a tanker size" : "Choose an option")}
+              </h2>
 
-        <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              {t(isWater ? "Choose a tanker size" : "Choose an option")}
-            </h2>
+              <p className="mt-2 text-base text-muted-foreground">
+                {t("Pick one to start your booking.")}
+                {price && (
+                  <strong className="ml-2 text-foreground">{t("From {price}", { price })}</strong>
+                )}
+              </p>
+            </div>
 
-            <p className="mt-2 text-base text-muted-foreground">
-              {t("Pick one to start your booking.")}
-              {price && <strong className="ml-2 text-foreground">{t("From {price}", { price })}</strong>}
-            </p>
+            <span className="text-[15px] text-muted-foreground">
+              {t(serviceCount === 1 ? "{n} option" : "{n} options", { n: serviceCount })}
+            </span>
           </div>
 
-          <span className="text-[15px] text-muted-foreground">
-            {t(serviceCount === 1 ? "{n} option" : "{n} options", { n: serviceCount })}
-          </span>
+          {isWater ? (
+            <WaterTankerOptions />
+          ) : useTextOptions ? (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {services.map((service, index) => (
+                <ServiceOptionCard
+                  key={`${category.slug}-${service.name}`}
+                  service={service.name}
+                  categorySlug={category.slug}
+                  index={index}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {services.map((service, index) => (
+                <ServicePhotoCard
+                  key={`${category.slug}-${service.name}`}
+                  service={service}
+                  categorySlug={category.slug}
+                  fallbackImage={category.image}
+                  index={index}
+                />
+              ))}
+            </div>
+          )}
+
+          {category.note && (
+            <div className="mt-8 rounded-xl border border-dashed border-foreground/25 p-5 text-[15px] leading-6 text-muted-foreground sm:p-6">
+              {t(category.note)}
+            </div>
+          )}
+
+          <ServiceAbout slug={category.slug} />
+
+          <div className="mt-12">
+            <CallBand text="Not sure which to pick? Call" />
+          </div>
+
+          <h2 className="mt-14 mb-6 text-2xl font-extrabold sm:text-3xl">{t("Other services")}</h2>
+          <ul className="related">
+            {others.map((item) => (
+              <li key={item.slug}>
+                <Link
+                  to="/services/$category"
+                  params={{ category: item.slug }}
+                  className="sign-card"
+                >
+                  <img src={item.image} alt="" width={400} height={250} loading="lazy" />
+                  <strong>{t(item.name)}</strong>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        {isWater ? (
-          <WaterTankerOptions />
-        ) : useTextOptions ? (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {services.map((service, index) => (
-              <ServiceOptionCard
-                key={`${category.slug}-${service.name}`}
-                service={service.name}
-                categorySlug={category.slug}
-                index={index}
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {services.map((service, index) => (
-              <ServicePhotoCard
-                key={`${category.slug}-${service.name}`}
-                service={service}
-                categorySlug={category.slug}
-                fallbackImage={category.image}
-                index={index}
-              />
-            ))}
-          </div>
-        )}
-
-        {category.note && (
-          <div className="mt-8 rounded-xl border border-dashed border-foreground/25 p-5 text-[15px] leading-6 text-muted-foreground sm:p-6">
-            {t(category.note)}
-          </div>
-        )}
-
-        <p className="mt-12 border-t border-border pt-6 text-base text-muted-foreground">
-          {t("Not sure which to pick? Call")}{" "}
-          <a className="text-link" href="tel:+919080685844">
-            +91 90806 85844
-          </a>
-        </p>
-      </div>
-    </section>
+      </section>
+      <ClosingCards />
+    </>
   );
 }

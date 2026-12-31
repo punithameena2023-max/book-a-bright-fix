@@ -4,7 +4,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { ArrowRight, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Field, PageTitle, Status } from "@/components/marketplace";
+import { Field, Status } from "@/components/marketplace";
+import { PageTitle } from "@/components/page-hero";
 import { pageHead, categories } from "@/lib/catalog";
 import { useAccount } from "@/lib/session";
 import { workspaceOptions } from "@/lib/queries";
@@ -16,11 +17,22 @@ import { useT } from "@/lib/i18n";
 export const Route = createFileRoute("/provider")({
   head: () =>
     pageHead(
-      "Become a Local Provider",
-      "Apply to join Quick Service as a local service professional in Aruppukkottai.",
+      "Register as a Provider in Aruppukottai",
+      "Tanker, vehicle, tractor and JCB owners, plumbers, electricians and photographers in Aruppukottai: apply to get bookings.",
+      undefined,
+      "/provider",
     ),
   component: Provider,
 });
+const PROVIDER_STEPS = [
+  { title: "Apply", text: "Tell us about your services from your account." },
+  {
+    title: "Our team reviews it",
+    text: "We check each application before a provider becomes active.",
+  },
+  { title: "Take jobs", text: "Receive assigned bookings and update their progress." },
+];
+
 function Provider() {
   const t = useT();
   const down = useBackendDown();
@@ -34,19 +46,36 @@ function Provider() {
     <>
       <PageTitle
         title="Your skills. Your community. Your next opportunity."
-        description="Join Quick Service and help people in Aruppukkottai get their everyday jobs done."
+        description="Join Quick Service and help people in Aruppukottai get their everyday jobs done."
         kicker="FOR LOCAL PROFESSIONALS"
+        image="/images/qs-painting.jpg"
+        focus="50% 16%"
       />
+      <section className="section pb-0">
+        <ol className="container-site step-cards">
+          {PROVIDER_STEPS.map((step, index) => (
+            <li key={step.title} className="sign-card">
+              <span aria-hidden="true">{index + 1}</span>
+              <h3>{t(step.title)}</h3>
+              <p>{t(step.text)}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
       <section className="section">
         <div className="container-site grid md:grid-cols-[1fr_1.2fr] gap-12">
           <div>
             <ShieldCheck size={38} className="text-primary" />
             <h2 className="text-2xl font-bold mt-5">{t("Good work deserves to be found.")}</h2>
-            <p className="text-sm leading-8 text-muted-foreground mt-4">
-              {t("Tell us about your services. Our team reviews each application before providers become active. Approved providers can receive assigned bookings and update their job progress.")}
+            <p className="text-sm leading-7 text-muted-foreground mt-4">
+              {t(
+                "Tell us about your services. Our team reviews each application before providers become active. Approved providers can receive assigned bookings and update their job progress.",
+              )}
             </p>
             <p className="notice mt-6">
-              {t("Applications are reviewed by the Quick Service team. Signing up does not automatically approve a provider.")}
+              {t(
+                "Applications are reviewed by the Quick Service team. Signing up does not automatically approve a provider.",
+              )}
             </p>
           </div>
           <div className="form-panel">
@@ -130,7 +159,7 @@ function Provider() {
                     ))}
                   </select>
                 </div>
-                <Field label="Service location" name="city" defaultValue="Aruppukkottai" />
+                <Field label="Service location" name="city" defaultValue="Aruppukottai" />
                 <div className="field">
                   <label htmlFor="bio">{t("Experience and services")}</label>
                   <textarea name="bio" id="bio" maxLength={1000} />

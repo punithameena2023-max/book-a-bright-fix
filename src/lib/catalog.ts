@@ -513,6 +513,8 @@ export function pageHead(
   description: string,
   image?: string,
   path?: string,
+  /** for account pages, which have nothing to offer a searcher */
+  noindex?: boolean,
 ) {
   // Sharing previews need absolute URLs.
   const absolute = image?.startsWith("/") ? `${business.siteUrl}${image}` : image;
@@ -522,6 +524,7 @@ export function pageHead(
       : {}),
     meta: [
       { title: `${title} | Quick Service` },
+      ...(noindex ? [{ name: "robots", content: "noindex" }] : []),
       { name: "description", content: description },
       { property: "og:title", content: `${title} | Quick Service` },
       { property: "og:description", content: description },

@@ -1,13 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, MessageCircle, Phone } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { business } from "@/lib/business";
 import { faqs, tips, trustPoints } from "@/lib/content";
 import { useT } from "@/lib/i18n";
 
@@ -29,36 +27,6 @@ export function TrustSection() {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-/** Stands in for testimonials until real ones are added in business.ts. */
-export function FeedbackSection() {
-  const t = useT();
-  if (business.testimonials.length) return null;
-  return (
-    <section className="section">
-      <div className="container-site">
-        <div className="feedback-band">
-          <div>
-            <h2>{t("Used Quick Service? Tell us how it went.")}</h2>
-            <p>
-              {t("We are new. Your message goes straight to our team and helps us fix what did not work.")}
-            </p>
-          </div>
-          <Button asChild size="lg" className="h-12 shrink-0 px-6 text-base">
-            <a
-              href={`${business.whatsappUrl}?text=${encodeURIComponent("My feedback about Quick Service: ")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <MessageCircle aria-hidden="true" />
-              {t("Send feedback on WhatsApp")}
-            </a>
-          </Button>
-        </div>
       </div>
     </section>
   );
@@ -106,51 +74,15 @@ export function FaqSection() {
               <AccordionTrigger className="py-5 text-[17px] font-semibold">
                 {t(question)}
               </AccordionTrigger>
-              <AccordionContent className="max-w-[60ch] text-base leading-7 text-muted-foreground">
+              <AccordionContent
+                forceMount
+                className="max-w-[60ch] text-base leading-7 text-muted-foreground"
+              >
                 {t(answer)}
               </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
-      </div>
-    </section>
-  );
-}
-
-export function AreaSection() {
-  const t = useT();
-  const query = business.address || `${business.locality}, ${business.region}`;
-  return (
-    <section className="section band-alt">
-      <div className="container-site area-split">
-        <div>
-          <h2>{t("Where we work")}</h2>
-          <p>
-            {t(
-              "We are starting in Aruppukkottai town. If you are a little way outside, call and we will tell you honestly whether we can reach you.",
-            )}
-          </p>
-          {business.serviceAreas.length > 0 && (
-            <ul className="area-chips">
-              {business.serviceAreas.map((area) => (
-                <li key={area}>{area}</li>
-              ))}
-            </ul>
-          )}
-          <Button asChild variant="outline" size="lg" className="mt-7 h-12 px-6 text-base">
-            <a href={business.phoneHref}>
-              <Phone aria-hidden="true" />
-              {t("Call to check your area")}
-            </a>
-          </Button>
-        </div>
-        <iframe
-          title={t("Map of Aruppukkottai")}
-          className="area-map"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          src={`https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`}
-        />
       </div>
     </section>
   );

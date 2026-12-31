@@ -3,15 +3,18 @@ import { useState } from "react";
 import { Search, ArrowRight } from "lucide-react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
-import { PageTitle, ServiceExplorer, EmptyState } from "@/components/marketplace";
+import { ServiceExplorer, EmptyState } from "@/components/marketplace";
+import { PageTitle } from "@/components/page-hero";
+import { ClosingCards } from "@/components/home/sections";
+import { Ticker } from "@/components/home/ticker";
 import { allOptions, categories, pageHead } from "@/lib/catalog";
 import { useT } from "@/lib/i18n";
 export const Route = createFileRoute("/services")({
   validateSearch: z.object({ q: z.string().max(100).optional().default("") }),
   head: () =>
     pageHead(
-      "Explore Local Services",
-      "Water supply, travel, autos, goods vehicles, heavy equipment, wedding services and local professionals in Aruppukkottai.",
+      "All Services in Aruppukottai",
+      "13 local services in Aruppukottai: water tanker, travels, auto, lorry, JCB, tractor, cleaning, wedding, drivers and more. Call +91 90806 85844.",
       undefined,
       "/services",
     ),
@@ -22,18 +25,18 @@ function Services() {
   const t = useT();
   const [search, setSearch] = useState(q);
   const navigate = useNavigate();
-  const filtered = categories.filter(
-    (c) =>
-      
-      `${c.name} ${c.description} ${allOptions(c).join(" ")}`.toLowerCase().includes(q.toLowerCase()),
+  const filtered = categories.filter((c) =>
+    `${c.name} ${c.description} ${allOptions(c).join(" ")}`.toLowerCase().includes(q.toLowerCase()),
   );
   return (
     <>
       <PageTitle
-        title="A service for every part of your day."
-        description="Local expertise, a little closer to home. Find the right help in Aruppukkottai."
+        title="All local services in Aruppukottai"
+        description="Local expertise, a little closer to home. Find the right help in Aruppukottai."
         kicker="EXPLORE OUR SERVICES"
+        image="/images/optimized/cat-travel.webp"
       />
+      <Ticker />
       <section className="section">
         <div className="container-site">
           <form
@@ -59,9 +62,10 @@ function Services() {
           </form>
           <div className="flex justify-between mb-6 text-sm text-muted-foreground">
             <span>
-              {t("{n} services", { n: filtered.length })}{q ? ` · “${q}”` : ""}
+              {t("{n} services", { n: filtered.length })}
+              {q ? ` · “${q}”` : ""}
             </span>
-            <span className="hidden sm:block">{t("Aruppukkottai, Tamil Nadu")}</span>
+            <span className="hidden sm:block">{t("Aruppukottai, Tamil Nadu")}</span>
           </div>
           {filtered.length ? (
             <ServiceExplorer categories={filtered} />
@@ -81,6 +85,7 @@ function Services() {
           )}
         </div>
       </section>
+      <ClosingCards />
     </>
   );
 }

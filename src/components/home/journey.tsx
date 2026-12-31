@@ -174,7 +174,7 @@ function JourneyDevice({ step }: { step: number }) {
   );
 }
 
-export function Journey() {
+export function Journey({ link = true }: { link?: boolean }) {
   const t = useT();
   const { calm } = useCalm();
   const ref = useRef<HTMLDivElement>(null);
@@ -191,10 +191,12 @@ export function Journey() {
     <section className="journey">
       <div className="container-site journey-head">
         <h2>{t("How a booking works")}</h2>
-        <Link to="/how-it-works" className="btn">
-          {t("How It Works")}
-          <ArrowRight size={18} aria-hidden="true" />
-        </Link>
+        {link && (
+          <Link to="/how-it-works" className="btn">
+            {t("How It Works")}
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        )}
       </div>
 
       {calm ? (

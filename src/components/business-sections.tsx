@@ -135,7 +135,7 @@ export function ContactDetails() {
   const items = [
     { Icon: Phone, label: "Phone", value: business.phone, href: business.phoneHref },
     { Icon: MessageCircle, label: "WhatsApp", value: business.phone, href: business.whatsappUrl },
-    { Icon: MapPin, label: "Service area", value: t("Aruppukkottai, Tamil Nadu"), href: "" },
+    { Icon: MapPin, label: "Service area", value: t("Aruppukottai, Tamil Nadu"), href: "" },
     { Icon: Mail, label: "Email", value: business.email, href: `mailto:${business.email}` },
     { Icon: Building2, label: "Address", value: business.address, href: "" },
     { Icon: Clock, label: "Opening hours", value: business.hours, href: "" },

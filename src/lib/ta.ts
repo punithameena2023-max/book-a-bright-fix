@@ -11,7 +11,7 @@ export const ta: Record<string, string> = {
   "Sign up": "பதிவு செய்ய",
   "Log in / Sign up": "உள்நுழைய / பதிவு",
   "Sign out": "வெளியேற",
-  "Local services for Aruppukkottai, booked from one page and confirmed by our team.":
+  "Local services for Aruppukottai, booked from one page and confirmed by our team.":
     "அருப்புக்கோட்டையின் உள்ளூர் சேவைகள். ஒரே பக்கத்தில் பதிவு செய்யுங்கள்; எங்கள் குழு உறுதி செய்யும்.",
   Explore: "பார்வையிட",
   "All services": "அனைத்து சேவைகள்",
@@ -28,7 +28,7 @@ export const ta: Record<string, string> = {
   Call: "அழைக்க",
 
   // Home
-  "Aruppukkottai, Tamil Nadu": "அருப்புக்கோட்டை, தமிழ்நாடு",
+  "Aruppukottai, Tamil Nadu": "அருப்புக்கோட்டை, தமிழ்நாடு",
   "Local help for the whole town,": "ஊருக்கே உள்ளூர் உதவி,",
   "booked from one page.": "ஒரே பக்கத்தில் பதிவு.",
   "Water tankers, cars and vans, tractors, wedding crews, mechanics. Tell us what you need and when. Our team reviews it and sends an approved local provider.":
@@ -60,7 +60,7 @@ export const ta: Record<string, string> = {
   "Our team reviews the request and assigns an approved local provider.":
     "எங்கள் குழு கோரிக்கையைச் சரிபார்த்து உள்ளூர் சேவையாளரை ஒதுக்கும்.",
   "Run a local service? Get listed.": "உள்ளூர் சேவை நடத்துகிறீர்களா? எங்களுடன் சேருங்கள்.",
-  "We are onboarding our first providers in Aruppukkottai. Apply, and our team will review your details before you take any jobs.":
+  "We are onboarding our first providers in Aruppukottai. Apply, and our team will review your details before you take any jobs.":
     "அருப்புக்கோட்டையில் முதல் சேவையாளர்களைச் சேர்த்து வருகிறோம். விண்ணப்பியுங்கள்; வேலை பெறும் முன் எங்கள் குழு உங்கள் விவரங்களைச் சரிபார்க்கும்.",
   "Apply as a provider": "விண்ணப்பிக்க",
 
@@ -85,12 +85,13 @@ export const ta: Record<string, string> = {
     "நாங்கள் புதியவர்கள். உங்கள் கருத்து நேரடியாக எங்கள் குழுவுக்குச் செல்லும்; குறைகளைச் சரிசெய்ய உதவும்.",
   "Send feedback on WhatsApp": "WhatsApp-ல் கருத்து அனுப்ப",
   "Where we work": "நாங்கள் சேவை செய்யும் பகுதி",
-  "We are starting in Aruppukkottai town. If you are a little way outside, call and we will tell you honestly whether we can reach you.":
+  "We are starting in Aruppukottai town. If you are a little way outside, call and we will tell you honestly whether we can reach you.":
     "அருப்புக்கோட்டை நகரில் தொடங்குகிறோம். சற்று வெளியே இருந்தால் அழையுங்கள்; வர முடியுமா என்பதை நேர்மையாகச் சொல்கிறோம்.",
   "Call to check your area": "உங்கள் பகுதியைக் கேட்க அழைக்கவும்",
-  "Map of Aruppukkottai": "அருப்புக்கோட்டை வரைபடம்",
+  "Map of Aruppukottai": "அருப்புக்கோட்டை வரைபடம்",
   "Good to know before you book": "பதிவுக்கு முன் தெரிந்துகொள்ள",
-  "Short guides for the things people ask us about most.": "அதிகம் கேட்கப்படும் விஷயங்களுக்கான சிறு வழிகாட்டிகள்.",
+  "Short guides for the things people ask us about most.":
+    "அதிகம் கேட்கப்படும் விஷயங்களுக்கான சிறு வழிகாட்டிகள்.",
   "All guides": "அனைத்து வழிகாட்டிகள்",
   "Read guide": "படிக்க",
   "Questions people ask": "அடிக்கடி கேட்கப்படும் கேள்விகள்",
@@ -100,7 +101,7 @@ export const ta: Record<string, string> = {
 
   // FAQ
   "Where is Quick Service available?": "Quick Service எங்கே கிடைக்கிறது?",
-  "Our initial service area is Aruppukkottai, Tamil Nadu, India. New locations will be announced as we expand.":
+  "Our initial service area is Aruppukottai, Tamil Nadu, India. New locations will be announced as we expand.":
     "தற்போது தமிழ்நாட்டின் அருப்புக்கோட்டையில் கிடைக்கிறது. விரிவடையும்போது புதிய இடங்களை அறிவிப்போம்.",
   "Is my booking confirmed immediately?": "பதிவு உடனே உறுதியாகுமா?",
   "No. Submitting a request gives you a booking reference. Our team reviews availability and the scope, then updates your booking status.":
@@ -108,7 +109,7 @@ export const ta: Record<string, string> = {
   "How much will my service cost?": "சேவைக்கு எவ்வளவு செலவாகும்?",
   "Prices depend on the work or journey. The team confirms the scope and quote before the service. This platform does not collect payments online at this stage.":
     "வேலை அல்லது பயணத்தைப் பொறுத்து விலை மாறும். சேவைக்கு முன் குழு விலையை உறுதி செய்யும். தற்போது ஆன்லைனில் பணம் வசூலிப்பதில்லை.",
-  "How are service providers approved?": "சேவையாளர்கள் எப்படி அங்கீகரிக்கப்படுகிறார்கள்?",
+  "How are service providers approved?": "சேவையாளர்களுக்கு எப்படி அங்கீகாரம் கிடைக்கிறது?",
   "Providers submit their business and contact details. Only administrators can approve an application and make the provider active.":
     "சேவையாளர்கள் தொழில் மற்றும் தொடர்பு விவரங்களைச் சமர்ப்பிக்கிறார்கள். நிர்வாகிகள் மட்டுமே அங்கீகரிக்க முடியும்.",
   "Can I cancel a request?": "கோரிக்கையை ரத்து செய்யலாமா?",
@@ -128,14 +129,16 @@ export const ta: Record<string, string> = {
 
   // Categories
   "Water Supply": "தண்ணீர் விநியோகம்",
-  "Tanker water delivered to your home, site or function.": "வீடு, கட்டுமான இடம், விழாவுக்கு டேங்கர் தண்ணீர்.",
+  "Tanker water delivered to your home, site or function.":
+    "வீடு, கட்டுமான இடம், விழாவுக்கு டேங்கர் தண்ணீர்.",
   "Car, Van & Bus Travel": "கார், வேன் & பேருந்து பயணம்",
   "Cars, vans and buses for local trips, outstation travel and groups.":
     "உள்ளூர், வெளியூர் மற்றும் குழுப் பயணங்களுக்கு கார், வேன், பேருந்து.",
   Auto: "ஆட்டோ",
   "Quick auto rides around town.": "ஊருக்குள் விரைவான ஆட்டோ பயணம்.",
   "Mini Vehicles, Semi Trucks & Lorries": "சிறு சரக்கு வண்டி & லாரி",
-  "Goods transport from small loads to full lorry loads.": "சிறு சுமை முதல் முழு லாரி வரை சரக்குப் போக்குவரத்து.",
+  "Goods transport from small loads to full lorry loads.":
+    "சிறு சுமை முதல் முழு லாரி வரை சரக்குப் போக்குவரத்து.",
   "Heavy Equipment": "கனரக இயந்திரங்கள்",
   "Backhoe loaders, excavators and hydra cranes for your work site.":
     "உங்கள் பணியிடத்துக்கு JCB, எக்ஸ்கவேட்டர், ஹைட்ரா கிரேன்.",
@@ -165,7 +168,7 @@ export const ta: Record<string, string> = {
   // Pages
   "EXPLORE OUR SERVICES": "எங்கள் சேவைகள்",
   "A service for every part of your day.": "அன்றாடத் தேவை ஒவ்வொன்றுக்கும் ஒரு சேவை.",
-  "Local expertise, a little closer to home. Find the right help in Aruppukkottai.":
+  "Local expertise, a little closer to home. Find the right help in Aruppukottai.":
     "அருகிலேயே உள்ளூர் அனுபவம். அருப்புக்கோட்டையில் சரியான உதவியைக் கண்டுபிடியுங்கள்.",
   "Search for a service…": "சேவையைத் தேடுங்கள்…",
   "Let's try another search": "வேறு சொல்லில் தேடிப் பாருங்கள்",
@@ -189,10 +192,10 @@ export const ta: Record<string, string> = {
   "Good service starts with good people.": "நல்ல சேவை நல்ல மனிதர்களிடமிருந்து.",
   "We're Quick Service. Born from a simple idea: everyday help should be easy to find, and closer to home.":
     "நாங்கள் Quick Service. அன்றாட உதவி எளிதாகவும் அருகிலும் கிடைக்க வேண்டும் என்ற எண்ணத்தில் தொடங்கியது.",
-  "Aruppukkottai first. Our community always.": "முதலில் அருப்புக்கோட்டை. எப்போதும் நம் மக்கள்.",
+  "Aruppukottai first. Our community always.": "முதலில் அருப்புக்கோட்டை. எப்போதும் நம் மக்கள்.",
   "Finding the right person for a repair, a clean home, or a ride shouldn't mean endless phone calls. Quick Service brings local service requests into one place, connecting customers with approved professionals through a team that cares.":
     "பழுது பார்க்க, சுத்தம் செய்ய, பயணம் செய்ய சரியான நபரைத் தேட பல அழைப்புகள் தேவையில்லை. Quick Service உள்ளூர் தேவைகளை ஒரே இடத்தில் சேர்த்து, அங்கீகரிக்கப்பட்ட சேவையாளர்களுடன் இணைக்கிறது.",
-  "We're beginning in Aruppukkottai, Tamil Nadu, India. As our community grows, we'll bring the same care and local understanding to more towns and cities.":
+  "We're beginning in Aruppukottai, Tamil Nadu, India. As our community grows, we'll bring the same care and local understanding to more towns and cities.":
     "அருப்புக்கோட்டையில் தொடங்குகிறோம். வளரும்போது இதே அக்கறையை மேலும் பல ஊர்களுக்குக் கொண்டு செல்வோம்.",
   "Explore services": "சேவைகளைப் பார்க்க",
 
@@ -219,7 +222,8 @@ export const ta: Record<string, string> = {
   "Send on WhatsApp instead": "WhatsApp-ல் அனுப்ப",
   "Sending…": "அனுப்பப்படுகிறது…",
   "Your message is with our team.": "உங்கள் செய்தி எங்கள் குழுவிடம் சேர்ந்தது.",
-  "Your request has been saved for Quick Service to review.": "Quick Service பார்ப்பதற்காகச் சேமிக்கப்பட்டது.",
+  "Your request has been saved for Quick Service to review.":
+    "Quick Service பார்ப்பதற்காகச் சேமிக்கப்பட்டது.",
   "Send another message": "இன்னொரு செய்தி அனுப்ப",
   "Your details are used to respond to your request and aren't shared with other customers.":
     "உங்கள் விவரங்கள் பதிலளிக்க மட்டுமே பயன்படும்; பிற வாடிக்கையாளர்களுடன் பகிரப்படாது.",
@@ -299,7 +303,8 @@ export const ta: Record<string, string> = {
   "You're one step closer to getting it done.": "வேலை முடிய இன்னும் ஒரு படிதான்.",
   "REQUEST RECEIVED": "கோரிக்கை கிடைத்தது",
   "Your booking request is saved.": "உங்கள் முன்பதிவுக் கோரிக்கை சேமிக்கப்பட்டது.",
-  "Our team will review availability and your requirements.": "கிடைக்கும் நிலையையும் உங்கள் தேவையையும் எங்கள் குழு பார்க்கும்.",
+  "Our team will review availability and your requirements.":
+    "கிடைக்கும் நிலையையும் உங்கள் தேவையையும் எங்கள் குழு பார்க்கும்.",
   "YOUR BOOKING REFERENCE": "உங்கள் பதிவு எண்",
   "Your request is pending review, not yet a confirmed appointment. Track updates and message our team in your account.":
     "உங்கள் கோரிக்கை பரிசீலனையில் உள்ளது; இன்னும் உறுதியாகவில்லை. உங்கள் கணக்கில் நிலையைப் பார்த்து, குழுவுக்குச் செய்தி அனுப்பலாம்.",
@@ -413,7 +418,8 @@ export const ta: Record<string, string> = {
   "Enter marriage date": "திருமண தேதியை உள்ளிடுங்கள்",
   "Expected guest count": "எதிர்பார்க்கும் விருந்தினர் எண்ணிக்கை",
   "Additional requirements": "கூடுதல் தேவைகள்",
-  "Mention your marriage arrangements and requirements": "திருமண ஏற்பாடுகளையும் தேவைகளையும் குறிப்பிடுங்கள்",
+  "Mention your marriage arrangements and requirements":
+    "திருமண ஏற்பாடுகளையும் தேவைகளையும் குறிப்பிடுங்கள்",
   "Submit your requirements. Quick Service will review them and help connect you with an available local service provider.":
     "உங்கள் தேவைகளை அனுப்புங்கள். Quick Service பார்த்து, கிடைக்கும் உள்ளூர் சேவையாளருடன் இணைக்க உதவும்.",
   "Service address": "சேவை முகவரி",
@@ -511,38 +517,58 @@ export const ta: Record<string, string> = {
   "How much water?": "எவ்வளவு தண்ணீர்?",
   "Select your travel distance": "பயணத் தூரத்தைத் தேர்வு செய்யுங்கள்",
   "Select your driver trip option": "பயண வகையைத் தேர்வு செய்யுங்கள்",
-  "Comfortable travel for individuals and small families.": "தனிநபர், சிறு குடும்பங்களுக்கு வசதியான பயணம்.",
+  "Comfortable travel for individuals and small families.":
+    "தனிநபர், சிறு குடும்பங்களுக்கு வசதியான பயணம்.",
   "Spacious travel for families and small groups.": "குடும்பங்கள், சிறு குழுக்களுக்கு விசாலமான பயணம்.",
-  "Convenient group travel for family trips and outings.": "குடும்பச் சுற்றுலாவுக்கு வசதியான குழுப் பயணம்.",
-  "Group transportation for events, functions and journeys.": "விழாக்கள், பயணங்களுக்குக் குழுப் போக்குவரத்து.",
-  "Choose a suitable vehicle for your goods transportation needs.": "உங்கள் சரக்குக்கு ஏற்ற வாகனத்தைத் தேர்வு செய்யுங்கள்.",
+  "Convenient group travel for family trips and outings.":
+    "குடும்பச் சுற்றுலாவுக்கு வசதியான குழுப் பயணம்.",
+  "Group transportation for events, functions and journeys.":
+    "விழாக்கள், பயணங்களுக்குக் குழுப் போக்குவரத்து.",
+  "Choose a suitable vehicle for your goods transportation needs.":
+    "உங்கள் சரக்குக்கு ஏற்ற வாகனத்தைத் தேர்வு செய்யுங்கள்.",
   "Equipment for digging, loading and construction work.": "தோண்ட, ஏற்ற, கட்டுமான வேலைக்கு.",
   "Equipment for excavation and site preparation.": "அகழ்வு, நிலம் சமன் செய்ய.",
   "Lifting and material-handling equipment for work sites.": "பணியிடத்தில் பொருட்களைத் தூக்க, நகர்த்த.",
-  "Tractor service for agricultural land preparation and ploughing.": "விவசாய நில உழவு மற்றும் தயாரிப்புக்கு.",
+  "Tractor service for agricultural land preparation and ploughing.":
+    "விவசாய நில உழவு மற்றும் தயாரிப்புக்கு.",
   "Prepare and loosen agricultural soil using a tractor rotavator.": "ரோட்டவேட்டரால் மண்ணைப் பதப்படுத்த.",
-  "Tractor trailer service for agricultural and goods transportation.": "விளைபொருள், சரக்கு ஏற்றிச் செல்ல.",
+  "Tractor trailer service for agricultural and goods transportation.":
+    "விளைபொருள், சரக்கு ஏற்றிச் செல்ல.",
   "Cultivator service for soil preparation and farming activities.": "மண் தயாரிப்பு, விவசாய வேலைக்கு.",
   "Tractor service for your agricultural needs.": "விவசாயத் தேவைக்கு டிராக்டர்.",
   "Local auto travel based on your selected distance.": "தேர்வு செய்த தூரத்துக்கு ஆட்டோ பயணம்.",
-  "Choose the water quantity that suits your requirement.": "உங்களுக்குத் தேவையான தண்ணீர் அளவைத் தேர்வு செய்யுங்கள்.",
-  "Borewell cleaning service for your selected vehicle requirement.": "தேர்வு செய்த வாகனத்துடன் போர்வெல் சுத்தம்.",
-  "Septic tank cleaning for your selected vehicle requirement.": "தேர்வு செய்த வாகனத்துடன் செப்டிக் டேங்க் சுத்தம்.",
-  "Professional assistance for your wedding and celebrations.": "திருமணம், விழாக்களுக்கு அனுபவமுள்ள உதவி.",
-  "Photography and videography for your special moments.": "சிறப்புத் தருணங்களுக்குப் புகைப்படமும் வீடியோவும்.",
-  "Connect with a local property service for your requirement.": "உங்கள் தேவைக்கு உள்ளூர் ரியல் எஸ்டேட் சேவை.",
-  "Driver service for local and outstation travel requirements.": "உள்ளூர், வெளியூர் பயணத்துக்கு டிரைவர்.",
+  "Choose the water quantity that suits your requirement.":
+    "உங்களுக்குத் தேவையான தண்ணீர் அளவைத் தேர்வு செய்யுங்கள்.",
+  "Borewell cleaning service for your selected vehicle requirement.":
+    "தேர்வு செய்த வாகனத்துடன் போர்வெல் சுத்தம்.",
+  "Septic tank cleaning for your selected vehicle requirement.":
+    "தேர்வு செய்த வாகனத்துடன் செப்டிக் டேங்க் சுத்தம்.",
+  "Professional assistance for your wedding and celebrations.":
+    "திருமணம், விழாக்களுக்கு அனுபவமுள்ள உதவி.",
+  "Photography and videography for your special moments.":
+    "சிறப்புத் தருணங்களுக்குப் புகைப்படமும் வீடியோவும்.",
+  "Connect with a local property service for your requirement.":
+    "உங்கள் தேவைக்கு உள்ளூர் ரியல் எஸ்டேட் சேவை.",
+  "Driver service for local and outstation travel requirements.":
+    "உள்ளூர், வெளியூர் பயணத்துக்கு டிரைவர்.",
   "Find local assistance for your selected service requirement.": "தேர்வு செய்த சேவைக்கு உள்ளூர் உதவி.",
-  "Choose this service to continue with your request.": "கோரிக்கையைத் தொடர இந்தச் சேவையைத் தேர்வு செய்யுங்கள்.",
-  "Professional house, building, interior and exterior painting services.": "வீடு, கட்டடங்களுக்கு உள், வெளிப் பெயிண்டிங்.",
-  "Plumbing assistance for pipe repairs, water leaks, taps and bathroom fittings.": "குழாய் பழுது, நீர்க்கசிவு, குழாய் மற்றும் குளியலறைப் பொருத்துதல்.",
-  "Electrical repair, wiring, installation and maintenance services.": "மின் பழுது, வயரிங், பொருத்துதல், பராமரிப்பு.",
-  "Beautiful mehandi designs for weddings, functions and special occasions.": "திருமணம், விழாக்களுக்கு அழகான மெஹந்தி.",
+  "Choose this service to continue with your request.":
+    "கோரிக்கையைத் தொடர இந்தச் சேவையைத் தேர்வு செய்யுங்கள்.",
+  "Professional house, building, interior and exterior painting services.":
+    "வீடு, கட்டடங்களுக்கு உள், வெளிப் பெயிண்டிங்.",
+  "Plumbing assistance for pipe repairs, water leaks, taps and bathroom fittings.":
+    "குழாய் பழுது, நீர்க்கசிவு, குழாய் மற்றும் குளியலறைப் பொருத்துதல்.",
+  "Electrical repair, wiring, installation and maintenance services.":
+    "மின் பழுது, வயரிங், பொருத்துதல், பராமரிப்பு.",
+  "Beautiful mehandi designs for weddings, functions and special occasions.":
+    "திருமணம், விழாக்களுக்கு அழகான மெஹந்தி.",
   "Makeup services for weddings, functions and special occasions.": "திருமணம், விழாக்களுக்கு மேக்கப்.",
-  "Air conditioner servicing, maintenance and repair assistance.": "AC சர்வீஸ், பராமரிப்பு, பழுது நீக்கம்.",
+  "Air conditioner servicing, maintenance and repair assistance.":
+    "AC சர்வீஸ், பராமரிப்பு, பழுது நீக்கம்.",
 
   // Accounts
-  "Your bookings, saved details and local help—all together.": "உங்கள் பதிவுகள், விவரங்கள், உள்ளூர் உதவி - அனைத்தும் ஒரே இடத்தில்.",
+  "Your bookings, saved details and local help—all together.":
+    "உங்கள் பதிவுகள், விவரங்கள், உள்ளூர் உதவி - அனைத்தும் ஒரே இடத்தில்.",
   "A little help starts here.": "உதவி இங்கே தொடங்குகிறது.",
   "Let’s get you back in.": "மீண்டும் உள்நுழைய உதவுகிறோம்.",
   "Welcome back to your neighbourhood.": "மீண்டும் வருக.",
@@ -572,7 +598,7 @@ export const ta: Record<string, string> = {
 
   // Provider application
   "Your skills. Your community. Your next opportunity.": "உங்கள் திறமை. உங்கள் ஊர். உங்கள் அடுத்த வாய்ப்பு.",
-  "Join Quick Service and help people in Aruppukkottai get their everyday jobs done.":
+  "Join Quick Service and help people in Aruppukottai get their everyday jobs done.":
     "Quick Service-ல் சேர்ந்து அருப்புக்கோட்டை மக்களின் அன்றாட வேலைகளுக்கு உதவுங்கள்.",
   "FOR LOCAL PROFESSIONALS": "உள்ளூர் தொழிலாளர்களுக்கு",
   "Good work deserves to be found.": "நல்ல வேலை கண்டறியப்பட வேண்டும்.",
@@ -581,7 +607,8 @@ export const ta: Record<string, string> = {
   "Applications are reviewed by the Quick Service team. Signing up does not automatically approve a provider.":
     "விண்ணப்பங்களை Quick Service குழு பரிசீலிக்கும். பதிவு செய்வதால் தானாக அங்கீகாரம் கிடைக்காது.",
   "Start with your account": "முதலில் கணக்கு",
-  "Create an account or log in to send your provider application.": "விண்ணப்பிக்க கணக்கு உருவாக்குங்கள் அல்லது உள்நுழையுங்கள்.",
+  "Create an account or log in to send your provider application.":
+    "விண்ணப்பிக்க கணக்கு உருவாக்குங்கள் அல்லது உள்நுழையுங்கள்.",
   "Create an account": "கணக்கு உருவாக்க",
   "Provider workspace": "சேவையாளர் பக்கம்",
   "Your application is approved. Open your workspace to manage assigned jobs.":
@@ -609,7 +636,8 @@ export const ta: Record<string, string> = {
   "Updating…": "புதுப்பிக்கப்படுகிறது…",
   "Update password": "கடவுச்சொல்லைப் புதுப்பிக்க",
   "Page not found": "பக்கம் கிடைக்கவில்லை",
-  "The page you're looking for doesn't exist or has been moved.": "நீங்கள் தேடும் பக்கம் இல்லை அல்லது மாற்றப்பட்டுள்ளது.",
+  "The page you're looking for doesn't exist or has been moved.":
+    "நீங்கள் தேடும் பக்கம் இல்லை அல்லது மாற்றப்பட்டுள்ளது.",
   "Go home": "முகப்புக்குச் செல்ல",
 
   // Home redesign and navigation (2026-12)
@@ -617,7 +645,8 @@ export const ta: Record<string, string> = {
   "Every request is checked by our team": "ஒவ்வொரு கோரிக்கையையும் எங்கள் குழு பார்க்கும்",
   "Providers are approved first": "அங்கீகரிக்கப்பட்ட சேவையாளர்கள் மட்டும்",
   "No online payment": "ஆன்லைன் கட்டணம் இல்லை",
-  "No match. Press Enter to search all services.": "பொருத்தம் இல்லை. அனைத்து சேவைகளிலும் தேட Enter அழுத்தவும்.",
+  "No match. Press Enter to search all services.":
+    "பொருத்தம் இல்லை. அனைத்து சேவைகளிலும் தேட Enter அழுத்தவும்.",
   "Popular services": "பிரபலமான சேவைகள்",
   "Search services": "சேவைகளைத் தேடு",
 
@@ -651,4 +680,201 @@ export const ta: Record<string, string> = {
   "Choose a service": "சேவையைத் தேர்வு செய்யுங்கள்",
   "Send request": "கோரிக்கை அனுப்பு",
   "Your booking": "உங்கள் பதிவு",
+  "FREQUENTLY ASKED QUESTIONS": "அடிக்கடி கேட்கப்படும் கேள்விகள்",
+  "PRIVACY POLICY": "தனியுரிமைக் கொள்கை",
+  "TERMS & CONDITIONS": "விதிமுறைகள்",
+  "Other services": "மற்ற சேவைகள்",
+  Apply: "விண்ணப்பியுங்கள்",
+  "Tell us about your services from your account.":
+    "உங்கள் கணக்கிலிருந்து உங்கள் சேவைகளைப் பற்றி எங்களிடம் சொல்லுங்கள்.",
+  "Our team reviews it": "எங்கள் குழு பரிசீலிக்கும்",
+  "We check each application before a provider becomes active.":
+    "சேவை வழங்குநர் செயல்படும் முன் ஒவ்வொரு விண்ணப்பத்தையும் சரிபார்க்கிறோம்.",
+  "Take jobs": "வேலைகளைப் பெறுங்கள்",
+  "Receive assigned bookings and update their progress.":
+    "ஒதுக்கப்படும் பதிவுகளைப் பெற்று அவற்றின் நிலையைப் புதுப்பியுங்கள்.",
+  "Book a service in a few taps": "சில தட்டுகளில் சேவையைப் பதிவு செய்யலாம்",
+  "Follow the status of your request": "உங்கள் கோரிக்கையின் நிலையைப் பார்க்கலாம்",
+  "Message our team from your account": "உங்கள் கணக்கிலிருந்தே எங்கள் குழுவுக்குச் செய்தி அனுப்பலாம்",
+  "Show password": "கடவுச்சொல்லைக் காட்டு",
+  "Hide password": "கடவுச்சொல்லை மறை",
+  "About this service": "இந்தச் சேவை பற்றி",
+  "Find a local service in Aruppukottai": "அருப்புக்கோட்டையில் உள்ளூர் சேவையைக் கண்டறியுங்கள்",
+  "All local services": "அனைத்து உள்ளூர் சேவைகளும்",
+  "at one place": "ஒரே இடத்தில்",
+  "Water tankers, travels, autos, JCB and tractors, septic tank cleaning, wedding crews and plumbers. Tell us what you need and when. Our team reviews it and sends an approved local provider.":
+    "தண்ணீர் டேங்கர், டிராவல்ஸ், ஆட்டோ, ஜேசிபி, டிராக்டர், செப்டிக் டேங்க் சுத்தம், திருமணக் குழுக்கள், பிளம்பர். என்ன தேவை, எப்போது என்று சொல்லுங்கள். எங்கள் குழு பார்த்து, அங்கீகரிக்கப்பட்ட உள்ளூர் சேவை வழங்குநரை அனுப்பும்.",
+  "All local services in Aruppukottai": "அருப்புக்கோட்டையின் அனைத்து உள்ளூர் சேவைகள்",
+  "Which services can I book in Aruppukottai?": "அருப்புக்கோட்டையில் என்னென்ன சேவைகளைப் பதிவு செய்யலாம்?",
+  "Water tanker, travels and car rental, auto, lorry and mini truck, JCB, excavator and crane, tractor, borewell cleaning, septic tank cleaning, photography, real estate, acting drivers, wedding services, and plumbers, electricians and painters.":
+    "தண்ணீர் டேங்கர், டிராவல்ஸ் மற்றும் கார் வாடகை, ஆட்டோ, லாரி மற்றும் மினி லாரி, ஜேசிபி, எக்ஸ்கவேட்டர், கிரேன், டிராக்டர், போர்வெல் சுத்தம், செப்டிக் டேங்க் சுத்தம், போட்டோகிராபி, ரியல் எஸ்டேட், ஆக்டிங் டிரைவர், திருமண சேவைகள், பிளம்பர், எலக்ட்ரீஷியன், பெயிண்டர்.",
+  "What is the Quick Service contact number?": "Quick Service தொடர்பு எண் என்ன?",
+  "Call or WhatsApp +91 90806 85844. We are at 59/2 Nethaji Street, Aruppukottai 626101, Virudhunagar district.":
+    "+91 90806 85844 என்ற எண்ணில் அழைக்கவும் அல்லது WhatsApp செய்யவும். முகவரி: 59/2 நேதாஜி தெரு, அருப்புக்கோட்டை 626101, விருதுநகர் மாவட்டம்.",
+  "Water tanker supply in Aruppukottai": "அருப்புக்கோட்டையில் தண்ணீர் டேங்கர் சப்ளை",
+  "Order a water tanker in Aruppukottai for your home, building site, shop or function. Tanker lorries are listed from 1,000 to 10,000 litres, so you can ask for a small water supply for a house or a large load for construction work.":
+    "அருப்புக்கோட்டையில் உங்கள் வீடு, கட்டுமான இடம், கடை அல்லது விசேஷத்திற்குத் தண்ணீர் டேங்கர் ஆர்டர் செய்யுங்கள். 1,000 முதல் 10,000 லிட்டர் வரை டேங்கர் லாரிகள் உள்ளன. வீட்டுக்குச் சிறிய அளவோ, கட்டுமானத்திற்குப் பெரிய அளவோ கேட்கலாம்.",
+  "How do I order a water tanker in Aruppukottai?": "அருப்புக்கோட்டையில் தண்ணீர் டேங்கர் எப்படி ஆர்டர் செய்வது?",
+  "Choose the litres you need, add the delivery address and date, and send the request. You can also call our team.":
+    "தேவையான லிட்டரைத் தேர்ந்தெடுத்து, முகவரியும் தேதியும் சேர்த்துக் கோரிக்கை அனுப்புங்கள். எங்கள் குழுவை அழைக்கவும் செய்யலாம்.",
+  "Which tanker size do I need?": "எந்த அளவு டேங்கர் தேவை?",
+  "A family of four uses about 540 litres a day, so 1,000 litres lasts roughly two days. Order no more than your sump or tank can hold.":
+    "நால்வர் குடும்பத்திற்கு ஒரு நாளுக்குச் சுமார் 540 லிட்டர் தேவை; 1,000 லிட்டர் ஏறக்குறைய இரண்டு நாள் வரும். உங்கள் தொட்டி கொள்ளும் அளவுக்கு மேல் ஆர்டர் செய்ய வேண்டாம்.",
+  "Travels and car rental in Aruppukottai": "அருப்புக்கோட்டையில் டிராவல்ஸ் மற்றும் கார் வாடகை",
+  "Book travels in Aruppukottai for local trips, temple visits, weddings, airport runs and outstation journeys. Choose a 5 or 7 seater car, a 19–20 seater van the size of a tempo traveller, or a 21–54 seater bus.":
+    "உள்ளூர் பயணம், கோயில் தரிசனம், திருமணம், விமான நிலையம், வெளியூர் பயணங்களுக்கு அருப்புக்கோட்டையில் டிராவல்ஸ் பதிவு செய்யுங்கள். 5 அல்லது 7 இருக்கை கார், டெம்போ டிராவலர் அளவிலான 19–20 இருக்கை வேன், அல்லது 21–54 இருக்கை பேருந்து.",
+  "What do I tell you when booking a vehicle?": "வாகனம் பதிவு செய்யும்போது என்ன சொல்ல வேண்டும்?",
+  "The pickup time and place, the destination, the number of passengers and whether it is one way or a round trip.":
+    "புறப்படும் நேரமும் இடமும், சேருமிடம், பயணிகள் எண்ணிக்கை, ஒரு வழியா அல்லது இரு வழியா என்பது.",
+  "Can I book a van or bus for a wedding or tour?":
+    "திருமணம் அல்லது சுற்றுலாவுக்கு வேன் அல்லது பேருந்து பதிவு செய்யலாமா?",
+  "Yes. Choose the van or bus size and describe the trip. Our team confirms availability and the quote before you travel.":
+    "ஆம். வேன் அல்லது பேருந்து அளவைத் தேர்ந்தெடுத்துப் பயணத்தை விவரியுங்கள். பயணத்திற்கு முன் எங்கள் குழு கிடைப்பதையும் விலையையும் உறுதி செய்யும்.",
+  "Auto booking in Aruppukottai": "அருப்புக்கோட்டையில் ஆட்டோ பதிவு",
+  "Book an auto in Aruppukottai for short rides around town: to the bus stand, the railway station, hospitals, schools and shops. Pick the distance, give your pickup point and destination, and say when you need it.":
+    "பேருந்து நிலையம், ரயில் நிலையம், மருத்துவமனை, பள்ளி, கடைகளுக்குச் செல்ல அருப்புக்கோட்டையில் ஆட்டோ பதிவு செய்யுங்கள். தூரத்தைத் தேர்ந்தெடுத்து, ஏறும் இடம், சேருமிடம், நேரம் ஆகியவற்றைச் சொல்லுங்கள்.",
+  "How far can I travel by auto?": "ஆட்டோவில் எவ்வளவு தூரம் செல்லலாம்?",
+  "Choose from 1–3 km, above 3 km to 5 km, or above 5 km. For long journeys, book a car instead.":
+    "1–3 கி.மீ, 3 முதல் 5 கி.மீ, அல்லது 5 கி.மீக்கு மேல் என்று தேர்வு செய்யலாம். நீண்ட பயணத்திற்குக் கார் பதிவு செய்யுங்கள்.",
+  "How is the auto fare decided?": "ஆட்டோ கட்டணம் எப்படி முடிவாகும்?",
+  "It depends on the distance and the trip. Our team confirms it before the ride, and nothing is paid online.":
+    "தூரத்தையும் பயணத்தையும் பொறுத்தது. பயணத்திற்கு முன் எங்கள் குழு உறுதி செய்யும்; ஆன்லைனில் பணம் செலுத்தத் தேவையில்லை.",
+  "Lorry and mini truck transport in Aruppukottai": "அருப்புக்கோட்டையில் லாரி, மினி லாரி போக்குவரத்து",
+  "Book a mini truck, semi truck or lorry in Aruppukottai for house shifting, building materials, farm produce and shop stock. Loads range from under 1.5 tonnes, the size you would send in a Tata Ace, to above 40 tonnes.":
+    "வீடு மாற்றம், கட்டுமானப் பொருள், விளைபொருள், கடைச் சரக்கு ஆகியவற்றுக்கு அருப்புக்கோட்டையில் மினி லாரி, செமி டிரக் அல்லது லாரி பதிவு செய்யுங்கள். டாடா ஏஸில் ஏற்றும் 1.5 டன்னுக்கும் குறைவான சுமை முதல் 40 டன்னுக்கு மேல் வரை.",
+  "Which vehicle suits my load?": "என் சுமைக்கு எந்த வாகனம் பொருத்தம்?",
+  "Mini vehicles carry up to 3 tonnes, semi trucks 3 to 16 tonnes, and lorries above 16 tonnes.":
+    "மினி வாகனங்கள் 3 டன் வரை, செமி டிரக் 3 முதல் 16 டன் வரை, லாரி 16 டன்னுக்கு மேல் ஏற்றும்.",
+  "Can I book a vehicle for house shifting?": "வீடு மாற்றத்திற்கு வாகனம் பதிவு செய்யலாமா?",
+  "Yes. Choose the vehicle size and describe the goods, the loading point and the unloading point.":
+    "ஆம். வாகன அளவைத் தேர்ந்தெடுத்து, பொருட்கள், ஏற்றும் இடம், இறக்கும் இடம் ஆகியவற்றைக் குறிப்பிடுங்கள்.",
+  "JCB, excavator and crane hire in Aruppukottai": "அருப்புக்கோட்டையில் ஜேசிபி, எக்ஸ்கவேட்டர், கிரேன் வாடகை",
+  "Hire a JCB (backhoe loader), excavator or hydra crane in Aruppukottai for foundation digging, site levelling, demolition, drain work and lifting heavy material.":
+    "அஸ்திவாரம் தோண்டுதல், நிலம் சமன் செய்தல், இடிப்பு, வடிகால் வேலை, கனமான பொருள் தூக்குதல் ஆகியவற்றுக்கு அருப்புக்கோட்டையில் ஜேசிபி (பேக்ஹோ லோடர்), எக்ஸ்கவேட்டர் அல்லது ஹைட்ரா கிரேன் வாடகைக்கு எடுங்கள்.",
+  "How long can I hire a JCB for?": "ஜேசிபியை எவ்வளவு நேரம் வாடகைக்கு எடுக்கலாம்?",
+  "Say how many hours or days you need in the booking. Our team confirms the rate before work starts.":
+    "எத்தனை மணி நேரம் அல்லது நாள் தேவை என்பதைப் பதிவில் குறிப்பிடுங்கள். வேலை தொடங்கும் முன் எங்கள் குழு கட்டணத்தை உறுதி செய்யும்.",
+  "What do you need to know about the site?": "வேலை இடத்தைப் பற்றி என்ன தெரிய வேண்டும்?",
+  "The work location, what has to be done, and whether a large machine can get in.":
+    "வேலை நடக்கும் இடம், செய்ய வேண்டிய வேலை, பெரிய இயந்திரம் உள்ளே வர முடியுமா என்பது.",
+  "Tractor rental in Aruppukottai": "அருப்புக்கோட்டையில் டிராக்டர் வாடகை",
+  "Rent a tractor in Aruppukottai for your farm or site: ploughing and land preparation, rotavator work, cultivator work, or a tractor with trailer to carry loads.":
+    "உங்கள் வயல் அல்லது இடத்திற்கு அருப்புக்கோட்டையில் டிராக்டர் வாடகைக்கு எடுங்கள்: உழவு, நிலம் தயார் செய்தல், ரோட்டவேட்டர், கல்டிவேட்டர், அல்லது சுமை ஏற்ற டிரெய்லருடன் டிராக்டர்.",
+  "Which tractor services can I book?": "என்னென்ன டிராக்டர் வேலைகளைப் பதிவு செய்யலாம்?",
+  "Ploughing and land preparation, rotavator, cultivator, and tractor with trailer.":
+    "உழவு மற்றும் நிலம் தயார் செய்தல், ரோட்டவேட்டர், கல்டிவேட்டர், டிரெய்லருடன் டிராக்டர்.",
+  "How is the tractor charge worked out?": "டிராக்டர் கட்டணம் எப்படிக் கணக்கிடப்படும்?",
+  "It depends on the work and the hours. Give the land size or duration and our team confirms the quote first.":
+    "வேலையையும் நேரத்தையும் பொறுத்தது. நிலத்தின் அளவு அல்லது நேரத்தைச் சொல்லுங்கள்; எங்கள் குழு முதலில் விலையை உறுதி செய்யும்.",
+  "Borewell cleaning in Aruppukottai": "அருப்புக்கோட்டையில் போர்வெல் சுத்தம்",
+  "Book borewell cleaning in Aruppukottai when the water turns muddy, smells, or the motor draws less than before. Choose a small or large service vehicle and tell us the approximate depth.":
+    "தண்ணீர் கலங்கினாலோ, துர்நாற்றம் வீசினாலோ, மோட்டார் முன்பை விடக் குறைவாக இறைத்தாலோ அருப்புக்கோட்டையில் போர்வெல் சுத்தம் பதிவு செய்யுங்கள். சிறிய அல்லது பெரிய வாகனத்தைத் தேர்ந்தெடுத்து, தோராயமான ஆழத்தைச் சொல்லுங்கள்.",
+  "When should a borewell be cleaned?": "போர்வெல்லை எப்போது சுத்தம் செய்ய வேண்டும்?",
+  "Common signs are muddy or sandy water, a bad smell, or a clear drop in water from the motor.":
+    "கலங்கிய அல்லது மணல் கலந்த தண்ணீர், துர்நாற்றம், அல்லது தண்ணீர் வரத்து தெளிவாகக் குறைவது ஆகியவை பொதுவான அறிகுறிகள்.",
+  "Which borewell cleaning vehicle should I choose?":
+    "எந்தப் போர்வெல் சுத்த வாகனத்தைத் தேர்ந்தெடுக்க வேண்டும்?",
+  "If you are not sure, tell us the depth and pipe size if you know them. The provider confirms the requirement before the price is final.":
+    "உறுதியாகத் தெரியவில்லை எனில், தெரிந்தால் ஆழத்தையும் குழாய் அளவையும் சொல்லுங்கள். விலை முடிவாகும் முன் சேவை வழங்குநர் தேவையை உறுதி செய்வார்.",
+  "Septic tank cleaning in Aruppukottai": "அருப்புக்கோட்டையில் செப்டிக் டேங்க் சுத்தம்",
+  "Book a septic tank cleaning lorry in Aruppukottai for a house, shop, school or marriage hall. You can ask for a small or a large vacuum tanker vehicle.":
+    "வீடு, கடை, பள்ளி அல்லது திருமண மண்டபத்திற்கு அருப்புக்கோட்டையில் செப்டிக் டேங்க் கிளீனிங் வண்டி பதிவு செய்யுங்கள். சிறிய அல்லது பெரிய வாக்யூம் டேங்கர் வாகனம் கேட்கலாம்.",
+  "How do I know the septic tank is full?": "செப்டிக் டேங்க் நிறைந்துவிட்டது என்பதை எப்படி அறிவது?",
+  "Slow-draining toilets, a bad smell near the tank, or water standing above it are common signs.":
+    "கழிவறையில் தண்ணீர் மெதுவாக வடிவது, டேங்க் அருகே துர்நாற்றம், அல்லது அதன் மேல் தண்ணீர் தேங்குவது பொதுவான அறிகுறிகள்.",
+  "Should I ask for a small or large vehicle?": "சிறிய வாகனமா, பெரிய வாகனமா?",
+  "Tell us the tank size if you know it. A house tank usually needs less than a school or hall.":
+    "தெரிந்தால் டேங்க் அளவைச் சொல்லுங்கள். பொதுவாக வீட்டு டேங்க்குக்குப் பள்ளி அல்லது மண்டபத்தை விடக் குறைவான கொள்ளளவு போதும்.",
+  "Photographers in Aruppukottai": "அருப்புக்கோட்டையில் போட்டோகிராபர்கள்",
+  "Book photographers and videographers in Aruppukottai for weddings, pre-wedding shoots, baby showers, baby photoshoots and events. Choose photography, videography or both.":
+    "திருமணம், ப்ரீ-வெட்டிங் ஷூட், வளைகாப்பு, குழந்தை போட்டோஷூட், விசேஷங்களுக்கு அருப்புக்கோட்டையில் போட்டோ, வீடியோ கலைஞர்களைப் பதிவு செய்யுங்கள். போட்டோ, வீடியோ அல்லது இரண்டும் தேர்வு செய்யலாம்.",
+  "How early should I book a wedding photographer?":
+    "திருமண போட்டோகிராபரை எவ்வளவு முன்னதாகப் பதிவு செய்ய வேண்டும்?",
+  "Auspicious dates fill up, so book as soon as the date and venue are fixed.":
+    "முகூர்த்த நாட்கள் விரைவில் நிரம்பும்; தேதியும் மண்டபமும் முடிவானதும் பதிவு செய்யுங்கள்.",
+  "Can I book only videography?": "வீடியோ மட்டும் பதிவு செய்யலாமா?",
+  "Yes. Choose photography, videography or both when you send the request.":
+    "ஆம். கோரிக்கை அனுப்பும்போது போட்டோ, வீடியோ அல்லது இரண்டையும் தேர்ந்தெடுக்கலாம்.",
+  "Real estate help in Aruppukottai": "அருப்புக்கோட்டையில் ரியல் எஸ்டேட் உதவி",
+  "Looking for a house or land for sale in Aruppukottai, or want to sell one? Send your requirement and we will help connect you with a local real estate agent.":
+    "அருப்புக்கோட்டையில் வீடு அல்லது நிலம் வாங்க, அல்லது விற்க விரும்புகிறீர்களா? உங்கள் தேவையை அனுப்புங்கள்; உள்ளூர் ரியல் எஸ்டேட் ஏஜென்டுடன் இணைக்க உதவுகிறோம்.",
+  "What should I include in a property request?": "சொத்துக் கோரிக்கையில் என்ன குறிப்பிட வேண்டும்?",
+  "The area, the property type, such as a 2BHK house or a 5 cent plot, and your budget or expected price.":
+    "பகுதி, சொத்து வகை (உதாரணமாக 2BHK வீடு அல்லது 5 சென்ட் மனை), உங்கள் பட்ஜெட் அல்லது எதிர்பார்க்கும் விலை.",
+  "Are my property details made public?": "என் சொத்து விவரங்கள் வெளியிடப்படுமா?",
+  "No. Your property details stay private and are never published without your permission.":
+    "இல்லை. உங்கள் சொத்து விவரங்கள் தனிப்பட்டவை; உங்கள் அனுமதியின்றி வெளியிடப்படாது.",
+  "Acting drivers in Aruppukottai": "அருப்புக்கோட்டையில் ஆக்டிங் டிரைவர்கள்",
+  "Hire an acting driver in Aruppukottai to drive your own car: local one-way or round trips, outstation journeys, or a full day.":
+    "உங்கள் சொந்தக் காரை ஓட்ட அருப்புக்கோட்டையில் ஆக்டிங் டிரைவரை அமர்த்துங்கள்: உள்ளூர் ஒரு வழி அல்லது இரு வழிப் பயணம், வெளியூர் பயணம், அல்லது முழு நாள்.",
+  "Does an acting driver bring a car?": "ஆக்டிங் டிரைவர் கார் கொண்டு வருவாரா?",
+  "No. This service provides a driver for your own car.":
+    "இல்லை. இந்தச் சேவை உங்கள் சொந்தக் காருக்கு ஓட்டுநரை மட்டும் வழங்குகிறது.",
+  "Can I book a driver for an outstation trip?": "வெளியூர் பயணத்திற்கு ஓட்டுநர் பதிவு செய்யலாமா?",
+  "Yes. Choose outstation one way or round trip, and give the dates and destination.":
+    "ஆம். வெளியூர் ஒரு வழி அல்லது இரு வழியைத் தேர்ந்தெடுத்து, தேதிகளையும் சேருமிடத்தையும் தாருங்கள்.",
+  "Wedding services in Aruppukottai": "அருப்புக்கோட்டையில் திருமண சேவைகள்",
+  "Plan your wedding in Aruppukottai with marriage photography and videography, bridal makeup, mehendi, pandhal and tent, dance performers and traditional drums, all requested from one place.":
+    "திருமண போட்டோ மற்றும் வீடியோ, மணப்பெண் அலங்காரம், மெஹந்தி, பந்தல், நடனக் குழு, மேளம் ஆகியவற்றை ஒரே இடத்தில் கேட்டு அருப்புக்கோட்டையில் உங்கள் திருமணத்தைத் திட்டமிடுங்கள்.",
+  "What should I book first for a wedding?": "திருமணத்திற்கு முதலில் எதைப் பதிவு செய்ய வேண்டும்?",
+  "Fix the date, time and venue, then arrange the pandhal and photographer, and then makeup, mehendi and music.":
+    "தேதி, நேரம், மண்டபத்தை உறுதி செய்யுங்கள்; பிறகு பந்தல், போட்டோகிராபர்; அதன் பின் அலங்காரம், மெஹந்தி, இசை.",
+  "Can I ask for several wedding services?": "பல திருமண சேவைகளைக் கேட்கலாமா?",
+  "Yes. Send a request for each one you need with the same date, and our team will follow up.":
+    "ஆம். ஒவ்வொரு சேவைக்கும் அதே தேதியில் ஒரு கோரிக்கை அனுப்புங்கள்; எங்கள் குழு தொடர்புகொள்ளும்.",
+  "Plumber, electrician and painter in Aruppukottai": "அருப்புக்கோட்டையில் பிளம்பர், எலக்ட்ரீஷியன், பெயிண்டர்",
+  "Find a plumber, electrician, painter, AC mechanic, mehandi artist or makeup artist in Aruppukottai. Plumbing covers pipe leaks, taps and bathroom fittings. Electrical work covers wiring, repairs and installation. AC mechanics handle servicing and repair.":
+    "அருப்புக்கோட்டையில் பிளம்பர், எலக்ட்ரீஷியன், பெயிண்டர், ஏசி மெக்கானிக், மெஹந்தி அல்லது மேக்கப் கலைஞரைக் கண்டறியுங்கள். பிளம்பிங்: குழாய் கசிவு, டேப், குளியலறைப் பொருத்துதல். எலக்ட்ரிக்கல்: வயரிங், பழுது, பொருத்துதல். ஏசி: சர்வீஸ் மற்றும் பழுதுபார்ப்பு.",
+  "Can I book a painter for a whole house?": "முழு வீட்டுக்கும் பெயிண்டர் பதிவு செய்யலாமா?",
+  "Yes. Describe the rooms or area, and whether it is interior or exterior painting.":
+    "ஆம். அறைகள் அல்லது பரப்பளவையும், உள்புறமா வெளிப்புறமா என்பதையும் குறிப்பிடுங்கள்.",
+  "Can I book AC service in Aruppukottai?": "அருப்புக்கோட்டையில் ஏசி சர்வீஸ் பதிவு செய்யலாமா?",
+  "Yes. You can ask for an AC mechanic for servicing, maintenance and repair.":
+    "ஆம். சர்வீஸ், பராமரிப்பு, பழுதுபார்ப்புக்கு ஏசி மெக்கானிக்கைக் கேட்கலாம்.",
+  "Last updated: 8 December 2026. This policy describes the current Quick Service service in Aruppukottai, Tamil Nadu, India.":
+    "கடைசியாகப் புதுப்பித்தது: 8 டிசம்பர் 2026. இந்தியாவின் தமிழ்நாட்டில் உள்ள அருப்புக்கோட்டையில் தற்போது இயங்கும் Quick Service சேவையை இந்தக் கொள்கை விவரிக்கிறது.",
+  "Information we collect": "நாங்கள் சேகரிக்கும் தகவல்",
+  "We collect account details, names, mobile numbers, email addresses, saved addresses, booking requirements, service dates, provider applications and messages you submit.":
+    "நீங்கள் அளிக்கும் கணக்கு விவரங்கள், பெயர்கள், கைபேசி எண்கள், மின்னஞ்சல் முகவரிகள், சேமித்த முகவரிகள், பதிவுத் தேவைகள், சேவைத் தேதிகள், சேவை வழங்குநர் விண்ணப்பங்கள், செய்திகள் ஆகியவற்றைச் சேகரிக்கிறோம்.",
+  "How we use your information": "உங்கள் தகவலை எப்படிப் பயன்படுத்துகிறோம்",
+  "We use your information to manage your account, review service requests, assign providers and communicate about your booking. Assigned, approved providers may see the contact and location details needed for their job. Administrators can review requests and support messages.":
+    "உங்கள் கணக்கை நிர்வகிக்க, சேவைக் கோரிக்கைகளைப் பரிசீலிக்க, சேவை வழங்குநர்களை ஒதுக்க, உங்கள் பதிவு குறித்துத் தொடர்புகொள்ள உங்கள் தகவலைப் பயன்படுத்துகிறோம். ஒதுக்கப்பட்ட, அங்கீகரிக்கப்பட்ட சேவை வழங்குநர்கள் தங்கள் வேலைக்குத் தேவையான தொடர்பு, இட விவரங்களைப் பார்க்கலாம். நிர்வாகிகள் கோரிக்கைகளையும் உதவிச் செய்திகளையும் பார்க்கலாம்.",
+  "Security and access": "பாதுகாப்பு மற்றும் அணுகல்",
+  "Customer bookings are limited to the customer, authorized administrators and the approved assigned provider. Personal profile data is not a public directory. Account authentication and data storage are handled through managed services.":
+    "வாடிக்கையாளர் பதிவுகளை அந்த வாடிக்கையாளர், அங்கீகரிக்கப்பட்ட நிர்வாகிகள், ஒதுக்கப்பட்ட அங்கீகரிக்கப்பட்ட சேவை வழங்குநர் ஆகியோர் மட்டுமே பார்க்க முடியும். தனிப்பட்ட சுயவிவரத் தகவல் பொதுப் பட்டியல் அல்ல. கணக்கு உறுதிப்பாடும் தரவுச் சேமிப்பும் நிர்வகிக்கப்படும் சேவைகள் மூலம் கையாளப்படுகின்றன.",
+  "Your choices": "உங்கள் தேர்வுகள்",
+  "You can edit saved profile information in your account. For requests to access, correct or remove personal information, contact the Quick Service team. Some booking information may need to be retained where required to resolve a dispute or comply with law.":
+    "சேமித்த சுயவிவரத் தகவலை உங்கள் கணக்கில் திருத்தலாம். தனிப்பட்ட தகவலைப் பார்க்க, திருத்த அல்லது நீக்கக் கோர Quick Service குழுவைத் தொடர்புகொள்ளுங்கள். தகராறைத் தீர்க்க அல்லது சட்டத்தைப் பின்பற்ற, சில பதிவுத் தகவலை வைத்திருக்க வேண்டியிருக்கலாம்.",
+  "Sessions and notifications": "அமர்வுகள் மற்றும் அறிவிப்புகள்",
+  "Essential session storage keeps you signed in. Booking updates are available in your account. Email or SMS notifications are used only when configured, and we do not promise delivery through services that aren't connected.":
+    "அவசியமான அமர்வுச் சேமிப்பு உங்களை உள்நுழைந்த நிலையில் வைத்திருக்கும். பதிவு நிலை விவரங்கள் உங்கள் கணக்கில் கிடைக்கும். மின்னஞ்சல் அல்லது SMS அறிவிப்புகள் அமைக்கப்பட்டிருந்தால் மட்டுமே பயன்படுத்தப்படும்; இணைக்கப்படாத சேவைகள் மூலம் அவை வந்து சேரும் என்று உறுதியளிக்கவில்லை.",
+  "For privacy questions, use our": "தனியுரிமைக் கேள்விகளுக்கு எங்கள்",
+  "Contact page": "தொடர்புப் பக்கம்",
+  "Last updated: 8 December 2026. These terms apply to use of the Quick Service marketplace.":
+    "கடைசியாகப் புதுப்பித்தது: 8 டிசம்பர் 2026. Quick Service தளத்தைப் பயன்படுத்துவதற்கு இந்த விதிமுறைகள் பொருந்தும்.",
+  "Service requests": "சேவைக் கோரிக்கைகள்",
+  "A booking submission is a request, not an automatically confirmed appointment. The team confirms availability, service scope, provider assignment, vehicle details and quote. Supply accurate contact and location details.":
+    "பதிவு என்பது ஒரு கோரிக்கை; தானாக உறுதியான சந்திப்பு அல்ல. கிடைக்கும் நிலை, வேலையின் அளவு, ஒதுக்கப்படும் சேவை வழங்குநர், வாகன விவரங்கள், விலை ஆகியவற்றை எங்கள் குழு உறுதி செய்யும். சரியான தொடர்பு, இட விவரங்களை அளியுங்கள்.",
+  Accounts: "கணக்குகள்",
+  "Keep your password secure and use only your own account. Do not submit false requests, impersonate someone else or attempt to access another customer's private information.":
+    "உங்கள் கடவுச்சொல்லைப் பாதுகாப்பாக வைத்து, உங்கள் சொந்தக் கணக்கை மட்டும் பயன்படுத்துங்கள். பொய்யான கோரிக்கைகளை அனுப்பவோ, பிறராக நடிக்கவோ, மற்றொரு வாடிக்கையாளரின் தனிப்பட்ட தகவலை அணுக முயலவோ கூடாது.",
+  "Prices and payments": "விலைகள் மற்றும் கட்டணம்",
+  "Quotes are confirmed separately for the requested work or journey. The platform does not currently take online payments. No deposit, cancellation charge or guaranteed response time is set by these terms.":
+    "கோரப்பட்ட வேலை அல்லது பயணத்திற்கான விலை தனியாக உறுதி செய்யப்படும். தற்போது ஆன்லைனில் பணம் வசூலிப்பதில்லை. முன்பணம், ரத்துக் கட்டணம் அல்லது உறுதியான பதில் நேரம் எதையும் இந்த விதிமுறைகள் நிர்ணயிக்கவில்லை.",
+  "Changes and cancellations": "மாற்றங்கள் மற்றும் ரத்து",
+  "You can cancel a pending or accepted request in your account. Contact the team about changes to an assigned or ongoing service. Any agreed conditions must be communicated before the job.":
+    "நிலுவையில் உள்ள அல்லது ஏற்கப்பட்ட கோரிக்கையை உங்கள் கணக்கில் ரத்து செய்யலாம். ஒதுக்கப்பட்ட அல்லது நடந்துகொண்டிருக்கும் சேவையில் மாற்றங்களுக்குக் குழுவைத் தொடர்புகொள்ளுங்கள். ஒப்புக்கொள்ளப்படும் நிபந்தனைகள் வேலைக்கு முன்பே தெரிவிக்கப்பட வேண்டும்.",
+  Providers: "சேவை வழங்குநர்கள்",
+  "Provider applications require administrator approval. Providers must supply accurate details and accept only work they can safely and competently carry out. Approval is not a guarantee of every service outcome.":
+    "சேவை வழங்குநர் விண்ணப்பங்களுக்கு நிர்வாகியின் அங்கீகாரம் தேவை. வழங்குநர்கள் சரியான விவரங்களை அளித்து, பாதுகாப்பாகவும் திறமையாகவும் செய்யக்கூடிய வேலைகளை மட்டும் ஏற்க வேண்டும். அங்கீகாரம் ஒவ்வொரு சேவையின் விளைவுக்கும் உத்தரவாதம் அல்ல.",
+  "Support and disputes": "உதவி மற்றும் தகராறுகள்",
+  "Before public launch": "பொது வெளியீட்டுக்கு முன்",
+  "These terms describe the current application and must be reviewed by the business for applicable laws, business identity, responsibilities and dispute procedures before launch.":
+    "இந்த விதிமுறைகள் தற்போதைய செயலியை விவரிக்கின்றன; வெளியீட்டுக்கு முன், பொருந்தும் சட்டங்கள், நிறுவன அடையாளம், பொறுப்புகள், தகராறு நடைமுறைகள் ஆகியவற்றுக்காக நிறுவனம் இவற்றைப் பரிசீலிக்க வேண்டும்.",
+  "Keep booking-related discussions in your booking messages where possible. For issues, contact our team through the":
+    "முன்பதிவு தொடர்பான பேச்சுகளை முடிந்தவரை உங்கள் பதிவுச் செய்திகளிலேயே வைத்திருங்கள். பிரச்சினைகளுக்கு எங்கள் குழுவைத் தொடர்புகொள்ள,",
+  "All rights reserved.": "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
+  "Skip to content": "உள்ளடக்கத்திற்குச் செல்ல",
+  "Your privacy matters.": "உங்கள் தனியுரிமை முக்கியம்.",
+  "Clear expectations. Better service.": "தெளிவான எதிர்பார்ப்புகள். சிறந்த சேவை.",
 };

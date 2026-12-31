@@ -51,7 +51,7 @@ export function ClosingCards() {
           <h2>{t("Run a local service? Get listed.")}</h2>
           <p>
             {t(
-              "We are onboarding our first providers in Aruppukkottai. Apply, and our team will review your details before you take any jobs.",
+              "We are onboarding our first providers in Aruppukottai. Apply, and our team will review your details before you take any jobs.",
             )}
           </p>
           <Link to="/provider" className="closing-button">

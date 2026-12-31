@@ -178,11 +178,11 @@ export function Hero() {
             transition={{ ...spring, delay: 0.1 }}
           >
             <h1>
-              {t("Local help for the whole town,")} <mark>{t("booked from one page.")}</mark>
+              {t("All local services")} <mark>{t("at one place")}</mark>
             </h1>
             <p className="hero-lede">
               {t(
-                "Water tankers, cars and vans, tractors, wedding crews, mechanics. Tell us what you need and when. Our team reviews it and sends an approved local provider.",
+                "Water tankers, travels, autos, JCB and tractors, septic tank cleaning, wedding crews and plumbers. Tell us what you need and when. Our team reviews it and sends an approved local provider.",
               )}
             </p>
 

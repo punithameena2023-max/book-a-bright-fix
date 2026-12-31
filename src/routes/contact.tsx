@@ -3,9 +3,10 @@ import { useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Send, CheckCircle2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PageTitle, Field } from "@/components/marketplace";
+import { Field } from "@/components/marketplace";
+import { PageTitle } from "@/components/page-hero";
 import { ContactDetails } from "@/components/business-sections";
-import { AreaSection } from "@/components/home-sections";
+import { Visit } from "@/components/home/visit";
 import { pageHead } from "@/lib/catalog";
 import { business } from "@/lib/business";
 import { useT } from "@/lib/i18n";
@@ -14,8 +15,8 @@ import { submitContact } from "@/lib/marketplace.functions";
 export const Route = createFileRoute("/contact")({
   head: () =>
     pageHead(
-      "Contact Our Team",
-      "Get in touch with the Quick Service team in Aruppukkottai about bookings, services or joining as a provider.",
+      "Contact Number & Address, Aruppukottai",
+      "Quick Service contact number: +91 90806 85844. 59/2 Nethaji Street, Aruppukottai 626101. Call or WhatsApp for any local service.",
       undefined,
       "/contact",
     ),
@@ -50,6 +51,8 @@ function Contact() {
         title="Let's talk. We're here to help."
         description="A question, a suggestion, or a service you're looking for? We'd love to hear from you."
         kicker="GET IN TOUCH"
+        image="/images/qs-electrician.jpg"
+        focus="50% 10%"
       />
       <section className="section">
         <div className="container-site grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
@@ -57,7 +60,9 @@ function Contact() {
             <ContactDetails />
             <h2 className="mt-10 text-lg font-semibold">{t("Questions about a booking?")}</h2>
             <p className="mt-2 max-w-[48ch] text-base leading-7 text-muted-foreground">
-              {t("Open your booking in My account to message our team and keep everything together.")}
+              {t(
+                "Open your booking in My account to message our team and keep everything together.",
+              )}
             </p>
           </div>
           <div className="form-panel">
@@ -92,7 +97,11 @@ function Contact() {
                     await submit({ data: input });
                     setSent(true);
                   } catch {
-                    setError(t("We could not save your message just now. Send it to us on WhatsApp instead."));
+                    setError(
+                      t(
+                        "We could not save your message just now. Send it to us on WhatsApp instead.",
+                      ),
+                    );
                   } finally {
                     setBusy(false);
                   }
@@ -100,8 +109,21 @@ function Contact() {
                 className="space-y-5"
               >
                 <h2 className="text-xl font-bold">{t("Send us a message")}</h2>
-                <Field label={t("Your name")} name="name" required maxLength={100} autoComplete="name" />
-                <Field label={t("Email address")} name="email" type="email" required maxLength={255} autoComplete="email" />
+                <Field
+                  label={t("Your name")}
+                  name="name"
+                  required
+                  maxLength={100}
+                  autoComplete="name"
+                />
+                <Field
+                  label={t("Email address")}
+                  name="email"
+                  type="email"
+                  required
+                  maxLength={255}
+                  autoComplete="email"
+                />
                 <div className="field">
                   <label htmlFor="message">
                     {t("How can we help?")} <span className="text-primary">*</span>
@@ -124,14 +146,16 @@ function Contact() {
                   </Button>
                 </div>
                 <p className="text-xs text-muted-foreground leading-6">
-                  {t("Your details are used to respond to your request and aren't shared with other customers.")}
+                  {t(
+                    "Your details are used to respond to your request and aren't shared with other customers.",
+                  )}
                 </p>
               </form>
             )}
           </div>
         </div>
       </section>
-      <AreaSection />
+      <Visit />
     </>
   );
 }

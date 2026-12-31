@@ -1,16 +1,29 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { z } from "zod";
-import { ArrowRight, Mail, CheckCircle2 } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarCheck,
+  CheckCircle2,
+  ClipboardList,
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  MessageSquare,
+  Phone,
+  User,
+  type LucideIcon,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Field, PageTitle } from "@/components/marketplace";
 import { pageHead } from "@/lib/catalog";
 import { emailSchema, errorMessage } from "@/lib/validation";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/lib/session";
 import { OutageNotice } from "@/components/outage-notice";
 import { useBackendDown } from "@/lib/backend";
-import { useT } from "@/lib/i18n";
+import { useLanguage, useT } from "@/lib/i18n";
+import { business } from "@/lib/business";
 export const Route = createFileRoute("/auth")({
   validateSearch: z.object({
     mode: z.enum(["login", "signup", "forgot"]).optional().default("login"),
@@ -19,12 +32,78 @@ export const Route = createFileRoute("/auth")({
     pageHead(
       "Your Quick Service Account",
       "Sign in or register to book local services, save your details and track requests.",
+      undefined,
+      undefined,
+      true,
     ),
   component: Auth,
 });
+const PERKS = [
+  { Icon: CalendarCheck, text: "Book a service in a few taps" },
+  { Icon: ClipboardList, text: "Follow the status of your request" },
+  { Icon: MessageSquare, text: "Message our team from your account" },
+];
+
+function AuthField({
+  label,
+  name,
+  Icon,
+  type = "text",
+  maxLength = 100,
+  autoComplete,
+  aside,
+}: {
+  label: string;
+  name: string;
+  Icon: LucideIcon;
+  type?: "text" | "email" | "password";
+  maxLength?: number;
+  autoComplete: string;
+  aside?: React.ReactNode;
+}) {
+  const t = useT();
+  const [shown, setShown] = useState(false);
+  const password = type === "password";
+  return (
+    <div className="field">
+      <div className="auth-label">
+        <label htmlFor={name}>
+          {t(label)}
+          <span className="text-primary"> *</span>
+        </label>
+        {aside}
+      </div>
+      <div className="auth-input">
+        <Icon size={18} aria-hidden="true" />
+        <input
+          id={name}
+          name={name}
+          type={password && shown ? "text" : type}
+          required
+          maxLength={maxLength}
+          autoComplete={autoComplete}
+          data-toggle={password}
+        />
+        {password && (
+          <button
+            type="button"
+            className="auth-eye"
+            aria-label={t(shown ? "Hide password" : "Show password")}
+            aria-pressed={shown}
+            onClick={() => setShown(!shown)}
+          >
+            {shown ? <EyeOff size={19} /> : <Eye size={19} />}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function Auth() {
   const { mode } = Route.useSearch();
   const t = useT();
+  const { lang } = useLanguage();
   const down = useBackendDown();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -38,32 +117,74 @@ function Auth() {
     setError("");
     setSuccess("");
   }, [mode]);
+  const title =
+    mode === "signup"
+      ? "A little help starts here."
+      : mode === "forgot"
+        ? "Let’s get you back in."
+        : "Welcome back to your neighbourhood.";
   return (
-    <>
-      <PageTitle
-        title={
-          mode === "signup"
-            ? "A little help starts here."
-            : mode === "forgot"
-              ? "Let’s get you back in."
-              : "Welcome back to your neighbourhood."
-        }
-        description={
-          mode === "signup"
-            ? "Create your account to book services and keep your everyday plans in one place."
-            : "Your bookings, saved details and local help—all together."
-        }
-      />
-      <section className="section bg-muted">
-        <div className="container-site">
-          {down && (
-            <OutageNotice
-              className="mx-auto mb-6 max-w-md"
-              message="Log in and sign up will not work right now. To book, call or message us."
+    <section className="auth tiles">
+      <div className="container-site">
+        {down && (
+          <OutageNotice
+            className="mx-auto mb-6 max-w-[1040px]"
+            message="Log in and sign up will not work right now. To book, call or message us."
+          />
+        )}
+        <div className="auth-card mx-auto">
+          <div className="auth-side">
+            <div className="auth-side-text">
+              <p className="page-board-other" lang={lang === "ta" ? "en" : "ta"}>
+                {lang === "ta" ? "Aruppukkottai" : "அருப்புக்கோட்டை"}
+              </p>
+              <h1>{t(title)}</h1>
+              <p>
+                {t(
+                  mode === "signup"
+                    ? "Create your account to book services and keep your everyday plans in one place."
+                    : "Your bookings, saved details and local help—all together.",
+                )}
+              </p>
+              <ul>
+                {PERKS.map(({ Icon, text }) => (
+                  <li key={text}>
+                    <Icon size={18} aria-hidden="true" />
+                    {t(text)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <span className="kolam" aria-hidden="true" />
+            <img
+              className="auth-scene"
+              src="/images/street/scene.webp"
+              alt=""
+              width={1344}
+              height={576}
             />
-          )}
-          <div className="form-panel max-w-md mx-auto">
-            <h2 className="text-2xl font-bold">
+          </div>
+
+          <div className="auth-form">
+            {mode !== "forgot" && (
+              <nav className="auth-tabs" aria-label={t("Log in")}>
+                <Link
+                  to="/auth"
+                  search={{ mode: "login" }}
+                  aria-current={mode === "login" ? "page" : undefined}
+                >
+                  {t("Log in")}
+                </Link>
+                <Link
+                  to="/auth"
+                  search={{ mode: "signup" }}
+                  aria-current={mode === "signup" ? "page" : undefined}
+                >
+                  {t("Sign up")}
+                </Link>
+              </nav>
+            )}
+            <h2>
               {t(
                 mode === "signup"
                   ? "Create your account"
@@ -132,37 +253,40 @@ function Auth() {
                 }}
               >
                 {mode === "signup" && (
-                  <Field label="Full name" name="full_name" required autoComplete="name" />
+                  <AuthField label="Full name" name="full_name" Icon={User} autoComplete="name" />
                 )}
-                <Field
+                <AuthField
                   label="Email address"
                   name="email"
+                  Icon={Mail}
                   type="email"
-                  required
                   maxLength={255}
                   autoComplete="email"
                 />
                 {mode !== "forgot" && (
                   <>
-                    <Field
+                    <AuthField
+                      key={mode}
                       label="Password"
                       name="password"
+                      Icon={Lock}
                       type="password"
-                      required
                       maxLength={128}
                       autoComplete={mode === "login" ? "current-password" : "new-password"}
+                      aside={
+                        mode === "login" && (
+                          <Link to="/auth" search={{ mode: "forgot" }}>
+                            {t("Forgot password?")}
+                          </Link>
+                        )
+                      }
                     />
                     {mode === "signup" && (
-                      <p className="text-xs text-muted-foreground">{t("Use at least 8 characters.")}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {t("Use at least 8 characters.")}
+                      </p>
                     )}
                   </>
-                )}
-                {mode === "login" && (
-                  <div className="text-right">
-                    <Link to="/auth" search={{ mode: "forgot" }} className="text-xs text-primary">
-                      {t("Forgot password?")}
-                    </Link>
-                  </div>
                 )}
                 {mode === "signup" && (
                   <p className="text-xs text-muted-foreground leading-6">
@@ -182,7 +306,7 @@ function Auth() {
                     {t(error)}
                   </div>
                 )}
-                <Button disabled={busy || down} type="submit" className="w-full h-11">
+                <Button disabled={busy || down} type="submit" className="w-full h-12 text-base">
                   {t(
                     busy
                       ? "Please wait…"
@@ -196,15 +320,12 @@ function Auth() {
                 </Button>
               </form>
             )}
-            <p className="text-sm text-muted-foreground mt-6 text-center">
-              {t(mode === "signup" ? "Already part of the community?" : "New to Quick Service?")}{" "}
-              <Link
-                to="/auth"
-                search={{ mode: mode === "signup" ? "login" : "signup" }}
-                className="text-primary font-semibold"
-              >
-                {t(mode === "signup" ? "Log in" : "Sign up")}
-              </Link>
+            <p className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm">
+              <Phone size={16} aria-hidden="true" />
+              {t("Prefer to talk? Call")}
+              <a className="text-link" href={business.phoneHref}>
+                {business.phone}
+              </a>
             </p>
             {mode === "forgot" && (
               <Link
@@ -215,12 +336,14 @@ function Auth() {
                 {t("Back to log in")}
               </Link>
             )}
-            <p className="text-[11px] text-muted-foreground mt-7 pt-5 border-t border-border leading-6">
-              {t("Email sign-in is available. Mobile sign-in and SMS verification are not yet configured.")}
+            <p className="text-[13px] text-muted-foreground mt-7 pt-5 border-t border-border leading-6">
+              {t(
+                "Email sign-in is available. Mobile sign-in and SMS verification are not yet configured.",
+              )}
             </p>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

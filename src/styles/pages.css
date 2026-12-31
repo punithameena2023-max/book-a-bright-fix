@@ -1,0 +1,745 @@
+/* Inner pages and sign-in, in the same signboard style as the home page.
+   Unlayered, like signage.css, so it has the last word over base components. */
+
+/* ---------- Kolam strip ---------- */
+
+.kolam {
+  display: block;
+  height: 20px;
+  background: var(--highlight);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' fill='none' stroke='%23000' stroke-width='2.5'%3E%3Cpath d='M0 16C10-2 22-2 32 16S54 34 64 16M0 16C10 34 22 34 32 16S54-2 64 16'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23000' stroke='none'/%3E%3Ccircle cx='48' cy='16' r='3' fill='%23000' stroke='none'/%3E%3C/svg%3E")
+    center / 40px 20px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' fill='none' stroke='%23000' stroke-width='2.5'%3E%3Cpath d='M0 16C10-2 22-2 32 16S54 34 64 16M0 16C10 34 22 34 32 16S54-2 64 16'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23000' stroke='none'/%3E%3Ccircle cx='48' cy='16' r='3' fill='%23000' stroke='none'/%3E%3C/svg%3E")
+    center / 40px 20px repeat-x;
+}
+
+/* ---------- Page header: station board and photograph ---------- */
+
+.page-hero {
+  overflow: clip;
+  border-bottom: 2px solid var(--ink);
+}
+
+.page-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 52px);
+  padding-block: 36px 40px;
+}
+
+.page-hero-grid[data-photo="true"] {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+}
+
+.page-board {
+  position: relative;
+  padding: clamp(20px, 3vw, 38px) clamp(18px, 3.2vw, 42px);
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: var(--highlight);
+  color: var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+/* the thin painted rule just inside the edge of a station board */
+.page-board::after {
+  position: absolute;
+  inset: 7px;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  content: "";
+  pointer-events: none;
+}
+
+.page-board-other {
+  font-size: clamp(17px, 2vw, 24px);
+  font-weight: 800;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.page-board h1 {
+  max-width: 22ch;
+  margin-top: 4px;
+  font-size: clamp(30px, 4.4vw, 56px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+html:lang(ta) .page-board h1 {
+  font-size: clamp(25px, 3.4vw, 44px);
+  line-height: 1.3;
+}
+
+.page-board-lede {
+  max-width: 54ch;
+  margin-top: 12px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.page-crumb {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 10px;
+}
+
+.page-crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--highlight);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.page-poster {
+  margin: 0;
+  padding: 9px;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: var(--card);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+.page-poster img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 2px solid var(--ink);
+  object-fit: cover;
+}
+
+.page-kolam {
+  padding-block: 8px;
+  border-top: 2px solid var(--ink);
+  background: var(--ink);
+}
+
+.page-hero[data-compact="true"] .page-hero-grid {
+  padding-block: 24px 30px;
+}
+
+.page-hero[data-compact="true"] .page-board h1 {
+  font-size: clamp(26px, 3.2vw, 40px);
+}
+
+/* ---------- Cards ---------- */
+
+.sign-card {
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+a.sign-card:hover,
+button.sign-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+button.sign-card[aria-pressed="true"] {
+  background: var(--highlight);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+button.sign-card[aria-pressed="true"] p {
+  color: var(--ink);
+}
+
+.paper {
+  padding: clamp(20px, 4vw, 44px);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--card);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.paper .prose-content,
+.paper.prose-content {
+  max-width: none;
+}
+
+.paper.prose-content > :first-child,
+.paper.prose-content > section:first-child > h2 {
+  margin-top: 0;
+}
+
+/* ---------- Big phone number ---------- */
+
+.call-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  padding: 24px clamp(18px, 3vw, 34px);
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: var(--highlight);
+  color: var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.call-band p {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.call-band-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 46px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ---------- Other services, under a service's own options ---------- */
+
+.related {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.related a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px 8px 12px;
+  text-decoration: none;
+}
+
+.related img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.related strong {
+  margin: 10px 4px 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+/* ---------- Questions ---------- */
+
+.faq-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: clamp(24px, 4vw, 48px);
+}
+
+.faq-cards > div,
+.faq-split .border-t > div {
+  margin-bottom: 12px;
+  padding-inline: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--card);
+}
+
+.faq-split .border-t {
+  border-top: 0;
+}
+
+.faq-cards > div[data-state="open"],
+.faq-split .border-t > div[data-state="open"] {
+  box-shadow: 6px 6px 0 var(--highlight);
+}
+
+.faq-aside {
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+  padding: 10px 10px 22px;
+}
+
+.faq-aside img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.faq-aside > div {
+  display: grid;
+  gap: 10px;
+  padding: 16px 10px 0;
+}
+
+.faq-aside h2 {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* ---------- Numbered steps ---------- */
+
+.step-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-cards li {
+  height: 100%;
+  padding: 24px;
+}
+
+.step-cards span {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--highlight);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.step-cards h3 {
+  margin-top: 16px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.step-cards p {
+  margin-top: 8px;
+  color: var(--muted-foreground);
+  font-size: 15px;
+}
+
+/* ---------- Contact ---------- */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.contact-grid > div {
+  padding: 16px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--card);
+}
+
+.contact-grid dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.contact-grid dt svg {
+  box-sizing: content-box;
+  padding: 7px;
+  border-radius: 4px;
+  background: var(--highlight);
+  color: var(--ink);
+}
+
+.contact-grid dd {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Email and address are long, so each takes a whole row */
+.contact-grid > div:nth-child(n + 4) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 640px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The first entry is the telephone: set it large */
+.contact-grid > div:first-child {
+  grid-column: 1 / -1;
+  background: var(--highlight);
+}
+
+.contact-grid > div:first-child dt {
+  color: var(--ink);
+}
+
+.contact-grid > div:first-child dt svg {
+  background: var(--ink);
+  color: var(--highlight);
+}
+
+.contact-grid > div:first-child dd {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ---------- Sign in ---------- */
+
+.auth {
+  padding-block: clamp(24px, 5vw, 56px);
+}
+
+.auth-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  max-width: 1040px;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 12px 12px 0 var(--ink);
+}
+
+.auth-side {
+  display: flex;
+  flex-direction: column;
+  border-right: 3px solid var(--ink);
+  background: var(--highlight);
+  color: var(--ink);
+}
+
+.auth-side-text {
+  padding: clamp(22px, 3.4vw, 40px);
+}
+
+.auth-side .page-board-other {
+  margin-bottom: 4px;
+}
+
+.auth-side h1 {
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+html:lang(ta) .auth-side h1 {
+  font-size: clamp(23px, 2.6vw, 32px);
+  line-height: 1.35;
+}
+
+.auth-side-text > p {
+  margin-top: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.auth-side ul {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auth-side li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.auth-side li svg {
+  flex-shrink: 0;
+  box-sizing: content-box;
+  padding: 8px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--highlight);
+}
+
+.auth-side .kolam {
+  margin-top: auto;
+  background: var(--ink);
+}
+
+.auth-scene {
+  width: 100%;
+  height: 170px;
+  margin-top: 8px;
+  border-top: 3px solid var(--ink);
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.auth-form {
+  padding: clamp(22px, 3.4vw, 40px);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 24px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+}
+
+.auth-tabs a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-tabs a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--highlight);
+}
+
+.auth-form h2 {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.auth-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-input > svg {
+  position: absolute;
+  left: 14px;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+.field .auth-input input {
+  min-height: 50px;
+  padding-left: 44px;
+}
+
+.field .auth-input input[data-toggle="true"] {
+  padding-right: 52px;
+}
+
+.auth-eye {
+  position: absolute;
+  right: 3px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.auth-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.auth-label a {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .page-hero-grid[data-photo="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-poster {
+    width: calc(100% - 10px);
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .page-hero[data-compact="true"] .page-poster {
+    display: none;
+  }
+
+  .related,
+  .step-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .faq-page,
+  .auth-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .faq-aside {
+    position: static;
+  }
+
+  .auth-side {
+    border-right: 0;
+    border-bottom: 3px solid var(--ink);
+  }
+
+  /* the form matters most on a small screen */
+  .auth-side ul,
+  .auth-side .kolam,
+  .auth-scene {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .step-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-board,
+  .page-poster,
+  .paper,
+  .call-band,
+  .auth-card {
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .call-band {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- Service details and questions ---------- */
+
+.about-service {
+  margin-top: 48px;
+}
+
+.about-service h2 {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.about-service > p {
+  max-width: 68ch;
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.about-service .about-tamil {
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+.about-service details {
+  margin-top: 14px;
+  padding-inline: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+.about-service details[open] {
+  box-shadow: 6px 6px 0 var(--highlight);
+}
+
+.about-service summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.about-service summary::-webkit-details-marker {
+  display: none;
+}
+
+.about-service summary h3 {
+  padding-block: 12px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.about-service summary svg {
+  flex-shrink: 0;
+}
+
+.about-service details[open] summary svg {
+  rotate: 180deg;
+}
+
+.about-service details p {
+  padding-bottom: 16px;
+  color: var(--muted-foreground);
+  line-height: 1.7;
+}
+
+.directory {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.directory a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+.directory strong {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.directory span {
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .directory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .directory {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

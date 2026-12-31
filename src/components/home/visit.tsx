@@ -41,7 +41,7 @@ export function Visit() {
           </ul>
           <p>
             {t(
-              "We are starting in Aruppukkottai town. If you are a little way outside, call and we will tell you honestly whether we can reach you.",
+              "We are starting in Aruppukottai town. If you are a little way outside, call and we will tell you honestly whether we can reach you.",
             )}
           </p>
           {business.serviceAreas.length > 0 && (
@@ -56,7 +56,7 @@ export function Visit() {
         <Reveal className="visit-board" delay={0.1}>
           {showMap ? (
             <iframe
-              title={t("Map of Aruppukkottai")}
+              title={t("Map of Aruppukottai")}
               referrerPolicy="no-referrer-when-downgrade"
               src={`https://www.google.com/maps?q=${query}&output=embed`}
             />

@@ -13,7 +13,7 @@ export type Credential = { label: string; value: string };
 
 export const business = {
   name: "Quick Service",
-  siteUrl: "https://quick-service-redesign.vercel.app",
+  siteUrl: "https://quickservicesapk.in",
   phone: "+91 90806 85844",
   phoneHref: "tel:+919080685844",
   whatsappUrl: "https://wa.me/919080685844",

@@ -1,0 +1,306 @@
+/* The site footer: kolam border, large logo, icon links and contact cards. */
+
+.footer {
+  --logo-color: var(--highlight);
+  --footer-muted: oklch(0.68 0.012 80);
+  --footer-line: oklch(0.34 0.015 60);
+  --footer-card: oklch(0.23 0.014 65);
+  position: relative;
+  overflow: hidden;
+  border-top: 6px solid var(--highlight);
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+/* A sikku kolam: two threads looping round a row of dots, as drawn at a doorstep */
+.footer-kolam {
+  height: 32px;
+  margin-block: 14px 44px;
+  background: var(--highlight);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' fill='none' stroke='%23000' stroke-width='2.5'%3E%3Cpath d='M0 16C10-2 22-2 32 16S54 34 64 16M0 16C10 34 22 34 32 16S54-2 64 16'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23000' stroke='none'/%3E%3Ccircle cx='48' cy='16' r='3' fill='%23000' stroke='none'/%3E%3C/svg%3E")
+    center / 64px 32px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' fill='none' stroke='%23000' stroke-width='2.5'%3E%3Cpath d='M0 16C10-2 22-2 32 16S54 34 64 16M0 16C10 34 22 34 32 16S54-2 64 16'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23000' stroke='none'/%3E%3Ccircle cx='48' cy='16' r='3' fill='%23000' stroke='none'/%3E%3C/svg%3E")
+    center / 64px 32px repeat-x;
+}
+
+.footer a {
+  color: var(--on-ink);
+  font-size: 15px;
+  text-decoration: none;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.footer a:hover {
+  color: var(--highlight);
+}
+
+.footer a:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 3px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+.footer .brand {
+  gap: 16px;
+  color: var(--on-photo);
+  font-size: 30px;
+}
+
+.footer .brand:hover {
+  color: var(--on-photo);
+}
+
+.footer .brand-mark {
+  height: 84px;
+}
+
+.footer-brand p {
+  max-width: 34ch;
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.footer h4 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--footer-line);
+  color: var(--on-photo);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer h4 svg {
+  color: var(--highlight);
+}
+
+.footer-links {
+  display: grid;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+}
+
+.footer-links svg {
+  flex-shrink: 0;
+  color: var(--footer-muted);
+}
+
+.footer-links a:hover {
+  transform: translateX(4px);
+}
+
+.footer-links a:hover svg {
+  color: var(--highlight);
+}
+
+/* The number people ring, set large */
+.footer .footer-phone {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 48px;
+  padding-block: 26px;
+  border-block: 2px solid var(--footer-line);
+}
+
+.footer-phone .footer-chip {
+  width: 68px;
+  height: 68px;
+}
+
+.footer-phone small {
+  display: block;
+  color: var(--on-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.footer-phone strong {
+  display: block;
+  color: var(--highlight);
+  font-family: var(--font-display);
+  font-size: clamp(32px, 6.6vw, 80px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.footer .footer-phone:hover strong {
+  color: var(--on-photo);
+}
+
+.footer-contacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.footer-contacts a {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 18px;
+  border: 2px solid var(--footer-line);
+  border-radius: 6px;
+  background: var(--footer-card);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.footer-contacts a:hover {
+  transform: translateY(-3px);
+  border-color: var(--highlight);
+  color: var(--on-photo);
+}
+
+.footer-contacts small {
+  display: block;
+  color: var(--footer-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer-chip {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  background: var(--highlight);
+  color: var(--ink);
+}
+
+.footer-wordmark {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 36px);
+  margin-top: 48px;
+  padding-bottom: 28px;
+  overflow: hidden;
+  color: var(--highlight);
+  font-family: var(--font-display);
+  font-size: clamp(20px, 3.6vw, 46px);
+  font-weight: 800;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.footer-wordmark i {
+  flex: 1;
+  min-width: 16px;
+  height: 4px;
+  background: var(--highlight);
+}
+
+.footer-base {
+  position: relative;
+  background: var(--ink);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  /* extra room below so the floating Call and WhatsApp bar covers nothing */
+  padding-block: 22px 88px;
+  border-top: 1px solid var(--footer-line);
+  color: var(--footer-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-contacts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-contacts li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer .brand {
+    font-size: 27px;
+  }
+
+  .footer .brand-mark {
+    height: 70px;
+  }
+
+  .footer-links a {
+    min-height: 44px;
+  }
+
+  .footer .footer-phone {
+    margin-top: 36px;
+    padding-block: 20px;
+  }
+
+  .footer-phone .footer-chip {
+    display: none;
+  }
+
+  .footer-contacts {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 20px;
+  }
+
+  .footer-contacts a {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .footer-wordmark {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .footer-wordmark i {
+    display: none;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+}

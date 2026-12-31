@@ -99,13 +99,14 @@
     box-shadow: 10px 10px 0 var(--ink);
   }
 
+  /* The two people stand at the right of the picture; a square from that edge centres them */
   .hero-poster img {
     display: block;
     width: 100%;
-    aspect-ratio: 5 / 4;
+    aspect-ratio: 1;
     border: 2px solid var(--ink);
     object-fit: cover;
-    object-position: 80% 30%;
+    object-position: 100% 50%;
   }
 
   .hero-search {

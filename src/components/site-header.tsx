@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Brand } from "./marketplace";
+import { ScrollProgress } from "./scroll-progress";
 import { categories } from "@/lib/catalog";
 import { business } from "@/lib/business";
 import { useLanguage, useT } from "@/lib/i18n";
@@ -26,10 +27,7 @@ const PAGES = [
   { to: "/contact", name: "Contact" },
 ] as const;
 
-/**
- * Floating navigation bar. On the home page it starts as dark glass over the
- * banner photo and turns solid once the page is scrolled.
- */
+/** The signboard bar across the top, with a progress line that follows the scroll. */
 export function SiteHeader() {
   const t = useT();
   const { lang, setLang } = useLanguage();
@@ -39,14 +37,6 @@ export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [sheetOpen, setSheetOpen] = useState(false);
   const [menu, setMenu] = useState("");
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   // Any navigation closes both menus.
   useEffect(() => {
@@ -62,10 +52,8 @@ export function SiteHeader() {
     await router.navigate({ to: "/auth", search: { mode: "login" }, replace: true });
   }
 
-  const overPhoto = pathname === "/" && !scrolled && !menu;
-
   return (
-    <header className="site-header" data-over={overPhoto}>
+    <header className="site-header">
       <div className="nav-bar">
         <Brand />
 
@@ -230,6 +218,7 @@ export function SiteHeader() {
           </Sheet>
         </div>
       </div>
+      <ScrollProgress />
     </header>
   );
 }

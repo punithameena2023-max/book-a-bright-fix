@@ -2,10 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { heroUrl, categories, pageHead } from "@/lib/catalog";
 import { ServiceExplorer, SectionHeading } from "@/components/marketplace";
 import { useT } from "@/lib/i18n";
-import { TownPhotos } from "@/components/town";
 import { Hero } from "@/components/home/hero";
-import { BookingFlow, ClosingCards, GuideCards } from "@/components/home/sections";
-import { AreaSection, FaqSection } from "@/components/home-sections";
+import { Ticker } from "@/components/home/ticker";
+import { WaterPicker } from "@/components/home/water-picker";
+import { Journey } from "@/components/home/journey";
+import { Street } from "@/components/home/street";
+import { Visit } from "@/components/home/visit";
+import { ClosingCards, GuideCards } from "@/components/home/sections";
+import { FaqSection } from "@/components/home-sections";
 import { Gallery, Testimonials } from "@/components/business-sections";
 
 export const Route = createFileRoute("/")({
@@ -25,6 +29,8 @@ function Index() {
   return (
     <div className="home-page">
       <Hero />
+      <Ticker />
+      <WaterPicker />
       <section className="section">
         <div className="container-site">
           <SectionHeading
@@ -38,13 +44,13 @@ function Index() {
           <ServiceExplorer categories={categories} />
         </div>
       </section>
-      <BookingFlow />
-      <TownPhotos />
+      <Journey />
+      <Street />
       <Gallery />
       <Testimonials />
       <GuideCards />
       <FaqSection />
-      <AreaSection />
+      <Visit />
       <ClosingCards />
     </div>
   );

@@ -5,7 +5,6 @@ import { PageTitle } from "@/components/marketplace";
 import { Button } from "@/components/ui/button";
 import { ServiceAreas, Team } from "@/components/business-sections";
 import { AreaSection, TrustSection } from "@/components/home-sections";
-import { TownPhotos } from "@/components/town";
 import { useT } from "@/lib/i18n";
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -49,7 +48,6 @@ function About() {
           </Link>
         </Button>
       </div>
-      <TownPhotos />
       <TrustSection />
       <AreaSection />
     </>

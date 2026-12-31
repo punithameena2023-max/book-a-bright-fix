@@ -21,9 +21,9 @@ export const business = {
   region: "Tamil Nadu",
 
   /** e.g. "hello@yourdomain.in" */
-  email: "" as string,
+  email: "quickserviceapk.in@gmail.com" as string,
   /** Street address, e.g. "12, Main Road, Aruppukkottai 626101". Also shows a map. */
-  address: "" as string,
+  address: "59/2 Nethaji Street, Deva Tex, Aruppukkottai 626101" as string,
   /** e.g. "Monday to Saturday, 8 am to 8 pm" */
   hours: "" as string,
   /** Year the business started, e.g. "2024" */

@@ -1,29 +1,13 @@
-import { useState } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
-import {
-  Bus,
-  Check,
-  CircleUserRound,
-  Droplets,
-  PartyPopper,
-  Search,
-  Tractor,
-  Wrench,
-} from "lucide-react";
+import { useRef, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
+import { motion, useScroll, useTransform } from "motion/react";
+import { Check, Search } from "lucide-react";
 import { categories, localServices, type Category } from "@/lib/catalog";
 import { business } from "@/lib/business";
 import { useT } from "@/lib/i18n";
+import { useCalm } from "@/components/motion";
 
 const HERO_PHOTO = "/images/optimized/quick-service-home.webp";
-
-const QUICK = [
-  { slug: "water", label: "Water supply", Icon: Droplets },
-  { slug: "travel", label: "Car, van & bus", Icon: Bus },
-  { slug: "tractor", label: "Tractor service", Icon: Tractor },
-  { slug: "acting-drivers", label: "Acting drivers", Icon: CircleUserRound },
-  { slug: "marriage", label: "Marriage Services", Icon: PartyPopper },
-  { slug: "local", label: "Local Services", Icon: Wrench },
-];
 
 /** Words people type that do not appear in a category's own name. */
 const EXTRA_WORDS: Record<string, string> = {
@@ -150,25 +134,49 @@ function SearchBox() {
   );
 }
 
+/**
+ * The town's name painted on a board like the one at its railway station,
+ * with a photograph pasted across its edge.
+ */
 export function Hero() {
   const t = useT();
+  const { calm } = useCalm();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const posterY = useTransform(scrollYProgress, [0, 1], [0, 90]);
+  const posterTilt = useTransform(scrollYProgress, [0, 1], [2.5, -2]);
+  const boardY = useTransform(scrollYProgress, [0, 1], [0, -30]);
+
+  const spring = { type: "spring", stiffness: 120, damping: 16 } as const;
+
   return (
-    <section className="hero">
-      <div className="hero-banner">
-        <img
-          className="hero-bg"
-          src={HERO_PHOTO}
-          alt="A local service professional showing a booking on a tablet to a customer at her home"
-          width={1672}
-          height={941}
-          fetchPriority="high"
-        />
-        <div className="hero-inner">
-          <div className="hero-content fade-in">
-            <a className="hero-place" href="#our-town">
-              <img src="/images/town/station-board-badge.webp" alt="" width={60} height={36} />
-              {t("Aruppukkottai, Tamil Nadu")}
-            </a>
+    <section className="hero tiles" ref={ref}>
+      <div className="container-site">
+        {/* Entrances only move things: nothing is hidden before the script runs. */}
+        <motion.div style={{ y: calm ? 0 : boardY }}>
+          <motion.div
+            className="board"
+            initial={{ y: -48, rotate: -1.6 }}
+            animate={{ y: 0, rotate: 0 }}
+            transition={spring}
+          >
+            <p className="board-tamil" lang="ta">
+              அருப்புக்கோட்டை
+            </p>
+            <p className="board-latin" lang="en">
+              ARUPPUKKOTTAI
+            </p>
+            <p className="board-meta">Tamil Nadu · 626101</p>
+          </motion.div>
+        </motion.div>
+
+        <div className="hero-grid">
+          <motion.div
+            className="hero-copy"
+            initial={{ y: 28 }}
+            animate={{ y: 0 }}
+            transition={{ ...spring, delay: 0.1 }}
+          >
             <h1>
               {t("Local help for the whole town,")} <mark>{t("booked from one page.")}</mark>
             </h1>
@@ -187,7 +195,7 @@ export function Hero() {
                 "No online payment",
               ].map((fact) => (
                 <li key={fact}>
-                  <Check size={16} aria-hidden="true" />
+                  <Check size={17} strokeWidth={3} aria-hidden="true" />
                   {t(fact)}
                 </li>
               ))}
@@ -196,24 +204,28 @@ export function Hero() {
             <p className="hero-call">
               {t("Prefer to talk? Call")} <a href={business.phoneHref}>{business.phone}</a>
             </p>
-          </div>
+          </motion.div>
+
+          <motion.figure
+            className="hero-poster"
+            style={{ y: calm ? 0 : posterY, rotate: calm ? 2.5 : posterTilt }}
+          >
+            <motion.div
+              initial={{ y: 70, rotate: 7 }}
+              animate={{ y: 0, rotate: 0 }}
+              transition={{ ...spring, delay: 0.2 }}
+            >
+              <img
+                src={HERO_PHOTO}
+                alt="A local service professional showing a booking on a tablet to a customer at her home"
+                width={1672}
+                height={941}
+                fetchPriority="high"
+              />
+            </motion.div>
+          </motion.figure>
         </div>
       </div>
-
-      <nav className="quick-rail" aria-label={t("Popular services")}>
-        <ul>
-          {QUICK.map(({ slug, label, Icon }) => (
-            <li key={slug}>
-              <Link to="/services/$category" params={{ category: slug }}>
-                <span>
-                  <Icon size={22} aria-hidden="true" />
-                </span>
-                {t(label)}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </section>
   );
 }

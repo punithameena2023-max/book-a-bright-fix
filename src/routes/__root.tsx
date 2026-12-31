@@ -173,8 +173,12 @@ export const Route = createRootRouteWithContext<{
         type: "image/svg+xml",
       },
       {
+        rel: "apple-touch-icon",
+        href: "/apple-touch-icon.png",
+      },
+      {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Anek+Tamil:wdth,wght@75..125,400..800&display=swap",
       },
     ],
     scripts: [

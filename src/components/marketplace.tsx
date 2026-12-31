@@ -6,15 +6,8 @@ import { useT } from "@/lib/i18n";
 import { priceLabel } from "@/lib/business";
 
 export function BrandMark({ className = "brand-mark" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="var(--primary)" />
-      <rect x="13" y="4.5" width="6" height="2.6" rx="1.3" fill="var(--background)" />
-      <circle cx="16" cy="18" r="8.6" fill="none" stroke="var(--background)" strokeWidth="2.4" />
-      <path d="M16 18V12.6" stroke="var(--marigold)" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M16 18l3.6 2.4" stroke="var(--background)" strokeWidth="2.4" strokeLinecap="round" />
-    </svg>
-  );
+  // The QS logo, painted through a mask so each background can set its own colour.
+  return <span className={className} aria-hidden="true" />;
 }
 
 export function Brand() {

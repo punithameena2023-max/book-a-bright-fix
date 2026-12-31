@@ -2,12 +2,13 @@ import { Link } from "@tanstack/react-router";
 import { Brand } from "./marketplace";
 import { AnnouncementBar, SocialLinks } from "./business-sections";
 import { SiteHeader } from "./site-header";
+import { CalmProvider, MotionToggle } from "./motion";
 import { business } from "@/lib/business";
 import { useT } from "@/lib/i18n";
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const t = useT();
   return (
-    <>
+    <CalmProvider>
       <AnnouncementBar />
       <SiteHeader />
       <main id="main" tabIndex={-1}>
@@ -72,12 +73,15 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
           <div className="footer-wordmark" aria-hidden="true">
-            Quick Service
+            <span lang="ta">அருப்புக்கோட்டை</span>
+            <i />
+            <span lang="en">Quick Service</span>
           </div>
         </div>
         <div style={{ background: "var(--ink)", position: "relative" }}>
           <div className="container-site footer-bottom">
             <span>© {new Date().getFullYear()} Quick Service. All rights reserved.</span>
+            <MotionToggle />
             {business.credentials.map((item) => (
               <span key={item.label}>
                 {item.label}: {item.value}
@@ -86,6 +90,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </footer>
-    </>
+    </CalmProvider>
   );
 }

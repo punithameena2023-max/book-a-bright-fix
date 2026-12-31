@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Send, CheckCircle2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/marketplace";
-import { PageTitle } from "@/components/page-hero";
+import { PageTitle } from "@/components/layout/page-hero";
 import { ContactDetails } from "@/components/business-sections";
 import { Visit } from "@/components/home/visit";
 import { pageHead } from "@/lib/catalog";

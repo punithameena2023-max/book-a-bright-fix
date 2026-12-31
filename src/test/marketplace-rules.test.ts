@@ -1,49 +1,51 @@
 import { describe, it, expect } from "vitest";
+import { allOptions, categoryFor } from "@/lib/catalog";
 import { bookingSchema, indiaToday, phoneSchema } from "@/lib/validation";
+
+const option = (slug: string) => allOptions(categoryFor(slug)!)[0]!;
+
 const request = {
-  category_slug: "taxi",
+  category_slug: "auto",
+  service_option: option("auto"),
   customer_name: "Test Customer",
   phone: "9876543210",
   email: "customer@example.com",
-  pickup: "Aruppukkottai bus stand",
+  pickup: "Aruppukottai bus stand",
   drop_location: "Madurai airport",
-  vehicle: "4-Seater Car",
   service_date: indiaToday(),
   pickup_time: "10:30",
   requirements: "",
   request_key: "8d0a3df4-936d-4d32-8575-7770bf9c9bde",
 };
+
+const accepts = (changes: Record<string, unknown> = {}) =>
+  bookingSchema.safeParse({ ...request, ...changes }).success;
+
 describe("Booking rules", () => {
-  it("requires a vehicle for taxi booking", () => {
-    expect(bookingSchema.safeParse({ ...request, vehicle: "" }).success).toBe(false);
+  it("accepts a complete request", () => {
+    expect(accepts()).toBe(true);
   });
-  it("requires a drop location for taxi booking", () => {
-    expect(bookingSchema.safeParse({ ...request, drop_location: "" }).success).toBe(false);
+  it("requires a service option from the chosen category", () => {
+    expect(accepts({ service_option: "" })).toBe(false);
+    expect(accepts({ service_option: option("water") })).toBe(false);
   });
-  it("accepts the requested 4, 5, 7 seater and premium vehicle options", () => {
-    for (const vehicle of ["4-Seater Car", "5-Seater Car", "7-Seater Car", "Premium Car"])
-      expect(bookingSchema.safeParse({ ...request, vehicle }).success).toBe(true);
-    expect(bookingSchema.safeParse({ ...request, vehicle: "Bus" }).success).toBe(false);
+  it("requires a destination for a ride", () => {
+    expect(accepts({ drop_location: "" })).toBe(false);
   });
-  it("rejects past travel dates", () => {
-    expect(bookingSchema.safeParse({ ...request, service_date: "2020-01-01" }).success).toBe(false);
+  it("does not ask home services for a destination", () => {
+    expect(
+      accepts({ category_slug: "local", service_option: option("local"), drop_location: "" }),
+    ).toBe(true);
+  });
+  it("rejects past dates", () => {
+    expect(accepts({ service_date: "2020-01-01" })).toBe(false);
   });
   it("requires a request key for duplicate protection", () => {
-    expect(bookingSchema.safeParse({ ...request, request_key: "" }).success).toBe(false);
+    expect(accepts({ request_key: "" })).toBe(false);
   });
   it("requires contact and pickup information", () => {
     for (const field of ["customer_name", "email", "phone", "pickup"])
-      expect(bookingSchema.safeParse({ ...request, [field]: "" }).success).toBe(false);
-  });
-  it("allows home services without a vehicle or drop location", () => {
-    expect(
-      bookingSchema.safeParse({
-        ...request,
-        category_slug: "cleaning",
-        vehicle: "",
-        drop_location: "",
-      }).success,
-    ).toBe(true);
+      expect(accepts({ [field]: "" })).toBe(false);
   });
   it("rejects malformed mobile numbers", () => {
     expect(phoneSchema.safeParse("98765").success).toBe(false);

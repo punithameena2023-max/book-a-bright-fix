@@ -9,7 +9,7 @@ import { Journey } from "@/components/home/journey";
 import { Street } from "@/components/home/street";
 import { Visit } from "@/components/home/visit";
 import { ClosingCards, GuideCards } from "@/components/home/sections";
-import { FaqSection } from "@/components/home-sections";
+import { FaqSection } from "@/components/content-sections";
 import { Gallery, Testimonials } from "@/components/business-sections";
 import { ServiceDirectory } from "@/components/service-seo";
 

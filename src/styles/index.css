@@ -1,11 +1,11 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "./styles/header.css";
-@import "./styles/home.css";
-@import "./styles/signage.css";
-@import "./styles/footer.css";
-@import "./styles/pages.css";
-@source "../src";
+@import "./header.css";
+@import "./home.css";
+@import "./signage.css";
+@import "./footer.css";
+@import "./pages.css";
+@source "..";
 @custom-variant dark (&:is(.dark *));
 
 /* ------------------------------------------------------------------

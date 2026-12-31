@@ -6,7 +6,7 @@ import { categories, categoryFor, localServices, pageHead } from "@/lib/catalog"
 import { business } from "@/lib/business";
 import { serviceSeo } from "@/lib/seo";
 import { ServiceAbout } from "@/components/service-seo";
-import { CallBand, PageTitle } from "@/components/page-hero";
+import { CallBand, PageTitle } from "@/components/layout/page-hero";
 import { ClosingCards } from "@/components/home/sections";
 import { priceLabel } from "@/lib/business";
 import { useT } from "@/lib/i18n";
@@ -368,7 +368,7 @@ function WaterTankerOptions() {
           >
             <SafeServiceImage
               src={tanker.image}
-              fallback="/images/cat-water.png"
+              fallback="/images/optimized/cat-water.webp"
               alt={t(tanker.name)}
             />
 

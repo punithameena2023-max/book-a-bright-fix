@@ -1,13 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { pageHead, heroUrl } from "@/lib/catalog";
-import { PageTitle } from "@/components/page-hero";
+import { PageTitle } from "@/components/layout/page-hero";
 import { ClosingCards } from "@/components/home/sections";
 import { Street } from "@/components/home/street";
 import { Visit } from "@/components/home/visit";
 import { Button } from "@/components/ui/button";
 import { ServiceAreas, Team } from "@/components/business-sections";
-import { TrustSection } from "@/components/home-sections";
+import { TrustSection } from "@/components/content-sections";
 import { useT } from "@/lib/i18n";
 export const Route = createFileRoute("/about")({
   head: () =>

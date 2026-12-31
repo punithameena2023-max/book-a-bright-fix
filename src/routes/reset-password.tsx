@@ -3,11 +3,12 @@ import { useEffect, useState } from "react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/marketplace";
-import { PageTitle } from "@/components/page-hero";
+import { PageTitle } from "@/components/layout/page-hero";
 import { pageHead } from "@/lib/catalog";
 import { errorMessage } from "@/lib/validation";
 import { supabase } from "@/integrations/supabase/client";
 import { useT } from "@/lib/i18n";
+import { business } from "@/lib/business";
 export const Route = createFileRoute("/reset-password")({
   head: () =>
     pageHead(
@@ -44,8 +45,8 @@ function Reset() {
                   )}
                 </p>
                 <Button asChild className="mt-6">
-                  <Link to="/auth" search={{ mode: "forgot" }}>
-                    {t("Request a new link")}
+                  <Link to="/auth" search={{ mode: business.passwordReset ? "forgot" : "login" }}>
+                    {t(business.passwordReset ? "Request a new link" : "Back to log in")}
                   </Link>
                 </Button>
               </>

@@ -1,5 +1,15 @@
 import { useEffect, useState } from "react";
-import { Facebook, Instagram, Mail, MapPin, Clock, Youtube, Phone, MessageCircle, Building2 } from "lucide-react";
+import {
+  Facebook,
+  Instagram,
+  Mail,
+  MapPin,
+  Clock,
+  Youtube,
+  Phone,
+  MessageCircle,
+  Building2,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { business } from "@/lib/business";
 import { useT } from "@/lib/i18n";
@@ -22,7 +32,12 @@ export function Testimonials() {
             <h2>{t("What customers say")}</h2>
           </div>
           {business.googleProfileUrl && (
-            <a className="text-link shrink-0" href={business.googleProfileUrl} rel="noopener noreferrer" target="_blank">
+            <a
+              className="text-link shrink-0"
+              href={business.googleProfileUrl}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
               {t("Read our Google reviews")}
             </a>
           )}
@@ -66,7 +81,9 @@ export function Gallery() {
                 className="aspect-[4/3] w-full rounded-xl border border-border object-cover"
               />
               {photo.caption && (
-                <figcaption className="mt-2 text-[15px] text-muted-foreground">{photo.caption}</figcaption>
+                <figcaption className="mt-2 text-[15px] text-muted-foreground">
+                  {photo.caption}
+                </figcaption>
               )}
             </figure>
           ))}

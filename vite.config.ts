@@ -38,9 +38,7 @@ export default defineConfig(({ command, mode }) => {
       // src/server.ts wraps the default server entry with an error page.
       tanstackStart({ server: { entry: "server" } }),
       // Run server code in Mumbai, next to the database and the customers.
-      ...(command === "build"
-        ? [nitro({ vercel: { functions: { regions: ["bom1"] } } })]
-        : []),
+      ...(command === "build" ? [nitro({ vercel: { functions: { regions: ["bom1"] } } })] : []),
       viteReact(),
     ],
   };

@@ -868,9 +868,6 @@ export const ta: Record<string, string> = {
   "Provider applications require administrator approval. Providers must supply accurate details and accept only work they can safely and competently carry out. Approval is not a guarantee of every service outcome.":
     "சேவை வழங்குநர் விண்ணப்பங்களுக்கு நிர்வாகியின் அங்கீகாரம் தேவை. வழங்குநர்கள் சரியான விவரங்களை அளித்து, பாதுகாப்பாகவும் திறமையாகவும் செய்யக்கூடிய வேலைகளை மட்டும் ஏற்க வேண்டும். அங்கீகாரம் ஒவ்வொரு சேவையின் விளைவுக்கும் உத்தரவாதம் அல்ல.",
   "Support and disputes": "உதவி மற்றும் தகராறுகள்",
-  "Before public launch": "பொது வெளியீட்டுக்கு முன்",
-  "These terms describe the current application and must be reviewed by the business for applicable laws, business identity, responsibilities and dispute procedures before launch.":
-    "இந்த விதிமுறைகள் தற்போதைய செயலியை விவரிக்கின்றன; வெளியீட்டுக்கு முன், பொருந்தும் சட்டங்கள், நிறுவன அடையாளம், பொறுப்புகள், தகராறு நடைமுறைகள் ஆகியவற்றுக்காக நிறுவனம் இவற்றைப் பரிசீலிக்க வேண்டும்.",
   "Keep booking-related discussions in your booking messages where possible. For issues, contact our team through the":
     "முன்பதிவு தொடர்பான பேச்சுகளை முடிந்தவரை உங்கள் பதிவுச் செய்திகளிலேயே வைத்திருங்கள். பிரச்சினைகளுக்கு எங்கள் குழுவைத் தொடர்புகொள்ள,",
   "All rights reserved.": "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",

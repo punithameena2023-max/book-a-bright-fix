@@ -164,7 +164,7 @@ export function Hero() {
               அருப்புக்கோட்டை
             </p>
             <p className="board-latin" lang="en">
-              ARUPPUKKOTTAI
+              ARUPPUKOTTAI
             </p>
             <p className="board-meta">Tamil Nadu · 626101</p>
           </motion.div>

@@ -5,13 +5,13 @@ import { useState } from "react";
 import { ArrowRight, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, Status } from "@/components/marketplace";
-import { PageTitle } from "@/components/page-hero";
+import { PageTitle } from "@/components/layout/page-hero";
 import { pageHead, categories } from "@/lib/catalog";
 import { useAccount } from "@/lib/session";
 import { workspaceOptions } from "@/lib/queries";
 import { applyProvider } from "@/lib/marketplace.functions";
 import { providerSchema, errorMessage } from "@/lib/validation";
-import { OutageNotice } from "@/components/outage-notice";
+import { OutageNotice } from "@/components/layout/outage-notice";
 import { useBackendDown } from "@/lib/backend";
 import { useT } from "@/lib/i18n";
 export const Route = createFileRoute("/provider")({
@@ -128,7 +128,7 @@ function Provider() {
                   try {
                     const input = providerSchema.parse({
                       ...Object.fromEntries(new FormData(e.currentTarget)),
-                      city: "Aruppukkottai",
+                      city: "Aruppukottai",
                     });
                     await apply({ data: input });
                     await queryClient.invalidateQueries({ queryKey: ["workspace"] });

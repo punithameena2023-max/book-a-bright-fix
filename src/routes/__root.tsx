@@ -13,13 +13,13 @@ import { Phone } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { backendConfigured, supabase } from "@/integrations/supabase/client";
 import { SessionContext } from "@/lib/session";
-import { SiteShell } from "@/components/site-shell";
+import { SiteShell } from "@/components/layout/site-shell";
 import { Toaster } from "@/components/ui/sonner";
 import { AnalyticsConsent } from "@/components/business-sections";
 import { LanguageProvider, useT } from "@/lib/i18n";
 import { business, localBusinessJsonLd } from "@/lib/business";
 
-import appCss from "../styles.css?url";
+import appCss from "../styles/index.css?url";
 
 /* ==========================================
    FLOATING WHATSAPP & CALL BUTTONS

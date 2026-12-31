@@ -4,7 +4,7 @@ import { Search, ArrowRight } from "lucide-react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { ServiceExplorer, EmptyState } from "@/components/marketplace";
-import { PageTitle } from "@/components/page-hero";
+import { PageTitle } from "@/components/layout/page-hero";
 import { ClosingCards } from "@/components/home/sections";
 import { Ticker } from "@/components/home/ticker";
 import { allOptions, categories, pageHead } from "@/lib/catalog";

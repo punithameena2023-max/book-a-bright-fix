@@ -66,7 +66,7 @@ export function Visit() {
                 அருப்புக்கோட்டை
               </p>
               <p className="visit-board-en" lang="en">
-                Aruppukkottai
+                Aruppukottai
               </p>
               <div>
                 <a

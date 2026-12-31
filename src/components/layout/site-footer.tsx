@@ -20,9 +20,9 @@ import {
   UserPlus,
   type LucideIcon,
 } from "lucide-react";
-import { Brand } from "./marketplace";
-import { SocialLinks } from "./business-sections";
-import { MotionToggle } from "./motion";
+import { Brand } from "@/components/marketplace";
+import { SocialLinks } from "@/components/business-sections";
+import { MotionToggle } from "@/components/motion";
 import { business } from "@/lib/business";
 import { useT } from "@/lib/i18n";
 

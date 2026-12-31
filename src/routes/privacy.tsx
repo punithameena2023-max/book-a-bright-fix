@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageTitle } from "@/components/page-hero";
+import { PageTitle } from "@/components/layout/page-hero";
 import { pageHead } from "@/lib/catalog";
 import { useLanguage, useT } from "@/lib/i18n";
 export const Route = createFileRoute("/privacy")({
@@ -61,9 +61,7 @@ function Privacy() {
             <Link to="/contact" className="text-primary underline">
               {t("Contact page")}
             </Link>
-            {lang === "ta"
-              ? " வழியாகக் கேளுங்கள். பொது வெளியீட்டுக்கு முன், பொருந்தும் சட்ட மற்றும் தகவல் வைப்புத் தேவைகள் உட்பட, இந்தக் கொள்கையை நிறுவனம் பரிசீலிக்க வேண்டும்."
-              : ". This policy should be reviewed by the business before public launch, including its applicable legal and retention requirements."}
+            {lang === "ta" ? " வழியாகக் கேளுங்கள்." : "."}
           </p>
         </article>
       </div>

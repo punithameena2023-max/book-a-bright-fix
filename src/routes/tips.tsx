@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageTitle } from "@/components/page-hero";
+import { PageTitle } from "@/components/layout/page-hero";
 import { ClosingCards } from "@/components/home/sections";
 import { pageHead } from "@/lib/catalog";
 import { tips } from "@/lib/content";

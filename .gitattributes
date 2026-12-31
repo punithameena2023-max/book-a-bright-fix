@@ -1,0 +1,2 @@
+# Keep line endings the same on every computer, so the lint check passes.
+* text=auto eol=lf

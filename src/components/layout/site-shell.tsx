@@ -1,7 +1,7 @@
-import { AnnouncementBar } from "./business-sections";
+import { AnnouncementBar } from "@/components/business-sections";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
-import { CalmProvider } from "./motion";
+import { CalmProvider } from "@/components/motion";
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <CalmProvider>

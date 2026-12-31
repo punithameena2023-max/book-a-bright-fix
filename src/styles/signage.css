@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------
    Signboard treatment shared by every page.
    Unlayered on purpose, so it has the last word over the base component
-   styles in styles.css.
+   styles in index.css.
 ------------------------------------------------------------------- */
 
 /* ---------- Tiled wall behind headings ---------- */

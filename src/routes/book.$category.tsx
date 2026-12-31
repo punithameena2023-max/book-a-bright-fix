@@ -14,9 +14,9 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/marketplace";
-import { PageTitle } from "@/components/page-hero";
+import { PageTitle } from "@/components/layout/page-hero";
 import { categoryFor, pageHead, type Category, type ExtraField } from "@/lib/catalog";
-import { OutageNotice } from "@/components/outage-notice";
+import { OutageNotice } from "@/components/layout/outage-notice";
 import { useBackendDown } from "@/lib/backend";
 import { business } from "@/lib/business";
 import { useT } from "@/lib/i18n";

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageTitle } from "@/components/page-hero";
+import { PageTitle } from "@/components/layout/page-hero";
 import { pageHead } from "@/lib/catalog";
 import { useLanguage, useT } from "@/lib/i18n";
 export const Route = createFileRoute("/terms")({
@@ -64,12 +64,6 @@ function Terms() {
               {t("Contact page")}
             </Link>
             {lang === "ta" ? " பார்க்கவும்." : "."}
-          </p>
-          <h2>{t("Before public launch")}</h2>
-          <p>
-            {t(
-              "These terms describe the current application and must be reviewed by the business for applicable laws, business identity, responsibilities and dispute procedures before launch.",
-            )}
           </p>
         </article>
       </div>

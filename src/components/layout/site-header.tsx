@@ -13,7 +13,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Brand } from "./marketplace";
+import { Brand } from "@/components/marketplace";
 import { ScrollProgress } from "./scroll-progress";
 import { categories } from "@/lib/catalog";
 import { business } from "@/lib/business";

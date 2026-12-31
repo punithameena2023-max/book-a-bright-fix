@@ -1,4 +1,3 @@
-
 import { business } from "./business";
 
 export const heroUrl = "/images/quick-service-home.png";
@@ -41,38 +40,32 @@ export const localServices = [
   {
     name: "Painting",
     image: "/images/qs-painting.jpg",
-    description:
-      "Professional house, building, interior and exterior painting services.",
+    description: "Professional house, building, interior and exterior painting services.",
   },
   {
     name: "Plumber",
     image: "/images/qs-plumber.jpg",
-    description:
-      "Plumbing assistance for pipe repairs, water leaks, taps and bathroom fittings.",
+    description: "Plumbing assistance for pipe repairs, water leaks, taps and bathroom fittings.",
   },
   {
     name: "Electrician",
     image: "/images/qs-electrician.jpg",
-    description:
-      "Electrical repair, wiring, installation and maintenance services.",
+    description: "Electrical repair, wiring, installation and maintenance services.",
   },
   {
     name: "Mehandi",
     image: "/images/qs-mehandi.jpg",
-    description:
-      "Beautiful mehandi designs for weddings, functions and special occasions.",
+    description: "Beautiful mehandi designs for weddings, functions and special occasions.",
   },
   {
     name: "Makeup",
     image: "/images/qs-makeup.jpg",
-    description:
-      "Makeup services for weddings, functions and special occasions.",
+    description: "Makeup services for weddings, functions and special occasions.",
   },
   {
     name: "AC Mechanic",
     image: "/images/qs-ac-mechanic.jpg",
-    description:
-      "Air conditioner servicing, maintenance and repair assistance.",
+    description: "Air conditioner servicing, maintenance and repair assistance.",
   },
 ];
 
@@ -90,23 +83,11 @@ export const categories: Category[] = [
       },
       {
         label: "Medium Water Tanker (2,000–6,000 Litres)",
-        options: [
-          "2,000 Litres",
-          "3,000 Litres",
-          "4,000 Litres",
-          "5,000 Litres",
-          "6,000 Litres",
-        ],
+        options: ["2,000 Litres", "3,000 Litres", "4,000 Litres", "5,000 Litres", "6,000 Litres"],
       },
       {
         label: "Large Water Tanker (6,000–10,000 Litres)",
-        options: [
-          "6,000 Litres",
-          "7,000 Litres",
-          "8,000 Litres",
-          "9,000 Litres",
-          "10,000 Litres",
-        ],
+        options: ["6,000 Litres", "7,000 Litres", "8,000 Litres", "9,000 Litres", "10,000 Litres"],
       },
     ],
     locationLabel: "Delivery location",
@@ -115,8 +96,7 @@ export const categories: Category[] = [
   {
     slug: "travel",
     name: "Car, Van & Bus Travel",
-    description:
-      "Cars, vans and buses for local trips, outstation travel and groups.",
+    description: "Cars, vans and buses for local trips, outstation travel and groups.",
     image: "/images/optimized/cat-travel.webp",
     optionLabel: "Vehicle type",
     groups: [
@@ -184,10 +164,7 @@ export const categories: Category[] = [
       },
       {
         label: "Semi Trucks",
-        options: [
-          "Semi Truck – Above 3 tons to 7 tons",
-          "Semi Truck – Above 7 tons to 16 tons",
-        ],
+        options: ["Semi Truck – Above 3 tons to 7 tons", "Semi Truck – Above 7 tons to 16 tons"],
       },
       {
         label: "Lorries",
@@ -208,8 +185,7 @@ export const categories: Category[] = [
   {
     slug: "heavy",
     name: "Heavy Equipment",
-    description:
-      "Backhoe loaders, excavators and hydra cranes for your work site.",
+    description: "Backhoe loaders, excavators and hydra cranes for your work site.",
     image: "/images/optimized/cat-heavy-equipment.webp",
     optionLabel: "Required equipment",
     groups: [
@@ -238,8 +214,7 @@ export const categories: Category[] = [
   {
     slug: "tractor",
     name: "Tractor Service",
-    description:
-      "Tractor services for agricultural work, land preparation and transport.",
+    description: "Tractor services for agricultural work, land preparation and transport.",
     image: "/images/optimized/cat-tractor.webp",
     optionLabel: "Required service",
     groups: [
@@ -273,17 +248,13 @@ export const categories: Category[] = [
   {
     slug: "borewell",
     name: "Borewell Cleaning",
-    description:
-      "Professional borewell cleaning services with small and large service vehicles.",
+    description: "Professional borewell cleaning services with small and large service vehicles.",
     image: "/images/optimized/borewell-small-vehicle.webp",
     optionLabel: "Choose your borewell cleaning vehicle",
     groups: [
       {
         label: "Borewell Cleaning Vehicles",
-        options: [
-          "Borewell Cleaning – Small Vehicle",
-          "Borewell Cleaning – Large Vehicle",
-        ],
+        options: ["Borewell Cleaning – Small Vehicle", "Borewell Cleaning – Large Vehicle"],
       },
     ],
     locationLabel: "Service location",
@@ -294,8 +265,7 @@ export const categories: Category[] = [
         placeholder: "Mention approximate borewell depth",
       },
     ],
-    note:
-      "The provider confirms the actual requirement before the price is finalised.",
+    note: "The provider confirms the actual requirement before the price is finalised.",
   },
   {
     slug: "septic",
@@ -307,10 +277,7 @@ export const categories: Category[] = [
     groups: [
       {
         label: "Septic Tank Cleaning Vehicles",
-        options: [
-          "Septic Tank Cleaning – Small Vehicle",
-          "Septic Tank Cleaning – Large Vehicle",
-        ],
+        options: ["Septic Tank Cleaning – Small Vehicle", "Septic Tank Cleaning – Large Vehicle"],
       },
     ],
     locationLabel: "Service location",
@@ -321,8 +288,7 @@ export const categories: Category[] = [
         placeholder: "Mention approximate tank size",
       },
     ],
-    note:
-      "The provider confirms the actual requirement before the price is finalised.",
+    note: "The provider confirms the actual requirement before the price is finalised.",
   },
   {
     slug: "photography",
@@ -369,12 +335,7 @@ export const categories: Category[] = [
     groups: [
       {
         label: "Requirement",
-        options: [
-          "House Buying",
-          "House Selling",
-          "Land Buying",
-          "Land Selling",
-        ],
+        options: ["House Buying", "House Selling", "Land Buying", "Land Selling"],
       },
     ],
     locationLabel: "Property location / area",
@@ -392,8 +353,7 @@ export const categories: Category[] = [
         required: true,
       },
     ],
-    note:
-      "Your property details stay private and are never published without your permission.",
+    note: "Your property details stay private and are never published without your permission.",
   },
   {
     slug: "acting-drivers",
@@ -437,8 +397,7 @@ export const categories: Category[] = [
         placeholder: "Mention any additional requirements",
       },
     ],
-    note:
-      "This service provides a driver for your own car. A vehicle is not provided.",
+    note: "This service provides a driver for your own car. A vehicle is not provided.",
   },
   {
     slug: "marriage",
@@ -480,18 +439,15 @@ export const categories: Category[] = [
         name: "requirements",
         label: "Additional requirements",
         type: "textarea",
-        placeholder:
-          "Mention your marriage arrangements and requirements",
+        placeholder: "Mention your marriage arrangements and requirements",
       },
     ],
-    note:
-      "Submit your requirements. Quick Service will review them and help connect you with an available local service provider.",
+    note: "Submit your requirements. Quick Service will review them and help connect you with an available local service provider.",
   },
   {
     slug: "local",
     name: "Local Services",
-    description:
-      "Painting, plumbing, electrical, mehandi, makeup and AC mechanic services.",
+    description: "Painting, plumbing, electrical, mehandi, makeup and AC mechanic services.",
     image: "/images/optimized/cat-local-services.webp",
     optionLabel: "Service",
     groups: [{ label: "Service", options: localServices.map((s) => s.name) }],

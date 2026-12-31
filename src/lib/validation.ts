@@ -1,4 +1,3 @@
-
 import { z } from "zod";
 import { allOptions, categoryFor } from "./catalog";
 
@@ -7,17 +6,13 @@ export const phoneSchema = z
   .trim()
   .regex(/^\+?[0-9]{10,15}$/, "Enter a valid mobile number (10–15 digits).");
 
-export const emailSchema = z
-  .string()
-  .trim()
-  .email("Enter a valid email address.")
-  .max(255);
+export const emailSchema = z.string().trim().email("Enter a valid email address.").max(255);
 
 export const profileSchema = z.object({
   full_name: z.string().trim().min(2, "Enter your full name.").max(100),
   phone: phoneSchema,
   address: z.string().trim().max(500),
-  city: z.literal("Aruppukkottai"),
+  city: z.literal("Aruppukottai"),
 });
 
 export const categorySlugs = [
@@ -48,13 +43,8 @@ export const bookingSchema = z
     service_date: z
       .string()
       .regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a date.")
-      .refine(
-        (value) => value >= indiaToday(),
-        "Choose today or a future date.",
-      ),
-    pickup_time: z
-      .string()
-      .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Select a valid time."),
+      .refine((value) => value >= indiaToday(), "Choose today or a future date."),
+    pickup_time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Select a valid time."),
     details: z.record(z.string(), z.string().trim().max(500)).default({}),
     requirements: z.string().trim().max(2000).default(""),
     request_key: z.uuid(),
@@ -144,7 +134,7 @@ export const providerSchema = z.object({
   business_name: z.string().trim().min(2).max(100),
   phone: phoneSchema,
   category_slug: z.enum(categorySlugs),
-  city: z.literal("Aruppukkottai"),
+  city: z.literal("Aruppukottai"),
   bio: z.string().trim().max(1000),
 });
 

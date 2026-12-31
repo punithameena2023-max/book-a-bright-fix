@@ -21,13 +21,16 @@ export const business = {
   region: "Tamil Nadu",
 
   /** e.g. "hello@yourdomain.in" */
-  email: "quickserviceapk.in@gmail.com" as string,
+  email: "quickservicesapk.in@gmail.com" as string,
   /** Street address, e.g. "12, Main Road, Aruppukottai 626101". Also shows a map. */
   address: "59/2 Nethaji Street, Deva Tex, Aruppukottai 626101" as string,
   /** e.g. "Monday to Saturday, 8 am to 8 pm" */
   hours: "" as string,
   /** Year the business started, e.g. "2024" */
   since: "" as string,
+
+  /** Turn on once Supabase has its own email sender, so reset links reach customers. */
+  passwordReset: false as boolean,
 
   socials: {
     facebook: "" as string,
@@ -76,7 +79,7 @@ export function localBusinessJsonLd(b: typeof business) {
     url: b.siteUrl,
     telephone: b.phone.replaceAll(" ", ""),
     image: `${b.siteUrl}/images/quick-service-home.png`,
-    areaServed: [b.locality, "Aruppukkottai", ...b.serviceAreas],
+    areaServed: [b.locality, ...b.serviceAreas],
     address: {
       "@type": "PostalAddress",
       ...(b.address ? { streetAddress: b.address.replace(/,?\s*Aruppukottai\s*\d{6}$/, "") } : {}),

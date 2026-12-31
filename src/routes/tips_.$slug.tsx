@@ -1,8 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { GuideList } from "@/components/home-sections";
-import { PageTitle } from "@/components/page-hero";
+import { GuideList } from "@/components/content-sections";
+import { PageTitle } from "@/components/layout/page-hero";
 import { pageHead } from "@/lib/catalog";
 import { tips } from "@/lib/content";
 import { useT } from "@/lib/i18n";

@@ -20,7 +20,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Field, Status, EmptyState } from "./marketplace";
-import { PageTitle } from "./page-hero";
+import { PageTitle } from "@/components/layout/page-hero";
 import { workspaceOptions, messageOptions } from "@/lib/queries";
 import { categoryFor } from "@/lib/catalog";
 import {
@@ -350,7 +350,7 @@ export function Workspace({ mode = "customer" }: { mode?: "customer" | "admin" |
                 try {
                   const input = profileSchema.parse({
                     ...Object.fromEntries(new FormData(e.currentTarget)),
-                    city: "Aruppukkottai",
+                    city: "Aruppukottai",
                   });
                   await action(() => save({ data: input }), "Your profile is saved");
                 } catch (err) {

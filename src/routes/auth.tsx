@@ -20,7 +20,7 @@ import { pageHead } from "@/lib/catalog";
 import { emailSchema, errorMessage } from "@/lib/validation";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/lib/session";
-import { OutageNotice } from "@/components/outage-notice";
+import { OutageNotice } from "@/components/layout/outage-notice";
 import { useBackendDown } from "@/lib/backend";
 import { useLanguage, useT } from "@/lib/i18n";
 import { business } from "@/lib/business";
@@ -101,7 +101,8 @@ function AuthField({
 }
 
 function Auth() {
-  const { mode } = Route.useSearch();
+  const search = Route.useSearch();
+  const mode = search.mode === "forgot" && !business.passwordReset ? "login" : search.mode;
   const t = useT();
   const { lang } = useLanguage();
   const down = useBackendDown();
@@ -136,7 +137,7 @@ function Auth() {
           <div className="auth-side">
             <div className="auth-side-text">
               <p className="page-board-other" lang={lang === "ta" ? "en" : "ta"}>
-                {lang === "ta" ? "Aruppukkottai" : "அருப்புக்கோட்டை"}
+                {lang === "ta" ? "Aruppukottai" : "அருப்புக்கோட்டை"}
               </p>
               <h1>{t(title)}</h1>
               <p>
@@ -274,6 +275,7 @@ function Auth() {
                       maxLength={128}
                       autoComplete={mode === "login" ? "current-password" : "new-password"}
                       aside={
+                        business.passwordReset &&
                         mode === "login" && (
                           <Link to="/auth" search={{ mode: "forgot" }}>
                             {t("Forgot password?")}

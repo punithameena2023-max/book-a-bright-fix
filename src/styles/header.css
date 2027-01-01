@@ -125,6 +125,23 @@
     color: var(--foreground);
   }
 
+  /* Shown only where the full menu is not */
+  .nav-login {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: var(--highlight);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
   .nav-burger {
     display: none;
     justify-content: center;
@@ -331,7 +348,8 @@
     display: none;
   }
 
-  .nav-burger {
+  .nav-burger,
+  .nav-login {
     display: inline-flex;
   }
 }
@@ -343,7 +361,8 @@
     display: none;
   }
 
-  html:lang(ta) .nav-burger {
+  html:lang(ta) .nav-burger,
+  html:lang(ta) .nav-login {
     display: inline-flex;
   }
 }
@@ -369,7 +388,52 @@
   }
 
   .nav-lang svg,
+  .nav-login svg,
   .nav-actions > .nav-cta {
     display: none;
+  }
+
+  .nav-login {
+    padding: 0 8px;
+    font-size: 13px;
+  }
+
+  .nav-burger {
+    width: 40px;
+  }
+
+  html:lang(ta) .nav-bar .brand {
+    gap: 6px;
+    font-size: 15px;
+  }
+
+  .nav-lang {
+    padding: 0 6px;
+    font-size: 13px;
+  }
+}
+
+/* The smallest phones */
+@media (max-width: 340px) {
+  .nav-bar {
+    width: calc(100% - 12px);
+    gap: 2px;
+  }
+
+  html:lang(ta) .nav-bar .brand {
+    gap: 4px;
+    font-size: 14px;
+  }
+
+  .nav-lang {
+    padding: 0 3px;
+  }
+
+  .nav-login {
+    padding: 0 5px;
+  }
+
+  .nav-burger {
+    width: 36px;
   }
 }

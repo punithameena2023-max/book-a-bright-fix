@@ -6,7 +6,7 @@
 export const faqs: [string, string][] = [
   [
     "Which services can I book in Aruppukottai?",
-    "Water tanker, travels and car rental, auto, lorry and mini truck, JCB, excavator and crane, tractor, borewell cleaning, septic tank cleaning, photography, real estate, acting drivers, wedding services, and plumbers, electricians and painters.",
+    "Water tanker, travels and car rental, auto, lorry and mini truck, JCB, excavator and crane, tractor, borewell drilling, septic tank cleaning, photography, real estate, acting drivers, wedding services, and plumbers, electricians and painters.",
   ],
   [
     "What is the Quick Service contact number?",

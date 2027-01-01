@@ -87,7 +87,7 @@
   .hero-poster {
     position: relative;
     z-index: 1;
-    margin: -72px 0 0;
+    margin: 36px 0 0;
     will-change: transform;
   }
 
@@ -223,6 +223,41 @@
     color: var(--muted-foreground);
     font-size: 15px;
     cursor: default;
+  }
+
+  /* What an account is for, and the two ways in */
+  .hero-account {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 14px;
+    border: 2px dashed var(--ink);
+    border-radius: 6px;
+    background: var(--card);
+  }
+
+  .hero-account p {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .hero-account svg {
+    flex: none;
+    margin-top: 2px;
+  }
+
+  .hero-account > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .hero-account .btn {
+    justify-content: center;
+    min-height: 44px;
   }
 
   .hero-facts {
@@ -470,17 +505,11 @@
     padding-block: 72px 28px;
   }
 
-  .journey-track {
-    height: 340vh;
-  }
-
+  /* One panel; the steps slide across it, right to left */
   .journey-stage {
-    position: sticky;
-    top: var(--header-h);
-    display: flex;
-    align-items: center;
-    height: calc(100dvh - var(--header-h));
-    min-height: 460px;
+    overflow: hidden;
+    touch-action: pan-y;
+    padding-block: 36px;
     border-block: 2px solid var(--ink);
   }
 
@@ -494,6 +523,7 @@
   /* All four steps share one cell, so the column is as tall as the longest */
   .journey-steps {
     display: grid;
+    overflow: hidden;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -532,20 +562,53 @@
     font-size: 18px;
   }
 
-  .journey-dots {
+  .journey-controls {
     display: flex;
-    gap: 8px;
-    margin-top: 32px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 24px;
   }
 
-  .journey-dots span {
+  .journey-controls > button {
+    display: inline-grid;
+    place-items: center;
     width: 44px;
+    height: 44px;
+    border: 2px solid currentColor;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .journey-dots {
+    display: flex;
+    gap: 2px;
+  }
+
+  /* a thin bar to look at, a tall target to press */
+  .journey-dots button {
+    display: flex;
+    align-items: center;
+    width: 32px;
+    height: 44px;
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .journey-dots button::before {
+    content: "";
+    width: 100%;
     height: 8px;
     border: 2px solid currentColor;
     border-radius: 2px;
   }
 
-  .journey-dots span[data-done="true"] {
+  .journey-dots button[data-done="true"]::before {
     background: currentColor;
   }
 
@@ -824,6 +887,40 @@
   .journey-trust p {
     margin-top: 6px;
     color: var(--muted-foreground);
+  }
+
+  /* ---------- The road under the town board ---------- */
+
+  .hero-road {
+    position: relative;
+    height: clamp(70px, 11vw, 104px);
+    margin-top: 10px;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  .hero-road::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 16px;
+    background: repeating-linear-gradient(90deg, var(--highlight) 0 22px, transparent 22px 44px)
+      center / 100% 2px no-repeat var(--ink);
+  }
+
+  .hero-road .drive {
+    bottom: 7px;
+    z-index: 1;
+    width: calc(clamp(300px, 100cqw, 640px) * var(--size) / 100);
+    animation-duration: 16s;
+    animation-direction: reverse;
+  }
+
+  /* the pictures face right; turned round to drive the other way */
+  .hero-road .ride {
+    transform: scaleX(-1);
   }
 
   /* ---------- Street ---------- */

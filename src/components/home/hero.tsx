@@ -1,11 +1,13 @@
 import { useRef, useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "motion/react";
-import { Check, Search } from "lucide-react";
+import { Check, Search, UserRound } from "lucide-react";
 import { categories, localServices, type Category } from "@/lib/catalog";
 import { business } from "@/lib/business";
 import { useT } from "@/lib/i18n";
+import { useAccount } from "@/lib/session";
 import { useCalm } from "@/components/motion";
+import { HeroRoad } from "./street";
 
 const HERO_PHOTO = "/images/optimized/quick-service-home.webp";
 
@@ -134,6 +136,32 @@ function SearchBox() {
   );
 }
 
+/** Says what logging in is for, up front. Hidden once someone is logged in. */
+function AccountStrip() {
+  const t = useT();
+  const { user } = useAccount();
+  if (user) return null;
+
+  return (
+    <div className="hero-account">
+      <p>
+        <UserRound size={18} aria-hidden="true" />
+        {t(
+          "Log in to book a service and follow your request. Service providers register here too.",
+        )}
+      </p>
+      <div>
+        <Link to="/auth" search={{ mode: "login" }} className="btn btn-solid">
+          {t("Log in")}
+        </Link>
+        <Link to="/auth" search={{ mode: "signup" }} className="btn">
+          {t("Register")}
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 /**
  * The town's name painted on a board like the one at its railway station,
  * with a photograph pasted across its edge.
@@ -169,7 +197,11 @@ export function Hero() {
             <p className="board-meta">Tamil Nadu · 626101</p>
           </motion.div>
         </motion.div>
+      </div>
 
+      <HeroRoad />
+
+      <div className="container-site">
         <div className="hero-grid">
           <motion.div
             className="hero-copy"
@@ -187,6 +219,8 @@ export function Hero() {
             </p>
 
             <SearchBox />
+
+            <AccountStrip />
 
             <ul className="hero-facts">
               {[

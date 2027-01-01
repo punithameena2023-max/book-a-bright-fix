@@ -82,7 +82,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     heading: "Lorry and mini truck transport in Aruppukottai",
     tamil: "அருப்புக்கோட்டை லாரி, மினி லாரி போக்குவரத்து",
     about:
-      "Book a mini truck, semi truck or lorry in Aruppukottai for house shifting, building materials, farm produce and shop stock. Loads range from under 1.5 tonnes, the size you would send in a Tata Ace, to above 40 tonnes.",
+      "Book a mini truck, semi truck or lorry in Aruppukottai for house shifting, building materials, farm produce and shop stock. Loads range from 800 kg to 1.5 tonnes, the size you would send in a Tata Ace, to above 40 tonnes.",
     faqs: [
       [
         "Which vehicle suits my load?",
@@ -133,20 +133,20 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     ],
   },
   borewell: {
-    metaTitle: "Borewell Cleaning in Aruppukottai",
+    metaTitle: "Borewell Drilling in Aruppukottai",
     metaDescription:
-      "Borewell cleaning service in Aruppukottai with small and large vehicles, for muddy water or low supply. Call +91 90806 85844.",
-    heading: "Borewell cleaning in Aruppukottai",
-    tamil: "அருப்புக்கோட்டை போர்வெல் சுத்தம்",
+      "Borewell drilling in Aruppukottai with small and large drilling vehicles, for houses, farms and sites. Call +91 90806 85844.",
+    heading: "Borewell drilling in Aruppukottai",
+    tamil: "அருப்புக்கோட்டை போர்வெல் போடுதல்",
     about:
-      "Book borewell cleaning in Aruppukottai when the water turns muddy, smells, or the motor draws less than before. Choose a small or large service vehicle and tell us the approximate depth.",
+      "Book borewell drilling in Aruppukottai for a new borewell at a house, farm or building site. Choose a small or large drilling vehicle and tell us the approximate depth.",
     faqs: [
       [
-        "When should a borewell be cleaned?",
-        "Common signs are muddy or sandy water, a bad smell, or a clear drop in water from the motor.",
+        "What should I tell you before drilling?",
+        "The site address, the approximate depth you expect and the date you want the work done.",
       ],
       [
-        "Which borewell cleaning vehicle should I choose?",
+        "Which drilling vehicle should I choose?",
         "If you are not sure, tell us the depth and pipe size if you know them. The provider confirms the requirement before the price is final.",
       ],
     ],
@@ -215,7 +215,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     heading: "Acting drivers in Aruppukottai",
     tamil: "அருப்புக்கோட்டை ஆக்டிங் டிரைவர்",
     about:
-      "Hire an acting driver in Aruppukottai to drive your own car: local one-way or round trips, outstation journeys, or a full day.",
+      "Hire an acting driver in Aruppukottai to drive your own car: local one-way drops, outstation journeys, or a full day.",
     faqs: [
       [
         "Does an acting driver bring a car?",

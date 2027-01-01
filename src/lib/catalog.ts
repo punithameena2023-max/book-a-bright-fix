@@ -157,7 +157,7 @@ export const categories: Category[] = [
       {
         label: "Mini Vehicles",
         options: [
-          "Mini Vehicle – Up to 1.5 tons (0–1.5 tons)",
+          "Mini Vehicle – 800 kg to 1.5 tons",
           "Mini Vehicle – Above 1.5 tons to 2 tons",
           "Mini Vehicle – Above 2 tons to 3 tons",
         ],
@@ -247,14 +247,14 @@ export const categories: Category[] = [
   },
   {
     slug: "borewell",
-    name: "Borewell Cleaning",
-    description: "Professional borewell cleaning services with small and large service vehicles.",
+    name: "Borewell Drilling",
+    description: "New borewell drilling with small and large drilling vehicles.",
     image: "/images/optimized/borewell-small-vehicle.webp",
-    optionLabel: "Choose your borewell cleaning vehicle",
+    optionLabel: "Choose your borewell drilling vehicle",
     groups: [
       {
-        label: "Borewell Cleaning Vehicles",
-        options: ["Borewell Cleaning – Small Vehicle", "Borewell Cleaning – Large Vehicle"],
+        label: "Borewell Drilling Vehicles",
+        options: ["Borewell Drilling – Small Vehicle", "Borewell Drilling – Large Vehicle"],
       },
     ],
     locationLabel: "Service location",
@@ -366,8 +366,7 @@ export const categories: Category[] = [
       {
         label: "Trip Options",
         options: [
-          "Local One-Way Trip",
-          "Local Round Trip",
+          "Local One-Way Drop",
           "Outstation One-Way Trip",
           "Outstation Round Trip",
           "Full-Day Driver",

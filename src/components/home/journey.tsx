@@ -1,13 +1,17 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { AnimatePresence, motion, useInView, type PanInfo } from "motion/react";
 import {
   ArrowRight,
   CalendarDays,
   Check,
+  ChevronLeft,
+  ChevronRight,
   CircleCheck,
   Droplet,
   MapPin,
+  Pause,
+  Play,
   ShieldCheck,
 } from "lucide-react";
 import { categories } from "@/lib/catalog";
@@ -174,16 +178,37 @@ function JourneyDevice({ step }: { step: number }) {
   );
 }
 
+/** How long each step stays before the next one slides in. */
+const STEP_MS = 4200;
+
+/** The four steps, sliding in from the right one after another. */
 export function Journey({ link = true }: { link?: boolean }) {
   const t = useT();
   const { calm } = useCalm();
   const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.35 });
   const [step, setStep] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const [playing, setPlaying] = useState(true);
+  // a mouse resting on it, or keyboard focus inside, holds the current step
+  const [held, setHeld] = useState(false);
+  const running = playing && !held && inView && !calm;
 
-  useMotionValueEvent(scrollYProgress, "change", (value) => {
-    setStep(Math.min(STEPS.length - 1, Math.max(0, Math.floor(value * STEPS.length))));
-  });
+  useEffect(() => {
+    if (!running) return;
+    const timer = window.setTimeout(() => setStep((s) => (s + 1) % STEPS.length), STEP_MS);
+    return () => window.clearTimeout(timer);
+  }, [running, step]);
+
+  const go = (next: number) => setStep((next + STEPS.length) % STEPS.length);
+
+  function onPanEnd(_: PointerEvent, { offset }: PanInfo) {
+    if (Math.abs(offset.x) < 40 || Math.abs(offset.x) < Math.abs(offset.y)) return;
+    go(step + (offset.x < 0 ? 1 : -1));
+  }
+
+  /** -1 has just left to the left, 0 is showing, 1 is waiting on the right. */
+  const place = (index: number) =>
+    index === step ? 0 : index === (step + STEPS.length - 1) % STEPS.length ? -1 : 1;
 
   const current = STEPS[step]!;
 
@@ -210,43 +235,71 @@ export function Journey({ link = true }: { link?: boolean }) {
           ))}
         </ol>
       ) : (
-        <div className="journey-track" ref={ref}>
-          <motion.div
-            className="journey-stage"
-            initial={false}
-            animate={{ backgroundColor: current.bg, color: current.fg }}
-            transition={{ duration: 0.45 }}
-          >
-            <div className="container-site journey-grid">
-              <div className="journey-copy">
-                <ol className="journey-steps">
+        <motion.div
+          ref={ref}
+          className="journey-stage"
+          initial={false}
+          animate={{ backgroundColor: current.bg, color: current.fg }}
+          transition={{ duration: 0.45 }}
+          onPanEnd={onPanEnd}
+          onPointerEnter={(event) => event.pointerType === "mouse" && setHeld(true)}
+          onPointerLeave={() => setHeld(false)}
+          onFocus={(event) => event.target.matches(":focus-visible") && setHeld(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setHeld(false);
+          }}
+        >
+          <div className="container-site journey-grid">
+            <div className="journey-copy">
+              <ol className="journey-steps">
+                {STEPS.map((item, index) => (
+                  <motion.li
+                    key={item.title}
+                    initial={false}
+                    animate={{ x: `${place(index) * 110}%`, opacity: index === step ? 1 : 0 }}
+                    transition={{ duration: 0.45, ease: EASE }}
+                  >
+                    <span className="journey-number">{index + 1}</span>
+                    <h3>{t(item.title)}</h3>
+                    <p>{t(item.text)}</p>
+                  </motion.li>
+                ))}
+              </ol>
+              <div className="journey-controls">
+                <button type="button" aria-label={t("Previous step")} onClick={() => go(step - 1)}>
+                  <ChevronLeft size={20} aria-hidden="true" />
+                </button>
+                <div className="journey-dots">
                   {STEPS.map((item, index) => (
-                    <motion.li
+                    <button
+                      type="button"
                       key={item.title}
-                      initial={false}
-                      animate={
-                        index === step
-                          ? { opacity: 1, y: 0 }
-                          : { opacity: 0, y: index < step ? -40 : 40 }
-                      }
-                      transition={{ duration: 0.35 }}
-                    >
-                      <span className="journey-number">{index + 1}</span>
-                      <h3>{t(item.title)}</h3>
-                      <p>{t(item.text)}</p>
-                    </motion.li>
-                  ))}
-                </ol>
-                <div className="journey-dots" aria-hidden="true">
-                  {STEPS.map((item, index) => (
-                    <span key={item.title} data-done={index <= step} />
+                      aria-label={t("Step {n}", { n: index + 1 })}
+                      aria-current={index === step ? "step" : undefined}
+                      data-done={index <= step}
+                      onClick={() => go(index)}
+                    />
                   ))}
                 </div>
+                <button type="button" aria-label={t("Next step")} onClick={() => go(step + 1)}>
+                  <ChevronRight size={20} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  aria-label={t(playing ? "Pause steps" : "Play steps")}
+                  onClick={() => setPlaying((value) => !value)}
+                >
+                  {playing ? (
+                    <Pause size={18} aria-hidden="true" />
+                  ) : (
+                    <Play size={18} aria-hidden="true" />
+                  )}
+                </button>
               </div>
-              <JourneyDevice step={step} />
             </div>
-          </motion.div>
-        </div>
+            <JourneyDevice step={step} />
+          </div>
+        </motion.div>
       )}
 
       <ul className="journey-trust container-site">

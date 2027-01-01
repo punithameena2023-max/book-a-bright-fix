@@ -21,10 +21,11 @@ import { useLanguage, useT } from "@/lib/i18n";
 import { useAccount } from "@/lib/session";
 import { supabase } from "@/integrations/supabase/client";
 
+/** Home and Services lead; these follow them. */
 const PAGES = [
+  { to: "/contact", name: "Contact" },
   { to: "/how-it-works", name: "How It Works" },
   { to: "/about", name: "About" },
-  { to: "/contact", name: "Contact" },
 ] as const;
 
 /** The signboard bar across the top, with a progress line that follows the scroll. */
@@ -64,6 +65,13 @@ export function SiteHeader() {
           onValueChange={setMenu}
         >
           <NavigationMenu.List className="nav-list">
+            <NavigationMenu.Item>
+              <NavigationMenu.Link asChild>
+                <Link to="/" className="nav-item" data-current={pathname === "/"}>
+                  {t("Home")}
+                </Link>
+              </NavigationMenu.Link>
+            </NavigationMenu.Item>
             <NavigationMenu.Item value="services">
               <NavigationMenu.Trigger
                 className="nav-item"
@@ -151,6 +159,15 @@ export function SiteHeader() {
               {t("Log in")}
             </Link>
           )}
+          {/* Phones and narrow screens: the account stays in the bar, not only in the menu */}
+          <Link
+            to={user ? "/dashboard" : "/auth"}
+            {...(!user ? { search: { mode: "login" as const } } : {})}
+            className="nav-login"
+          >
+            <UserRound size={16} aria-hidden="true" />
+            {t(user ? "Account" : "Login")}
+          </Link>
           <Link to="/services" search={{ q: "" }} className="nav-cta">
             {t("Book a service")}
             <ArrowRight size={16} aria-hidden="true" />
@@ -161,7 +178,21 @@ export function SiteHeader() {
               <Menu size={22} aria-hidden="true" />
             </SheetTrigger>
             <SheetContent side="right" className="nav-sheet" aria-describedby={undefined}>
-              <SheetTitle className="nav-sheet-title">{t("Services")}</SheetTitle>
+              <SheetTitle className="nav-sheet-title">{t("Menu")}</SheetTitle>
+              <nav className="nav-sheet-pages" aria-label="Mobile navigation">
+                {[{ to: "/", name: "Home" }, { to: "/services", name: "Services" }, ...PAGES].map(
+                  (page) => (
+                    <Link
+                      key={page.to}
+                      to={page.to}
+                      {...(page.to === "/services" ? { search: { q: "" } } : {})}
+                      onClick={() => setSheetOpen(false)}
+                    >
+                      {t(page.name)}
+                    </Link>
+                  ),
+                )}
+              </nav>
               <ul className="nav-sheet-services">
                 {categories.map((category) => (
                   <li key={category.slug}>
@@ -176,16 +207,6 @@ export function SiteHeader() {
                   </li>
                 ))}
               </ul>
-              <nav className="nav-sheet-pages" aria-label="Mobile navigation">
-                <Link to="/" onClick={() => setSheetOpen(false)}>
-                  {t("Home")}
-                </Link>
-                {PAGES.map((page) => (
-                  <Link key={page.to} to={page.to} onClick={() => setSheetOpen(false)}>
-                    {t(page.name)}
-                  </Link>
-                ))}
-              </nav>
               <div className="nav-sheet-actions">
                 <Link
                   to={user ? "/dashboard" : "/auth"}

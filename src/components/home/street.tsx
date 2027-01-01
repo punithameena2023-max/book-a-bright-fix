@@ -65,6 +65,60 @@ const TRAFFIC = [
   { name: "car", lane: "near", width: 20, delay: -15, park: 52, turn: 0.9 },
 ] as const;
 
+/** One painted vehicle, its wheels turning. */
+function Ride({ name, turn }: { name: keyof typeof PICTURES; turn: number }) {
+  const { size, wheels } = PICTURES[name];
+  const picture = {
+    src: `/images/street/ride-${name}.webp`,
+    alt: "",
+    width: size[0],
+    height: size[1],
+  };
+  return (
+    <div className="ride">
+      <img {...picture} />
+      {/* a copy of each rim, cut out as a circle so that it can turn */}
+      {wheels.map(([x, y, r]) => (
+        <img
+          {...picture}
+          key={x}
+          className="wheel"
+          style={{
+            clipPath: `circle(${r}% at ${x}% ${y}%)`,
+            transformOrigin: `${x}% ${y}%`,
+            animationDuration: `${turn}s`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** `size` is its share of the road's width; `park` is where it waits when motion is paused. */
+const PARADE = [
+  { name: "tanker", size: 27, delay: 0, park: 1, turn: 1.1 },
+  { name: "auto", size: 18, delay: -4, park: 31, turn: 0.8 },
+  { name: "car", size: 23, delay: -8, park: 52, turn: 0.9 },
+  { name: "tractor", size: 20, delay: -12, park: 78, turn: 1.4 },
+] as const;
+
+/** Our vehicles passing under the town's name, right to left. */
+export function HeroRoad() {
+  return (
+    <div className="hero-road" aria-hidden="true">
+      {PARADE.map(({ name, size, delay, park, turn }) => (
+        <div
+          key={name}
+          className="drive"
+          style={{ "--size": size, "--park": park, animationDelay: `${delay}s` } as CSSProperties}
+        >
+          <Ride name={name} turn={turn} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** A painted street of the kind we serve, with traffic going both ways. */
 export function Street() {
   const t = useT();
@@ -130,45 +184,21 @@ export function Street() {
               <small lang="en">{english}</small>
             </span>
           ))}
-          {TRAFFIC.map(({ name, lane, width, delay, park, turn }) => {
-            const { size, wheels } = PICTURES[name];
-            const picture = {
-              src: `/images/street/ride-${name}.webp`,
-              alt: "",
-              width: size[0],
-              height: size[1],
-            };
-            return (
-              <div
-                key={name}
-                className={`drive drive-${lane}`}
-                style={
-                  {
-                    width: `${width}%`,
-                    animationDelay: `${delay}s`,
-                    "--park": park,
-                  } as CSSProperties
-                }
-              >
-                <div className="ride">
-                  <img {...picture} />
-                  {/* a copy of each rim, cut out as a circle so that it can turn */}
-                  {wheels.map(([x, y, r]) => (
-                    <img
-                      {...picture}
-                      key={x}
-                      className="wheel"
-                      style={{
-                        clipPath: `circle(${r}% at ${x}% ${y}%)`,
-                        transformOrigin: `${x}% ${y}%`,
-                        animationDuration: `${turn}s`,
-                      }}
-                    />
-                  ))}
-                </div>
-              </div>
-            );
-          })}
+          {TRAFFIC.map(({ name, lane, width, delay, park, turn }) => (
+            <div
+              key={name}
+              className={`drive drive-${lane}`}
+              style={
+                {
+                  width: `${width}%`,
+                  animationDelay: `${delay}s`,
+                  "--park": park,
+                } as CSSProperties
+              }
+            >
+              <Ride name={name} turn={turn} />
+            </div>
+          ))}
         </div>
       </div>
     </section>

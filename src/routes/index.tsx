@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       "Local Services in Aruppukottai",
-      "Water tanker, travels, auto, JCB, tractor, septic tank and borewell cleaning, photographers and plumbers in Aruppukottai. Call +91 90806 85844.",
+      "Water tanker, travels, auto, JCB, tractor, septic tank cleaning, borewell drilling, photographers and plumbers in Aruppukottai. Call +91 90806 85844.",
       heroUrl,
       "/",
     ),

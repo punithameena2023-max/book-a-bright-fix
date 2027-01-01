@@ -2,6 +2,17 @@
 export const ta: Record<string, string> = {
   // Header and footer
   Home: "முகப்பு",
+  Menu: "மெனு",
+  Login: "லாகின்",
+  Account: "கணக்கு",
+  "Previous step": "முந்தைய படி",
+  "Next step": "அடுத்த படி",
+  "Pause steps": "படிகளை நிறுத்து",
+  "Play steps": "படிகளை இயக்கு",
+  "Step {n}": "படி {n}",
+  Register: "பதிவு செய்ய",
+  "Log in to book a service and follow your request. Service providers register here too.":
+    "சேவையைப் பதிவு செய்து, உங்கள் கோரிக்கையைப் பின்தொடர உள்நுழையுங்கள். சேவை வழங்குபவர்களும் இங்கேயே பதிவு செய்யலாம்.",
   Services: "சேவைகள்",
   "How It Works": "செயல்முறை",
   About: "எங்களைப் பற்றி",
@@ -145,9 +156,9 @@ export const ta: Record<string, string> = {
   "Tractor Service": "டிராக்டர் சேவை",
   "Tractor services for agricultural work, land preparation and transport.":
     "விவசாய வேலை, நிலம் தயாரிப்பு, போக்குவரத்துக்கு டிராக்டர்.",
-  "Borewell Cleaning": "போர்வெல் சுத்தம்",
-  "Professional borewell cleaning services with small and large service vehicles.":
-    "சிறிய, பெரிய வாகனங்களுடன் போர்வெல் சுத்தம் செய்யும் சேவை.",
+  "Borewell Drilling": "போர்வெல் போடுதல்",
+  "New borewell drilling with small and large drilling vehicles.":
+    "சிறிய, பெரிய வாகனங்களுடன் புதிய போர்வெல் போடும் சேவை.",
   "Septic Tank Cleaning": "செப்டிக் டேங்க் சுத்தம்",
   "Professional septic tank cleaning services with small and large vacuum tanker vehicles.":
     "சிறிய, பெரிய வேக்யூம் டேங்கருடன் செப்டிக் டேங்க் சுத்தம்.",
@@ -377,7 +388,7 @@ export const ta: Record<string, string> = {
   "Work details": "வேலை விவரங்கள்",
   "Required duration": "தேவையான கால அளவு",
   "e.g. 2 hours, 1 day": "எ.கா. 2 மணி நேரம், 1 நாள்",
-  "Choose your borewell cleaning vehicle": "போர்வெல் சுத்த வாகனத்தைத் தேர்வு செய்யுங்கள்",
+  "Choose your borewell drilling vehicle": "போர்வெல் போடும் வாகனத்தைத் தேர்வு செய்யுங்கள்",
   "Service location": "சேவை இடம்",
   "Borewell depth / details": "போர்வெல் ஆழம் / விவரங்கள்",
   "Mention approximate borewell depth": "போர்வெல்லின் தோராயமான ஆழத்தைக் குறிப்பிடுங்கள்",
@@ -457,7 +468,7 @@ export const ta: Record<string, string> = {
   "Mini Vehicles": "சிறு சரக்கு வண்டிகள்",
   "Semi Trucks": "செமி டிரக்",
   Lorries: "லாரிகள்",
-  "Mini Vehicle – Up to 1.5 tons (0–1.5 tons)": "சிறு வண்டி – 1.5 டன் வரை",
+  "Mini Vehicle – 800 kg to 1.5 tons": "சிறு வண்டி – 800 கிலோ முதல் 1.5 டன்",
   "Mini Vehicle – Above 1.5 tons to 2 tons": "சிறு வண்டி – 1.5 முதல் 2 டன்",
   "Mini Vehicle – Above 2 tons to 3 tons": "சிறு வண்டி – 2 முதல் 3 டன்",
   "Semi Truck – Above 3 tons to 7 tons": "செமி டிரக் – 3 முதல் 7 டன்",
@@ -472,9 +483,9 @@ export const ta: Record<string, string> = {
   "Rotavator Service": "ரோட்டவேட்டர்",
   "Tractor with Trailer": "டிரெய்லருடன் டிராக்டர்",
   "Cultivator Service": "கல்டிவேட்டர்",
-  "Borewell Cleaning Vehicles": "போர்வெல் சுத்த வாகனங்கள்",
-  "Borewell Cleaning – Small Vehicle": "போர்வெல் சுத்தம் – சிறிய வாகனம்",
-  "Borewell Cleaning – Large Vehicle": "போர்வெல் சுத்தம் – பெரிய வாகனம்",
+  "Borewell Drilling Vehicles": "போர்வெல் போடும் வாகனங்கள்",
+  "Borewell Drilling – Small Vehicle": "போர்வெல் போடுதல் – சிறிய வாகனம்",
+  "Borewell Drilling – Large Vehicle": "போர்வெல் போடுதல் – பெரிய வாகனம்",
   "Septic Tank Cleaning Vehicles": "செப்டிக் டேங்க் சுத்த வாகனங்கள்",
   "Septic Tank Cleaning – Small Vehicle": "செப்டிக் டேங்க் – சிறிய வாகனம்",
   "Septic Tank Cleaning – Large Vehicle": "செப்டிக் டேங்க் – பெரிய வாகனம்",
@@ -489,8 +500,7 @@ export const ta: Record<string, string> = {
   "Land Buying": "நிலம் வாங்க",
   "Land Selling": "நிலம் விற்க",
   "Trip Options": "பயண வகைகள்",
-  "Local One-Way Trip": "உள்ளூர் - ஒரு வழி",
-  "Local Round Trip": "உள்ளூர் - போய் வர",
+  "Local One-Way Drop": "உள்ளூர் - ஒரு வழி டிராப்",
   "Outstation One-Way Trip": "வெளியூர் - ஒரு வழி",
   "Outstation Round Trip": "வெளியூர் - போய் வர",
   "Full-Day Driver": "முழு நாள் டிரைவர்",
@@ -539,8 +549,8 @@ export const ta: Record<string, string> = {
   "Local auto travel based on your selected distance.": "தேர்வு செய்த தூரத்துக்கு ஆட்டோ பயணம்.",
   "Choose the water quantity that suits your requirement.":
     "உங்களுக்குத் தேவையான தண்ணீர் அளவைத் தேர்வு செய்யுங்கள்.",
-  "Borewell cleaning service for your selected vehicle requirement.":
-    "தேர்வு செய்த வாகனத்துடன் போர்வெல் சுத்தம்.",
+  "Borewell drilling service for your selected vehicle requirement.":
+    "தேர்வு செய்த வாகனத்துடன் போர்வெல் போடுதல்.",
   "Septic tank cleaning for your selected vehicle requirement.":
     "தேர்வு செய்த வாகனத்துடன் செப்டிக் டேங்க் சுத்தம்.",
   "Professional assistance for your wedding and celebrations.":
@@ -706,8 +716,8 @@ export const ta: Record<string, string> = {
     "தண்ணீர் டேங்கர், டிராவல்ஸ், ஆட்டோ, ஜேசிபி, டிராக்டர், செப்டிக் டேங்க் சுத்தம், திருமணக் குழுக்கள், பிளம்பர். என்ன தேவை, எப்போது என்று சொல்லுங்கள். எங்கள் குழு பார்த்து, அங்கீகரிக்கப்பட்ட உள்ளூர் சேவை வழங்குநரை அனுப்பும்.",
   "All local services in Aruppukottai": "அருப்புக்கோட்டையின் அனைத்து உள்ளூர் சேவைகள்",
   "Which services can I book in Aruppukottai?": "அருப்புக்கோட்டையில் என்னென்ன சேவைகளைப் பதிவு செய்யலாம்?",
-  "Water tanker, travels and car rental, auto, lorry and mini truck, JCB, excavator and crane, tractor, borewell cleaning, septic tank cleaning, photography, real estate, acting drivers, wedding services, and plumbers, electricians and painters.":
-    "தண்ணீர் டேங்கர், டிராவல்ஸ் மற்றும் கார் வாடகை, ஆட்டோ, லாரி மற்றும் மினி லாரி, ஜேசிபி, எக்ஸ்கவேட்டர், கிரேன், டிராக்டர், போர்வெல் சுத்தம், செப்டிக் டேங்க் சுத்தம், போட்டோகிராபி, ரியல் எஸ்டேட், ஆக்டிங் டிரைவர், திருமண சேவைகள், பிளம்பர், எலக்ட்ரீஷியன், பெயிண்டர்.",
+  "Water tanker, travels and car rental, auto, lorry and mini truck, JCB, excavator and crane, tractor, borewell drilling, septic tank cleaning, photography, real estate, acting drivers, wedding services, and plumbers, electricians and painters.":
+    "தண்ணீர் டேங்கர், டிராவல்ஸ் மற்றும் கார் வாடகை, ஆட்டோ, லாரி மற்றும் மினி லாரி, ஜேசிபி, எக்ஸ்கவேட்டர், கிரேன், டிராக்டர், போர்வெல் போடுதல், செப்டிக் டேங்க் சுத்தம், போட்டோகிராபி, ரியல் எஸ்டேட், ஆக்டிங் டிரைவர், திருமண சேவைகள், பிளம்பர், எலக்ட்ரீஷியன், பெயிண்டர்.",
   "What is the Quick Service contact number?": "Quick Service தொடர்பு எண் என்ன?",
   "Call or WhatsApp +91 90806 85844. We are at 59/2 Nethaji Street, Aruppukottai 626101, Virudhunagar district.":
     "+91 90806 85844 என்ற எண்ணில் அழைக்கவும் அல்லது WhatsApp செய்யவும். முகவரி: 59/2 நேதாஜி தெரு, அருப்புக்கோட்டை 626101, விருதுநகர் மாவட்டம்.",
@@ -740,8 +750,8 @@ export const ta: Record<string, string> = {
   "It depends on the distance and the trip. Our team confirms it before the ride, and nothing is paid online.":
     "தூரத்தையும் பயணத்தையும் பொறுத்தது. பயணத்திற்கு முன் எங்கள் குழு உறுதி செய்யும்; ஆன்லைனில் பணம் செலுத்தத் தேவையில்லை.",
   "Lorry and mini truck transport in Aruppukottai": "அருப்புக்கோட்டையில் லாரி, மினி லாரி போக்குவரத்து",
-  "Book a mini truck, semi truck or lorry in Aruppukottai for house shifting, building materials, farm produce and shop stock. Loads range from under 1.5 tonnes, the size you would send in a Tata Ace, to above 40 tonnes.":
-    "வீடு மாற்றம், கட்டுமானப் பொருள், விளைபொருள், கடைச் சரக்கு ஆகியவற்றுக்கு அருப்புக்கோட்டையில் மினி லாரி, செமி டிரக் அல்லது லாரி பதிவு செய்யுங்கள். டாடா ஏஸில் ஏற்றும் 1.5 டன்னுக்கும் குறைவான சுமை முதல் 40 டன்னுக்கு மேல் வரை.",
+  "Book a mini truck, semi truck or lorry in Aruppukottai for house shifting, building materials, farm produce and shop stock. Loads range from 800 kg to 1.5 tonnes, the size you would send in a Tata Ace, to above 40 tonnes.":
+    "வீடு மாற்றம், கட்டுமானப் பொருள், விளைபொருள், கடைச் சரக்கு ஆகியவற்றுக்கு அருப்புக்கோட்டையில் மினி லாரி, செமி டிரக் அல்லது லாரி பதிவு செய்யுங்கள். டாடா ஏஸில் ஏற்றும் 800 கிலோ முதல் 1.5 டன் சுமை முதல் 40 டன்னுக்கு மேல் வரை.",
   "Which vehicle suits my load?": "என் சுமைக்கு எந்த வாகனம் பொருத்தம்?",
   "Mini vehicles carry up to 3 tonnes, semi trucks 3 to 16 tonnes, and lorries above 16 tonnes.":
     "மினி வாகனங்கள் 3 டன் வரை, செமி டிரக் 3 முதல் 16 டன் வரை, லாரி 16 டன்னுக்கு மேல் ஏற்றும்.",
@@ -766,14 +776,13 @@ export const ta: Record<string, string> = {
   "How is the tractor charge worked out?": "டிராக்டர் கட்டணம் எப்படிக் கணக்கிடப்படும்?",
   "It depends on the work and the hours. Give the land size or duration and our team confirms the quote first.":
     "வேலையையும் நேரத்தையும் பொறுத்தது. நிலத்தின் அளவு அல்லது நேரத்தைச் சொல்லுங்கள்; எங்கள் குழு முதலில் விலையை உறுதி செய்யும்.",
-  "Borewell cleaning in Aruppukottai": "அருப்புக்கோட்டையில் போர்வெல் சுத்தம்",
-  "Book borewell cleaning in Aruppukottai when the water turns muddy, smells, or the motor draws less than before. Choose a small or large service vehicle and tell us the approximate depth.":
-    "தண்ணீர் கலங்கினாலோ, துர்நாற்றம் வீசினாலோ, மோட்டார் முன்பை விடக் குறைவாக இறைத்தாலோ அருப்புக்கோட்டையில் போர்வெல் சுத்தம் பதிவு செய்யுங்கள். சிறிய அல்லது பெரிய வாகனத்தைத் தேர்ந்தெடுத்து, தோராயமான ஆழத்தைச் சொல்லுங்கள்.",
-  "When should a borewell be cleaned?": "போர்வெல்லை எப்போது சுத்தம் செய்ய வேண்டும்?",
-  "Common signs are muddy or sandy water, a bad smell, or a clear drop in water from the motor.":
-    "கலங்கிய அல்லது மணல் கலந்த தண்ணீர், துர்நாற்றம், அல்லது தண்ணீர் வரத்து தெளிவாகக் குறைவது ஆகியவை பொதுவான அறிகுறிகள்.",
-  "Which borewell cleaning vehicle should I choose?":
-    "எந்தப் போர்வெல் சுத்த வாகனத்தைத் தேர்ந்தெடுக்க வேண்டும்?",
+  "Borewell drilling in Aruppukottai": "அருப்புக்கோட்டையில் போர்வெல் போடுதல்",
+  "Book borewell drilling in Aruppukottai for a new borewell at a house, farm or building site. Choose a small or large drilling vehicle and tell us the approximate depth.":
+    "வீடு, தோட்டம் அல்லது கட்டுமான இடத்தில் புதிய போர்வெல் போட அருப்புக்கோட்டையில் பதிவு செய்யுங்கள். சிறிய அல்லது பெரிய வாகனத்தைத் தேர்ந்தெடுத்து, தோராயமான ஆழத்தைச் சொல்லுங்கள்.",
+  "What should I tell you before drilling?": "போர்வெல் போடும் முன் என்ன விவரங்களைச் சொல்ல வேண்டும்?",
+  "The site address, the approximate depth you expect and the date you want the work done.":
+    "இடத்தின் முகவரி, எதிர்பார்க்கும் தோராயமான ஆழம், வேலை நடக்க வேண்டிய தேதி.",
+  "Which drilling vehicle should I choose?": "எந்தப் போர்வெல் வாகனத்தைத் தேர்ந்தெடுக்க வேண்டும்?",
   "If you are not sure, tell us the depth and pipe size if you know them. The provider confirms the requirement before the price is final.":
     "உறுதியாகத் தெரியவில்லை எனில், தெரிந்தால் ஆழத்தையும் குழாய் அளவையும் சொல்லுங்கள். விலை முடிவாகும் முன் சேவை வழங்குநர் தேவையை உறுதி செய்வார்.",
   "Septic tank cleaning in Aruppukottai": "அருப்புக்கோட்டையில் செப்டிக் டேங்க் சுத்தம்",
@@ -805,8 +814,8 @@ export const ta: Record<string, string> = {
   "No. Your property details stay private and are never published without your permission.":
     "இல்லை. உங்கள் சொத்து விவரங்கள் தனிப்பட்டவை; உங்கள் அனுமதியின்றி வெளியிடப்படாது.",
   "Acting drivers in Aruppukottai": "அருப்புக்கோட்டையில் ஆக்டிங் டிரைவர்கள்",
-  "Hire an acting driver in Aruppukottai to drive your own car: local one-way or round trips, outstation journeys, or a full day.":
-    "உங்கள் சொந்தக் காரை ஓட்ட அருப்புக்கோட்டையில் ஆக்டிங் டிரைவரை அமர்த்துங்கள்: உள்ளூர் ஒரு வழி அல்லது இரு வழிப் பயணம், வெளியூர் பயணம், அல்லது முழு நாள்.",
+  "Hire an acting driver in Aruppukottai to drive your own car: local one-way drops, outstation journeys, or a full day.":
+    "உங்கள் சொந்தக் காரை ஓட்ட அருப்புக்கோட்டையில் ஆக்டிங் டிரைவரை அமர்த்துங்கள்: உள்ளூர் ஒரு வழி டிராப், வெளியூர் பயணம், அல்லது முழு நாள்.",
   "Does an acting driver bring a car?": "ஆக்டிங் டிரைவர் கார் கொண்டு வருவாரா?",
   "No. This service provides a driver for your own car.":
     "இல்லை. இந்தச் சேவை உங்கள் சொந்தக் காருக்கு ஓட்டுநரை மட்டும் வழங்குகிறது.",

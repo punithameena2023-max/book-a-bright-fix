@@ -98,6 +98,29 @@ const waterTankers = [
   },
 ];
 
+/** The services that go with each one, for "Other services" under the options. */
+const RELATED: Record<string, string[]> = {
+  water: ["borewell", "septic", "tractor", "local"],
+  travel: ["acting-drivers", "auto", "goods", "marriage"],
+  auto: ["travel", "acting-drivers", "goods", "local"],
+  goods: ["heavy", "tractor", "auto", "acting-drivers"],
+  heavy: ["tractor", "borewell", "goods", "septic"],
+  tractor: ["heavy", "borewell", "water", "goods"],
+  borewell: ["water", "septic", "heavy", "tractor"],
+  septic: ["water", "borewell", "local", "heavy"],
+  photography: ["marriage", "travel", "local", "acting-drivers"],
+  "real-estate": ["local", "borewell", "water", "heavy"],
+  "acting-drivers": ["travel", "auto", "goods", "marriage"],
+  marriage: ["photography", "travel", "local", "water"],
+  local: ["water", "septic", "borewell", "real-estate"],
+};
+
+/** Plain photographs for the small cards: the banners with lettering cannot be read that size. */
+const SMALL_PHOTO: Record<string, string> = {
+  water: "/images/water-2000-6000.jpg",
+  travel: "/images/van-passenger.jpg",
+};
+
 const serviceImages: Record<string, Record<string, string>> = {
   travel: {
     "5-Seater Car": "/images/car-5-seater.jpg",
@@ -107,7 +130,7 @@ const serviceImages: Record<string, Record<string, string>> = {
   },
 
   goods: {
-    "Mini Vehicle – Up to 1.5 tons (0–1.5 tons)": "/images/mini-vehicle-0-to-1-5-ton.jpg",
+    "Mini Vehicle – 800 kg to 1.5 tons": "/images/mini-vehicle-0-to-1-5-ton.jpg",
     "Mini Vehicle – Above 1.5 tons to 2 tons": "/images/mini-vehicle-1-5-to-2-ton.jpg",
     "Mini Vehicle – Above 2 tons to 3 tons": "/images/mini-vehicle-2-to-3-ton.jpg",
     "Semi Truck – Above 3 tons to 7 tons": "/images/semi-truck-3-to-7-ton.jpg",
@@ -129,8 +152,8 @@ const serviceImages: Record<string, Record<string, string>> = {
   },
 
   borewell: {
-    "Borewell Cleaning – Small Vehicle": "/images/borewell-small-vehicle.jpg",
-    "Borewell Cleaning – Large Vehicle": "/images/borewell-large-vehicle.jpg",
+    "Borewell Drilling – Small Vehicle": "/images/borewell-small-vehicle.jpg",
+    "Borewell Drilling – Large Vehicle": "/images/borewell-large-vehicle.jpg",
   },
 
   septic: {
@@ -226,7 +249,7 @@ function getServiceDescription(categorySlug: string, service: string) {
   const descriptions: Record<string, string> = {
     auto: "Local auto travel based on your selected distance.",
     water: "Choose the water quantity that suits your requirement.",
-    borewell: "Borewell cleaning service for your selected vehicle requirement.",
+    borewell: "Borewell drilling service for your selected vehicle requirement.",
     septic: "Septic tank cleaning for your selected vehicle requirement.",
     marriage: "Professional assistance for your wedding and celebrations.",
     photography: "Photography and videography for your special moments.",
@@ -447,7 +470,9 @@ function ServiceDetail() {
 
   const serviceCount = isWater ? waterTankers.length : services.length;
 
-  const others = categories.filter((item) => item.slug !== category.slug).slice(0, 4);
+  const others = (RELATED[category.slug] ?? []).flatMap((slug) =>
+    categories.filter((item) => item.slug === slug),
+  );
 
   return (
     <>
@@ -528,7 +553,13 @@ function ServiceDetail() {
                   params={{ category: item.slug }}
                   className="sign-card"
                 >
-                  <img src={item.image} alt="" width={400} height={250} loading="lazy" />
+                  <img
+                    src={SMALL_PHOTO[item.slug] ?? item.image}
+                    alt=""
+                    width={400}
+                    height={250}
+                    loading="lazy"
+                  />
                   <strong>{t(item.name)}</strong>
                 </Link>
               </li>

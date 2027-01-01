@@ -13,7 +13,7 @@
     center / 40px 20px repeat-x;
 }
 
-/* ---------- Page header: station board and photograph ---------- */
+/* ---------- Page header: photograph and station board in one box ---------- */
 
 .page-hero {
   overflow: clip;
@@ -21,35 +21,29 @@
 }
 
 .page-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 52px);
-  padding-block: 36px 40px;
+  padding-block: 28px 44px;
 }
 
-.page-hero-grid[data-photo="true"] {
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+.page-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--highlight);
+  color: var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.page-card[data-photo="true"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
 .page-board {
   position: relative;
-  padding: clamp(20px, 3vw, 38px) clamp(18px, 3.2vw, 42px);
-  border: 3px solid var(--ink);
-  border-radius: 6px;
-  background: var(--highlight);
-  color: var(--ink);
-  box-shadow: 10px 10px 0 var(--ink);
-}
-
-/* the thin painted rule just inside the edge of a station board */
-.page-board::after {
-  position: absolute;
-  inset: 7px;
-  border: 2px solid var(--ink);
-  border-radius: 2px;
-  content: "";
-  pointer-events: none;
+  align-self: center;
+  padding: clamp(22px, 3vw, 40px) clamp(18px, 3.2vw, 42px);
+  text-align: center;
 }
 
 .page-board-other {
@@ -61,7 +55,7 @@
 
 .page-board h1 {
   max-width: 22ch;
-  margin-top: 4px;
+  margin: 4px auto 0;
   font-size: clamp(30px, 4.4vw, 56px);
   font-weight: 800;
   line-height: 1.08;
@@ -75,7 +69,7 @@ html:lang(ta) .page-board h1 {
 
 .page-board-lede {
   max-width: 54ch;
-  margin-top: 12px;
+  margin: 12px auto 0;
   font-size: 17px;
   font-weight: 500;
   line-height: 1.6;
@@ -100,27 +94,21 @@ html:lang(ta) .page-board h1 {
   text-decoration: none;
 }
 
+/* the people and vehicles stay in the middle of the frame */
 .page-poster {
+  position: relative;
+  min-height: 300px;
   margin: 0;
-  padding: 9px;
-  border: 3px solid var(--ink);
-  border-radius: 6px;
-  background: var(--card);
-  box-shadow: 10px 10px 0 var(--ink);
+  border-left: 3px solid var(--ink);
 }
 
 .page-poster img {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  border: 2px solid var(--ink);
+  height: 100%;
   object-fit: cover;
-}
-
-.page-kolam {
-  padding-block: 8px;
-  border-top: 2px solid var(--ink);
-  background: var(--ink);
+  object-position: center;
 }
 
 .page-hero[data-compact="true"] .page-hero-grid {
@@ -575,14 +563,17 @@ html:lang(ta) .auth-side h1 {
 }
 
 @media (max-width: 900px) {
-  .page-hero-grid[data-photo="true"] {
+  .page-card[data-photo="true"] {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* On a phone the picture comes first, edge to edge inside the box */
   .page-poster {
-    width: calc(100% - 10px);
-    max-width: 520px;
-    margin-inline: auto;
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    border-left: 0;
+    border-bottom: 3px solid var(--ink);
   }
 
   .page-hero[data-compact="true"] .page-poster {

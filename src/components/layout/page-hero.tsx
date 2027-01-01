@@ -10,8 +10,8 @@ const SPRING = { type: "spring", stiffness: 120, damping: 16 } as const;
 export type Crumb = { to: "/services" | "/tips"; label: string };
 
 /**
- * The top of every inner page: a board like the one at the town's railway
- * station, naming the page in Tamil and English, with a photograph beside it.
+ * The top of every inner page: one painted box holding the photograph and, in
+ * the colours of the town's station board, the page's name in Tamil and English.
  */
 export function PageTitle({
   title,
@@ -40,54 +40,48 @@ export function PageTitle({
 
   return (
     <section className="page-hero tiles" data-compact={compact}>
-      <div className="container-site page-hero-grid" data-photo={Boolean(image)}>
-        {/* Entrances only move things: nothing is hidden before the script runs. */}
-        <motion.div
-          className="page-board"
-          initial={{ y: -36, rotate: -1.2 }}
-          animate={{ y: 0, rotate: 0 }}
-          transition={SPRING}
-        >
-          {crumb && (
-            <nav aria-label="Breadcrumb" className="page-crumb">
-              {crumb.to === "/services" ? (
-                <Link to="/services" search={{ q: "" }}>
-                  {t(crumb.label)}
-                </Link>
-              ) : (
-                <Link to="/tips">{t(crumb.label)}</Link>
-              )}
-            </nav>
-          )}
-          {other && (
-            <p className="page-board-other" lang={lang === "ta" ? "en" : "ta"}>
-              {other}
-            </p>
-          )}
-          <h1>{t(title)}</h1>
-          {description && <p className="page-board-lede">{t(description)}</p>}
-        </motion.div>
-
-        {image && (
-          <motion.figure
-            className="page-poster"
-            initial={{ y: 40, rotate: 6 }}
-            animate={{ y: 0, rotate: 2 }}
-            transition={{ ...SPRING, delay: 0.1 }}
+      <div className="container-site page-hero-grid">
+        <div className="page-card" data-photo={Boolean(image)}>
+          {/* Entrances only move things: nothing is hidden before the script runs. */}
+          <motion.div
+            className="page-board"
+            initial={{ y: -24 }}
+            animate={{ y: 0 }}
+            transition={SPRING}
           >
-            <img
-              src={image}
-              alt={t(alt)}
-              width={1040}
-              height={650}
-              fetchPriority="high"
-              style={{ objectPosition: focus }}
-            />
-          </motion.figure>
-        )}
-      </div>
-      <div className="page-kolam" aria-hidden="true">
-        <span className="kolam" />
+            {crumb && (
+              <nav aria-label="Breadcrumb" className="page-crumb">
+                {crumb.to === "/services" ? (
+                  <Link to="/services" search={{ q: "" }}>
+                    {t(crumb.label)}
+                  </Link>
+                ) : (
+                  <Link to="/tips">{t(crumb.label)}</Link>
+                )}
+              </nav>
+            )}
+            {other && (
+              <p className="page-board-other" lang={lang === "ta" ? "en" : "ta"}>
+                {other}
+              </p>
+            )}
+            <h1>{t(title)}</h1>
+            {description && <p className="page-board-lede">{t(description)}</p>}
+          </motion.div>
+
+          {image && (
+            <figure className="page-poster">
+              <img
+                src={image}
+                alt={t(alt)}
+                width={1040}
+                height={650}
+                fetchPriority="high"
+                style={{ objectPosition: focus }}
+              />
+            </figure>
+          )}
+        </div>
       </div>
     </section>
   );

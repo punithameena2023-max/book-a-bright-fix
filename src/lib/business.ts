@@ -75,7 +75,7 @@ export function localBusinessJsonLd(b: typeof business) {
     name: b.name,
     alternateName: ["QuickService", `${b.name} ${b.locality}`],
     description:
-      "Water tanker, travels, auto, lorry, JCB, tractor, borewell and septic tank cleaning, photography, wedding, plumber and electrician bookings in Aruppukottai.",
+      "Water tanker, travels, auto, lorry, JCB, tractor, borewell drilling, septic tank cleaning, photography, wedding, plumber and electrician bookings in Aruppukottai.",
     url: b.siteUrl,
     telephone: b.phone.replaceAll(" ", ""),
     image: `${b.siteUrl}/images/quick-service-home.png`,

@@ -599,8 +599,15 @@ export const ta: Record<string, string> = {
   "Already part of the community?": "ஏற்கெனவே கணக்கு உள்ளதா?",
   "New to Quick Service?": "Quick Service-க்குப் புதியவரா?",
   "Back to log in": "உள்நுழைவுக்குத் திரும்ப",
-  "Email sign-in is available. Mobile sign-in and SMS verification are not yet configured.":
-    "மின்னஞ்சல் மூலம் உள்நுழையலாம். மொபைல், SMS வசதி இன்னும் இல்லை.",
+  "No SMS code is needed. Keep your password safe, and call us if you forget it.":
+    "SMS குறியீடு தேவையில்லை. கடவுச்சொல்லைப் பத்திரமாக வையுங்கள்; மறந்தால் எங்களை அழையுங்கள்.",
+  "Enter your 10-digit mobile number.": "உங்கள் 10 இலக்க மொபைல் எண்ணை உள்ளிடுங்கள்.",
+  "Wrong mobile number or password.": "மொபைல் எண் அல்லது கடவுச்சொல் தவறு.",
+  "This mobile number already has an account. Log in instead.":
+    "இந்த எண்ணில் ஏற்கனவே கணக்கு உள்ளது. உள்நுழையுங்கள்.",
+  "Your account could not be created. Please try again.":
+    "கணக்கை உருவாக்க முடியவில்லை. மீண்டும் முயலுங்கள்.",
+  "Email address (optional)": "மின்னஞ்சல் முகவரி (விருப்பம்)",
   "Check your email to confirm your account. Once confirmed, you can log in and book a service.":
     "கணக்கை உறுதி செய்ய மின்னஞ்சலைப் பாருங்கள். பிறகு உள்நுழைந்து பதிவு செய்யலாம்.",
   "If an account exists for this email, you’ll receive a password reset link. Check your inbox.":

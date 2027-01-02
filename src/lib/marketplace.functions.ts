@@ -2,7 +2,14 @@ import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { bookingSchema, contactSchema, profileSchema, providerSchema } from "./validation";
+import {
+  bookingSchema,
+  contactSchema,
+  profileSchema,
+  providerSchema,
+  signupSchema,
+} from "./validation";
+import { MOBILE_DOMAIN, normaliseMobile } from "./mobile-login";
 import type { Database } from "@/integrations/supabase/types";
 export const getPublicCatalog = createServerFn({ method: "GET" }).handler(async () => {
   const url = process.env["SUPABASE_URL"];
@@ -259,4 +266,31 @@ export const submitContact = createServerFn({ method: "POST" })
       .single();
     if (result.error) throw new Error("Your message could not be saved. Please try again.");
     return { id: result.data.id };
+  });
+// Creates a mobile-number account. Done on the server because the address behind the
+// number cannot receive a confirmation mail. Roles are never taken from this input.
+export const registerWithMobile = createServerFn({ method: "POST" })
+  .inputValidator(signupSchema)
+  .handler(async ({ data }) => {
+    const mobile = normaliseMobile(data.mobile);
+    if (!mobile) throw new Error("Enter your 10-digit mobile number.");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const created = await supabaseAdmin.auth.admin.createUser({
+      email: `${mobile}@${MOBILE_DOMAIN}`,
+      password: data.password,
+      email_confirm: true,
+      user_metadata: { full_name: data.full_name },
+    });
+    if (created.error)
+      throw new Error(
+        created.error.code === "email_exists"
+          ? "This mobile number already has an account. Log in instead."
+          : "Your account could not be created. Please try again.",
+      );
+    // Saved so the booking form can fill it in.
+    await supabaseAdmin
+      .from("profiles")
+      .update({ phone: `+${mobile}` })
+      .eq("id", created.data.user.id);
+    return { ok: true };
   });

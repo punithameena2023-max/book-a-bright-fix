@@ -1,3 +1,4 @@
+import { loginEmail } from "@/lib/mobile-login";
 import { describe, it, expect } from "vitest";
 import { allOptions, categoryFor } from "@/lib/catalog";
 import { bookingSchema, indiaToday, phoneSchema } from "@/lib/validation";
@@ -44,8 +45,18 @@ describe("Booking rules", () => {
     expect(accepts({ request_key: "" })).toBe(false);
   });
   it("requires contact and pickup information", () => {
-    for (const field of ["customer_name", "email", "phone", "pickup"])
+    for (const field of ["customer_name", "phone", "pickup"])
       expect(accepts({ [field]: "" })).toBe(false);
+  });
+  it("takes a blank email, as mobile-number accounts have none, but not a broken one", () => {
+    expect(accepts({ email: "" })).toBe(true);
+    expect(accepts({ email: "not-an-email" })).toBe(false);
+  });
+  it("reads a mobile number however it is typed", () => {
+    for (const typed of ["90806 85844", "+91 90806-85844", "09080685844", "919080685844"])
+      expect(loginEmail(typed)).toBe("919080685844@mobile.quickservicesapk.in");
+    expect(loginEmail("Owner@Example.org")).toBe("owner@example.org");
+    expect(loginEmail("12345")).toBeNull();
   });
   it("rejects malformed mobile numbers", () => {
     expect(phoneSchema.safeParse("98765").success).toBe(false);

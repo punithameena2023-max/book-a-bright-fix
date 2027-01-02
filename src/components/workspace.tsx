@@ -244,6 +244,7 @@ export function Workspace({ mode = "customer" }: { mode?: "customer" | "admin" |
                   {[
                     "all",
                     "pending",
+                    "under_review",
                     "accepted",
                     "assigned",
                     "in_progress",
@@ -593,7 +594,14 @@ export function Workspace({ mode = "customer" }: { mode?: "customer" | "admin" |
                 {Object.entries({
                   Customer: selected.customer_name,
                   Mobile: selected.phone,
-                  Email: selected.email,
+                  ...(selected.email ? { Email: selected.email } : {}),
+                  ...(selected.service_option ? { Option: selected.service_option } : {}),
+                  ...Object.fromEntries(
+                    (categoryFor(selected.category_slug)?.extras ?? []).flatMap((field) => {
+                      const value = (selected.details as Record<string, string>)[field.name];
+                      return value ? [[field.label, value]] : [];
+                    }),
+                  ),
                   Address: selected.pickup,
                   ...(selected.drop_location ? { "Drop location": selected.drop_location } : {}),
                   ...(selected.vehicle ? { Vehicle: selected.vehicle } : {}),

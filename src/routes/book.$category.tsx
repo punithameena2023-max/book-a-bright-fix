@@ -24,6 +24,7 @@ import { workspaceOptions } from "@/lib/queries";
 import { useAccount } from "@/lib/session";
 import { submitBooking } from "@/lib/marketplace.functions";
 import { bookingSchema, errorMessage, indiaToday, type BookingInput } from "@/lib/validation";
+import { realEmail } from "@/lib/mobile-login";
 
 export const Route = createFileRoute("/book/$category")({
   validateSearch: z.object({
@@ -93,7 +94,7 @@ function bookingSummary(category: Category, input: BookingInput): [string, strin
     [category.optionLabel]: input.service_option,
     Name: input.customer_name,
     Mobile: input.phone,
-    Email: input.email,
+    ...(input.email ? { Email: input.email } : {}),
     [category.locationLabel]: input.pickup,
     ...(category.dropLabel ? { [category.dropLabel]: input.drop_location } : {}),
     ...Object.fromEntries(
@@ -161,7 +162,7 @@ function Book() {
     for (const [name, value] of Object.entries({
       customer_name: workspace.profile.full_name,
       phone: workspace.profile.phone,
-      email: user?.email ?? "",
+      email: realEmail(user?.email),
       pickup: workspace.profile.address,
     })) {
       const input = form.elements.namedItem(name);
@@ -447,12 +448,11 @@ function Book() {
 
                   <div className="wide">
                     <Field
-                      label="Email address"
+                      label="Email address (optional)"
                       name="email"
-                      required
                       type="email"
                       maxLength={255}
-                      defaultValue={draft?.email ?? user?.email ?? ""}
+                      defaultValue={draft?.email ?? realEmail(user?.email)}
                     />
                   </div>
 

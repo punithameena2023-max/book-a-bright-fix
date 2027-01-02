@@ -12,10 +12,14 @@ import {
   Mail,
   MessageSquare,
   Phone,
+  Smartphone,
   User,
   type LucideIcon,
 } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
+import { loginEmail } from "@/lib/mobile-login";
+import { registerWithMobile } from "@/lib/marketplace.functions";
 import { pageHead } from "@/lib/catalog";
 import { emailSchema, errorMessage } from "@/lib/validation";
 import { supabase } from "@/integrations/supabase/client";
@@ -56,7 +60,7 @@ function AuthField({
   label: string;
   name: string;
   Icon: LucideIcon;
-  type?: "text" | "email" | "password";
+  type?: "text" | "email" | "tel" | "password";
   maxLength?: number;
   autoComplete: string;
   aside?: React.ReactNode;
@@ -104,6 +108,7 @@ function Auth() {
   const search = Route.useSearch();
   const mode = search.mode === "forgot" && !business.passwordReset ? "login" : search.mode;
   const t = useT();
+  const register = useServerFn(registerWithMobile);
   const { lang } = useLanguage();
   const down = useBackendDown();
   const [busy, setBusy] = useState(false);
@@ -209,8 +214,8 @@ function Auth() {
                   setError("");
                   try {
                     const input = Object.fromEntries(new FormData(e.currentTarget));
-                    const email = emailSchema.parse(input["email"]);
                     if (mode === "forgot") {
+                      const email = emailSchema.parse(input["email"]);
                       const result = await supabase.auth.resetPasswordForEmail(email, {
                         redirectTo: `${window.location.origin}/reset-password`,
                       });
@@ -219,6 +224,11 @@ function Auth() {
                         "If an account exists for this email, you’ll receive a password reset link. Check your inbox.",
                       );
                     } else {
+                      const typed = String(input["mobile"] ?? "");
+                      // Only new accounts must use a mobile number; older ones may type an email.
+                      const email = loginEmail(typed);
+                      if (!email || (mode === "signup" && typed.includes("@")))
+                        throw new Error("Enter your 10-digit mobile number.");
                       const password = z
                         .string()
                         .min(8, "Use at least 8 characters.")
@@ -231,20 +241,16 @@ function Auth() {
                           .min(2)
                           .max(100)
                           .parse(input["full_name"]);
-                        const result = await supabase.auth.signUp({
-                          email,
-                          password,
-                          options: { data: { full_name }, emailRedirectTo: window.location.origin },
-                        });
-                        if (result.error) throw result.error;
-                        setSuccess(
-                          "Check your email to confirm your account. Once confirmed, you can log in and book a service.",
-                        );
-                      } else {
-                        const result = await supabase.auth.signInWithPassword({ email, password });
-                        if (result.error) throw result.error;
-                        await navigate({ to: "/dashboard", replace: true });
+                        await register({ data: { full_name, mobile: typed, password } });
                       }
+                      const result = await supabase.auth.signInWithPassword({ email, password });
+                      if (result.error)
+                        throw new Error(
+                          result.error.message === "Invalid login credentials"
+                            ? "Wrong mobile number or password."
+                            : result.error.message,
+                        );
+                      await navigate({ to: "/dashboard", replace: true });
                     }
                   } catch (err) {
                     setError(errorMessage(err));
@@ -256,14 +262,25 @@ function Auth() {
                 {mode === "signup" && (
                   <AuthField label="Full name" name="full_name" Icon={User} autoComplete="name" />
                 )}
-                <AuthField
-                  label="Email address"
-                  name="email"
-                  Icon={Mail}
-                  type="email"
-                  maxLength={255}
-                  autoComplete="email"
-                />
+                {mode === "forgot" ? (
+                  <AuthField
+                    label="Email address"
+                    name="email"
+                    Icon={Mail}
+                    type="email"
+                    maxLength={255}
+                    autoComplete="email"
+                  />
+                ) : (
+                  <AuthField
+                    label="Mobile number"
+                    name="mobile"
+                    Icon={Smartphone}
+                    type="tel"
+                    maxLength={255}
+                    autoComplete="username"
+                  />
+                )}
                 {mode !== "forgot" && (
                   <>
                     <AuthField
@@ -339,9 +356,7 @@ function Auth() {
               </Link>
             )}
             <p className="text-[13px] text-muted-foreground mt-7 pt-5 border-t border-border leading-6">
-              {t(
-                "Email sign-in is available. Mobile sign-in and SMS verification are not yet configured.",
-              )}
+              {t("No SMS code is needed. Keep your password safe, and call us if you forget it.")}
             </p>
           </div>
         </div>

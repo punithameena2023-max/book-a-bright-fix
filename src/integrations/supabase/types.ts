@@ -14,7 +14,7 @@ export type Database = {
           category_slug: string;
           commission_rate: number | null;
           created_at: string;
-          customer_id: string;
+          customer_id: string | null;
           customer_name: string;
           details: NonNullable<Json>;
           drop_location: string;
@@ -39,7 +39,7 @@ export type Database = {
           category_slug: string;
           commission_rate?: number | null;
           created_at?: string;
-          customer_id: string;
+          customer_id?: string | null;
           customer_name: string;
           details?: NonNullable<Json>;
           drop_location?: string;
@@ -63,7 +63,7 @@ export type Database = {
           category_slug?: string;
           commission_rate?: number | null;
           created_at?: string;
-          customer_id?: string;
+          customer_id?: string | null;
           customer_name?: string;
           details?: NonNullable<Json>;
           drop_location?: string;
@@ -285,7 +285,7 @@ export type Database = {
           created_at: string;
           id: string;
           phone: string;
-          user_id: string;
+          user_id: string | null;
         };
         ComputedFields: never;
         Insert: {
@@ -298,7 +298,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           phone: string;
-          user_id: string;
+          user_id?: string | null;
         };
         Update: {
           approval?: string;
@@ -310,7 +310,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           phone?: string;
-          user_id?: string;
+          user_id?: string | null;
         };
         Relationships: [
           {

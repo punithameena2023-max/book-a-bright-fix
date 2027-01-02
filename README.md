@@ -27,6 +27,7 @@ npm run build
 ## Project layout
 
 ```
+admin/                the office app for the owner (installs on a phone)
 drizzle/migrations/   database changes, applied in order
 public/images/        photos, illustrations and logo files
 src/
@@ -45,11 +46,11 @@ Rules for changing the code are in `AGENTS.md`.
 
 ## Common changes
 
-| To change | Edit |
-| --- | --- |
+| To change                                     | Edit                  |
+| --------------------------------------------- | --------------------- |
 | Phone, email, address, hours, reviews, photos | `src/lib/business.ts` |
-| Services and their options | `src/lib/catalog.ts` |
-| Tamil wording | `src/lib/ta.ts` |
+| Services and their options                    | `src/lib/catalog.ts`  |
+| Tamil wording                                 | `src/lib/ta.ts`       |
 
 ## Connect a database
 
@@ -59,9 +60,31 @@ Rules for changing the code are in `AGENTS.md`.
    your terminal).
 4. In Supabase, set the site's address under Authentication > URL Configuration.
 
+## Office app
+
+The owner's phone app, in `admin/`. It shows website bookings as they arrive, takes phone
+bookings, assigns providers, and keeps each job's quote and commission. It uses the same
+database and only opens for administrator accounts. Live at https://admin.quickservicesapk.in.
+
+```sh
+npm run admin:dev     # http://localhost:8081
+npm run admin:build   # output in admin/dist
+```
+
+Copy `admin/.env.example` to `admin/.env.local` first. To publish, build it and deploy the
+`admin/dist` folder as its own static project. On the phone, open it in Chrome and choose
+"Add to Home screen". It alerts while it is open or in the background, not once closed.
+
+## Sign in
+
+Customers and the owner sign in with a mobile number and password. No SMS code is sent, so
+numbers are not verified. Accounts made earlier with an email address can still type that
+email in the mobile number box.
+
 ## Make someone an administrator
 
-Ask them to sign up on the site, then run this in the Supabase SQL editor with their email:
+Ask them to sign up on the site, then run this in the Supabase SQL editor with their sign-in
+address (for a mobile account that is `91XXXXXXXXXX@mobile.quickservicesapk.in`):
 
 ```sql
 insert into public.user_roles (user_id, role)
@@ -69,8 +92,8 @@ select id, 'admin' from auth.users where email = 'owner@example.com'
 on conflict (user_id, role) do nothing;
 ```
 
-The admin area lists bookings, providers, services, customers and enquiries. Nothing is
-emailed or messaged to the business when a booking arrives, so check it daily.
+Nothing is emailed or messaged to the business when a booking arrives, so keep the office
+app open or check it daily.
 
 ## Publish
 

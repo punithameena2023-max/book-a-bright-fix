@@ -8,6 +8,12 @@ export const phoneSchema = z
 
 export const emailSchema = z.string().trim().email("Enter a valid email address.").max(255);
 
+export const signupSchema = z.object({
+  full_name: z.string().trim().min(2, "Enter your full name.").max(100),
+  mobile: z.string().trim().max(20),
+  password: z.string().min(8, "Use at least 8 characters.").max(128),
+});
+
 export const profileSchema = z.object({
   full_name: z.string().trim().min(2, "Enter your full name.").max(100),
   phone: phoneSchema,
@@ -37,7 +43,8 @@ export const bookingSchema = z
     service_option: z.string().trim().max(300),
     customer_name: z.string().trim().min(2, "Enter your full name.").max(100),
     phone: phoneSchema,
-    email: emailSchema,
+    // Optional: people who sign in by mobile number may not have one.
+    email: z.union([z.literal(""), emailSchema]).default(""),
     pickup: z.string().trim().min(3, "Enter the service location.").max(500),
     drop_location: z.string().trim().max(500).default(""),
     service_date: z

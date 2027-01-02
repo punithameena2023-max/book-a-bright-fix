@@ -36,6 +36,13 @@
       "when": 1798782512292,
       "tag": "0004_borewell_drilling",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798912951711,
+      "tag": "0005_admin_app",
+      "breakpoints": true
     }
   ]
 }
